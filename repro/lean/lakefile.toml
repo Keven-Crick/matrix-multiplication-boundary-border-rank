@@ -1,0 +1,9 @@
+name = "boundary_border_rank"
+version = "0.1.0"
+defaultTargets = ["BoundaryBorderRank"]
+
+[[lean_lib]]
+name = "BoundaryBorderRank"
+
+[[lean_lib]]
+name = "Audit"

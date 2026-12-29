@@ -1,0 +1,423 @@
+% Curated Verified Bibliography (1:1 parity with main.tex)
+% 39 cited entries, live-verified 2026-12-29; pure ASCII; zero internal identifiers.
+
+@misc{FanWang2026BoundaryRank,
+  author        = {Fan, Shuyang and Wang, Ze},
+  title         = {Exact Rank of the One-Layer Boundary of Matrix Multiplication},
+  howpublished  = {arXiv preprint \texttt{arXiv:2612.09548v1}},
+  year          = {2026},
+  month         = dec,
+  eprint        = {2612.09548},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CC},
+  url           = {https://arxiv.org/abs/2612.09548v1},
+  note          = {6 Dec 2026; Theorem~1.1 determines the exact tensor rank $R_F(\mathrm{Sh}_\lambda(a,b,c)) = ab + bc + ca + 1 + \max(a+b,b+c,c+a) + \mathbf{1}_{\lambda=0,\,\min(a,b,c)\ge 2}$ over every field $F$; Section~7 (``Consequences and scope'', paragraph ``Specialization'') proves $\underline{R}(\mathrm{Sh}_0(a,b,c)) \le h = ab + bc + ca + 1 + \max(a+b,b+c,c+a)$ for $a,b,c \ge 2$ via integral $t, t^{-1}$ rescaling, notes strict rank--border-rank separation for $\mathrm{Sh}_0$, and leaves the exact border rank open}
+}
+
+@misc{FanWang2026BoundaryRepo,
+  author        = {Fan, Shuyang and Wang, Ze},
+  title         = {matrix-multiplication-boundary-rank},
+  howpublished  = {GitHub repository, \nolinkurl{Surd-AI-Research/matrix-multiplication-boundary-rank}},
+  year          = {2026},
+  month         = nov,
+  url           = {https://github.com/Surd-AI-Research/matrix-multiplication-boundary-rank},
+  note          = {Commit \texttt{acf91920fb40f89cdc4b73ea0c718d37f53e94fd} (30 Nov 2026); includes full-square multiplication counts, exponent thresholds, manuscript source (\texttt{paper/main.tex}, Section~7 specialization), and 44 Lean~4.30.0 + Mathlib modules for a rank-22 $3 \times 3$ companion study (including \texttt{SymmetricTwoKoszul.lean}); does not formalize shell border rank}
+}
+
+@misc{Mandziuk2026BorderApolarity,
+  author        = {Ma\'ndziuk, Tomasz},
+  title         = {Border rank lower bounds beyond weak border apolarity},
+  howpublished  = {arXiv preprint \texttt{arXiv:2609.12121v1}},
+  year          = {2026},
+  month         = sep,
+  eprint        = {2609.12121},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.AG},
+  url           = {https://arxiv.org/abs/2609.12121v1},
+  note          = {10 Sep 2026; develops border apolarity lower bounds beyond weak border apolarity, including a Sch\"onhage triple sum $\langle 1, u, 2v \rangle \oplus \langle v, 2, u \rangle \oplus \langle 2u, v, 1 \rangle$ at $(u, v) = (1, 2)$ of border rank~12; relevant to the open $(2, 2, 2)$ and even-$c$ cornered shell lower bounds}
+}
+
+@misc{Vrana2024PartialMM,
+  author        = {Vrana, P\'eter},
+  title         = {Partial and weighted matrix multiplication},
+  howpublished  = {arXiv preprint \texttt{arXiv:2408.15728v1}},
+  year          = {2024},
+  month         = aug,
+  eprint        = {2408.15728},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CC},
+  url           = {https://arxiv.org/abs/2408.15728v1},
+  note          = {28 Aug 2024; reduces weighted matrix multiplication to powers of partial matrix multiplication via the support-rank exponent; the one-layer boundary shell support is an instance of Vrana's partial matrix multiplication definition}
+}
+
+@article{Strassen1969,
+  author        = {Strassen, Volker},
+  title         = {Gaussian elimination is not optimal},
+  journal       = {Numerische Mathematik},
+  year          = {1969},
+  volume        = {13},
+  number        = {4},
+  pages         = {354--356},
+  doi           = {10.1007/BF02165411}
+}
+
+@article{Winograd1971,
+  author        = {Winograd, Shmuel},
+  title         = {On multiplication of {$2 \times 2$} matrices},
+  journal       = {Linear Algebra and its Applications},
+  year          = {1971},
+  volume        = {4},
+  number        = {4},
+  pages         = {381--388},
+  doi           = {10.1016/0024-3795(71)90009-7}
+}
+
+@article{HopcroftKerr1971,
+  author        = {Hopcroft, J. E. and Kerr, L. R.},
+  title         = {On Minimizing the Number of Multiplications Necessary for Matrix Multiplication},
+  journal       = {SIAM Journal on Applied Mathematics},
+  year          = {1971},
+  volume        = {20},
+  number        = {1},
+  pages         = {30--36},
+  doi           = {10.1137/0120004}
+}
+
+@article{BrockettDobkin1976,
+  author        = {Brockett, Roger W. and Dobkin, David},
+  title         = {On the Number of Multiplications Required for Matrix Multiplication},
+  journal       = {SIAM Journal on Computing},
+  year          = {1976},
+  volume        = {5},
+  number        = {4},
+  pages         = {624--628},
+  doi           = {10.1137/0205041}
+}
+
+@article{BiniCapovaniRomaniLotti1979,
+  author        = {Bini, Dario and Capovani, Milvio and Romani, Francesco and Lotti, Grazia},
+  title         = {{$O(n^{2.7799})$} complexity for {$n \times n$} approximate matrix multiplication},
+  journal       = {Information Processing Letters},
+  year          = {1979},
+  volume        = {8},
+  number        = {5},
+  pages         = {234--235},
+  doi           = {10.1016/0020-0190(79)90113-3}
+}
+
+@article{Bini1980Calcolo,
+  author        = {Bini, Dario},
+  title         = {Relations between exact and approximate bilinear algorithms. {Applications}},
+  journal       = {Calcolo},
+  year          = {1980},
+  volume        = {17},
+  number        = {1},
+  pages         = {87--97},
+  doi           = {10.1007/bf02575865}
+}
+
+@article{BiniLottiRomani1980,
+  author        = {Bini, Dario and Lotti, Grazia and Romani, Francesco},
+  title         = {Approximate Solutions for the Bilinear Form Computational Problem},
+  journal       = {SIAM Journal on Computing},
+  year          = {1980},
+  volume        = {9},
+  number        = {4},
+  pages         = {692--697},
+  doi           = {10.1137/0209053}
+}
+
+@article{Schonhage1981,
+  author        = {Sch\"onhage, Arnold},
+  title         = {Partial and Total Matrix Multiplication},
+  journal       = {SIAM Journal on Computing},
+  year          = {1981},
+  volume        = {10},
+  number        = {3},
+  pages         = {434--455},
+  doi           = {10.1137/0210032}
+}
+
+@article{Strassen1983,
+  author        = {Strassen, Volker},
+  title         = {Rank and optimal computation of generic tensors},
+  journal       = {Linear Algebra and its Applications},
+  year          = {1983},
+  volume        = {52--53},
+  pages         = {645--685},
+  doi           = {10.1016/0024-3795(83)80041-X}
+}
+
+@article{Lickteig1984,
+  author        = {Lickteig, Thomas},
+  title         = {A note on border rank},
+  journal       = {Information Processing Letters},
+  year          = {1984},
+  volume        = {18},
+  number        = {3},
+  pages         = {173--178},
+  doi           = {10.1016/0020-0190(84)90023-1}
+}
+
+@article{Strassen1987,
+  author        = {Strassen, Volker},
+  title         = {Relative bilinear complexity and matrix multiplication},
+  journal       = {Journal f\"ur die reine und angewandte Mathematik},
+  year          = {1987},
+  volume        = {375--376},
+  pages         = {406--443},
+  doi           = {10.1515/crll.1987.375-376.406}
+}
+
+@article{Strassen1988,
+  author        = {Strassen, Volker},
+  title         = {The asymptotic spectrum of tensors},
+  journal       = {Journal f\"ur die reine und angewandte Mathematik},
+  year          = {1988},
+  volume        = {384},
+  pages         = {102--152},
+  doi           = {10.1515/crll.1988.384.102}
+}
+
+@article{CoppersmithWinograd1990,
+  author        = {Coppersmith, Don and Winograd, Shmuel},
+  title         = {Matrix multiplication via arithmetic progressions},
+  journal       = {Journal of Symbolic Computation},
+  year          = {1990},
+  volume        = {9},
+  number        = {3},
+  pages         = {251--280},
+  doi           = {10.1016/S0747-7171(08)80013-2}
+}
+
+@book{BurgisserClausenShokrollahi1997,
+  author        = {B\"urgisser, Peter and Clausen, Michael and Shokrollahi, M. Amin},
+  title         = {Algebraic Complexity Theory},
+  series        = {Grundlehren der mathematischen Wissenschaften},
+  volume        = {315},
+  publisher     = {Springer},
+  address       = {Berlin},
+  year          = {1997},
+  doi           = {10.1007/978-3-662-03338-8}
+}
+
+@inproceedings{Blaser1999,
+  author        = {Bl\"aser, Markus},
+  title         = {A {$5/2 \, n^2$}-lower bound for the rank of {$n \times n$}-matrix multiplication over arbitrary fields},
+  booktitle     = {Proceedings of the 40th Annual Symposium on Foundations of Computer Science (FOCS 1999)},
+  pages         = {45--50},
+  year          = {1999},
+  publisher     = {IEEE},
+  doi           = {10.1109/sffcs.1999.814576}
+}
+
+@article{Blaser2003,
+  author        = {Bl\"aser, Markus},
+  title         = {On the complexity of the multiplication of matrices of small formats},
+  journal       = {Journal of Complexity},
+  year          = {2003},
+  volume        = {19},
+  number        = {1},
+  pages         = {43--60},
+  doi           = {10.1016/s0885-064x(02)00007-9}
+}
+
+@article{Landsberg2006M2,
+  author        = {Landsberg, J. M.},
+  title         = {The border rank of the multiplication of {$2 \times 2$} matrices is seven},
+  journal       = {Journal of the American Mathematical Society},
+  year          = {2006},
+  volume        = {19},
+  number        = {2},
+  pages         = {447--459},
+  doi           = {10.1090/S0894-0347-05-00506-0}
+}
+
+@book{Landsberg2012Tensors,
+  author        = {Landsberg, J. M.},
+  title         = {Tensors: Geometry and Applications},
+  series        = {Graduate Studies in Mathematics},
+  volume        = {128},
+  publisher     = {American Mathematical Society},
+  address       = {Providence, RI},
+  year          = {2012},
+  doi           = {10.1090/gsm/128}
+}
+
+@article{LandsbergOttaviani2013,
+  author        = {Landsberg, J. M. and Ottaviani, Giorgio},
+  title         = {Equations for secant varieties of {Veronese} and other varieties},
+  journal       = {Annali di Matematica Pura ed Applicata},
+  year          = {2013},
+  volume        = {192},
+  number        = {4},
+  pages         = {569--606},
+  doi           = {10.1007/s10231-011-0238-6}
+}
+
+@article{Blaser2013,
+  author        = {Bl\"aser, Markus},
+  title         = {Fast Matrix Multiplication},
+  journal       = {Theory of Computing Graduate Surveys},
+  year          = {2013},
+  volume        = {5},
+  pages         = {1--60},
+  doi           = {10.4086/toc.gs.2013.005}
+}
+
+@article{HauensteinIkenmeyerLandsberg2013,
+  author        = {Hauenstein, Jonathan D. and Ikenmeyer, Christian and Landsberg, J. M.},
+  title         = {Equations for Lower Bounds on Border Rank},
+  journal       = {Experimental Mathematics},
+  year          = {2013},
+  volume        = {22},
+  number        = {4},
+  pages         = {372--383},
+  doi           = {10.1080/10586458.2013.825892}
+}
+
+@article{Smirnov2013,
+  author        = {Smirnov, A. V.},
+  title         = {The bilinear complexity and practical algorithms for matrix multiplication},
+  journal       = {Computational Mathematics and Mathematical Physics},
+  year          = {2013},
+  volume        = {53},
+  number        = {12},
+  pages         = {1781--1795},
+  doi           = {10.1134/s0965542513120129}
+}
+
+@article{Landsberg2014RankMM,
+  author        = {Landsberg, J. M.},
+  title         = {New Lower Bounds for the Rank of Matrix Multiplication},
+  journal       = {SIAM Journal on Computing},
+  year          = {2014},
+  volume        = {43},
+  number        = {1},
+  pages         = {144--149},
+  doi           = {10.1137/120880276}
+}
+
+@article{LandsbergOttaviani2015,
+  author        = {Landsberg, Joseph M. and Ottaviani, Giorgio},
+  title         = {New Lower Bounds for the Border Rank of Matrix Multiplication},
+  journal       = {Theory of Computing},
+  year          = {2015},
+  volume        = {11},
+  number        = {11},
+  pages         = {285--298},
+  doi           = {10.4086/toc.2015.v011a011}
+}
+
+@article{LandsbergMichalek2018BorderRank,
+  author        = {Landsberg, Joseph M. and Micha{\l}ek, Mateusz},
+  title         = {A {$2n^2 - \log_2(n) - 1$} lower bound for the border rank of matrix multiplication},
+  journal       = {International Mathematics Research Notices},
+  year          = {2018},
+  volume        = {2018},
+  number        = {15},
+  pages         = {4722--4733},
+  doi           = {10.1093/imrn/rnx025}
+}
+
+@article{BuczynskaBuczynski2021Apolarity,
+  author        = {Buczy\'nska, Weronika and Buczy\'nski, Jaros{\l}aw},
+  title         = {Apolarity, border rank, and multigraded {Hilbert} scheme},
+  journal       = {Duke Mathematical Journal},
+  year          = {2021},
+  volume        = {170},
+  number        = {16},
+  pages         = {3659--3702},
+  doi           = {10.1215/00127094-2021-0048}
+}
+
+@article{ConnerGesmundoLandsbergVentura2022,
+  author        = {Conner, Austin and Gesmundo, Fulvio and Landsberg, Joseph M. and Ventura, Emanuele},
+  title         = {Rank and border rank of {Kronecker} powers of tensors and {Strassen}'s laser method},
+  journal       = {computational complexity},
+  year          = {2022},
+  volume        = {31},
+  number        = {1},
+  pages         = {1},
+  doi           = {10.1007/s00037-021-00217-y}
+}
+
+@article{Fawzi2022AlphaTensor,
+  author        = {Fawzi, Alhussein and Balog, Matej and Huang, Aja and Hubert, Thomas and Romera-Paredes, Bernardino and Barekatain, Mohammadamin and Novikov, Alexander and R. Ruiz, Francisco J. and Schrittwieser, Julian and Swirszcz, Grzegorz and Silver, David and Hassabis, Demis and Kohli, Pushmeet},
+  title         = {Discovering faster matrix multiplication algorithms with reinforcement learning},
+  journal       = {Nature},
+  year          = {2022},
+  volume        = {610},
+  number        = {7930},
+  pages         = {47--53},
+  doi           = {10.1038/s41586-022-05172-4}
+}
+
+@article{ConnerHarperLandsberg2023,
+  author        = {Conner, Austin and Harper, Alicia and Landsberg, J. M.},
+  title         = {New lower bounds for matrix multiplication and {$\det_3$}},
+  journal       = {Forum of Mathematics, Pi},
+  year          = {2023},
+  volume        = {11},
+  pages         = {e17},
+  doi           = {10.1017/fmp.2023.14}
+}
+
+@inproceedings{WilliamsXuXuZhou2024,
+  author        = {Williams, Virginia Vassilevska and Xu, Yinzhan and Xu, Zixuan and Zhou, Renfei},
+  title         = {New Bounds for Matrix Multiplication: from Alpha to Omega},
+  booktitle     = {Proceedings of the 2024 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA)},
+  pages         = {3792--3835},
+  year          = {2024},
+  publisher     = {SIAM},
+  doi           = {10.1137/1.9781611977912.134}
+}
+
+@inproceedings{AlmanDuanWilliamsXuXuZhou2025,
+  author        = {Alman, Josh and Duan, Ran and Williams, Virginia Vassilevska and Xu, Yinzhan and Xu, Zixuan and Zhou, Renfei},
+  title         = {More Asymmetry Yields Faster Matrix Multiplication},
+  booktitle     = {Proceedings of the 2025 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA)},
+  pages         = {2005--2039},
+  year          = {2025},
+  publisher     = {SIAM},
+  doi           = {10.1137/1.9781611978322.63}
+}
+
+@inproceedings{deMouraUllrich2021Lean4,
+  author        = {de Moura, Leonardo and Ullrich, Sebastian},
+  title         = {The {Lean}~4 Theorem Prover and Programming Language},
+  booktitle     = {Automated Deduction -- CADE 28},
+  series        = {Lecture Notes in Computer Science},
+  volume        = {12699},
+  pages         = {625--635},
+  publisher     = {Springer},
+  year          = {2021},
+  doi           = {10.1007/978-3-030-79876-5_37}
+}
+
+@misc{Crick2026Gram4x2,
+  author        = {Crick, Keven},
+  title         = {Exact General-Product Complexity {$g(4, 2) = 10$} for Recursive Block-{Gram} Multiplication in {Lean}~4},
+  howpublished  = {Zenodo},
+  year          = {2026},
+  month         = dec,
+  note          = {Version~1.0.0 (19 Dec 2026), \doi{10.5281/zenodo.25416093}; Concept DOI \doi{10.5281/zenodo.25416092}}
+}
+
+@misc{Crick2026ExteriorBorderRank,
+  author        = {Crick, Keven},
+  title         = {Exact Border Rank of the Exterior Product Tensor {$\wedge_n$} Over Every Field of Characteristic Not 2: {$\lceil n^2 / 2 \rceil$}, Characteristic-2 {Koszul} Kernel, and Linear Rank Separation},
+  howpublished  = {Zenodo},
+  year          = {2026},
+  month         = dec,
+  note          = {Version~1.0.1 (29 Dec 2026), \doi{10.5281/zenodo.25737912}; Concept DOI \doi{10.5281/zenodo.25728689}}
+}
+
+@misc{Crick2026DualDichotomy,
+  author        = {Crick, Keven},
+  title         = {Exact Characteristic-2 Border Rank of the Exterior Product Tensor {$\wedge_n$} and the All-Characteristic Rank Dichotomy of Alternating and Hollow Symmetric Tensors},
+  howpublished  = {Zenodo},
+  year          = {2026},
+  month         = dec,
+  note          = {Version~1.0.1 (29 Dec 2026), \doi{10.5281/zenodo.25737918}; Concept DOI \doi{10.5281/zenodo.25733615}}
+}

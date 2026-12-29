@@ -1,0 +1,180 @@
+{
+ "about": "Exact provenance of lean/ relative to the settled Dual-ISA reference archive (a0c42dc1...). Zero Lean definitions, theorem statements, proofs, imports, or options were modified (edited_lean_code_lines = 0). Five of the 15 package files are 100% byte-identical; 10 Lean source files have strictly 11 comment-only header/docstring hygiene edits (removing pre-publication internal tracking tags from 10 author header comments and correcting Section 6 -> Section 7 on SchonhagePacking.lean line 12). Pre-publication internal tag lines record before_sha256 instead of raw internal text. verify_all.py verifies that every edited line sits strictly inside a Lean comment and checks sha256_without_comments on all edited Lean files. On x86_64 only, compiled kernel declarations were independently confirmed 100% byte-identical before and after these 11 comment edits via leanexport (58,674,168 bytes, 1,162,605 lines, SHA-256 fcd6f8dc...) and rechecked with 0 errors by the Rust kernel nanoda (4,455 declarations; pre-scrub Dual-ISA x86_64 == aarch64 nanoda settlement is recorded in lean_verification_receipt.json).",
+ "reference_archive": {
+  "sha256": "a0c42dc10a61168de4b2c51c775db439360b8f1660d4134db2afdd34edc0b572",
+  "files": 15,
+  "sources_sha256_of_sums_before": "b56ae3e8d1ded30b8a2f734df53ccecde6b7ddc234a45f7e8ae1a433c9700c19",
+  "sources_sha256_of_sums_after": "6cba920350f8f6fd47d401da44cff735b742b1459c3b6738925b741454eec662"
+ },
+ "edited_lean_code_lines": 0,
+ "edited_lean_comment_lines": 11,
+ "compiled_declaration_equivalence": {
+  "isa": "x86_64",
+  "isa_scope": "x86_64-only post-comment-scrub diff (pre-scrub Dual-ISA x86_64 == aarch64 settlement in lean_verification_receipt.json)",
+  "exporter": "leanexport (Lean 4.37.0)",
+  "exported_roots": 252,
+  "export_bytes": 58674168,
+  "export_lines": 1162605,
+  "export_sha256_before": "fcd6f8dc537845a68578f015bc736f2e6df6dfe38d2c900be0d1d93d783c5004",
+  "export_sha256_after": "fcd6f8dc537845a68578f015bc736f2e6df6dfe38d2c900be0d1d93d783c5004",
+  "axiom_audit_sha256_before": "b582b57910342d8a902437a47bd9cbe2d9bd4a6fba1206cc4b73c664c49856cd",
+  "axiom_audit_sha256_after": "b582b57910342d8a902437a47bd9cbe2d9bd4a6fba1206cc4b73c664c49856cd",
+  "nanoda_declarations": 4455,
+  "nanoda_type_errors": 0
+ },
+ "unchanged": {
+  "BoundaryBorderRank/FPS.lean": "08a8e5a8550fd29423c3486b0256a92d6e71292995929dce1f229fd1e20372a4",
+  "BoundaryBorderRank/Field.lean": "6446194b112071c2c3da0b4ce82cec23bc919cf62897ba523ebc721e9ca86cf3",
+  "lake-manifest.json": "bba5bf67ce7cd51f8bf4450509066fff4c8f9815518eaf96e2ba2b0956e252d2",
+  "lakefile.toml": "41042206bbb1454040384989713559e595dc0111b8ae58d71782f7b4864ceef1",
+  "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+ },
+ "edited_comments_only": {
+  "Audit.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
+   "sha256_before": "84c436bfea7ffaa96a5e86ec4f329af1b76b108e80eff45c07c70adac58e66ef",
+   "sha256_now": "d57a255c4933a3c8219d29ae3b22aa418c21448ba0a7f0ad44b4d46617a4d26c",
+   "sha256_without_comments": "3bf11b0f45aa4b79a740a439da560d8aebcd03930a296aedf8354bf1f398c614",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "d78877bc3205c955a858083c91d367c15dc74377bea366cd6123209c2579b8ef",
+     "now": "Author: Keven Crick.",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    }
+   ]
+  },
+  "BoundaryBorderRank.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
+   "sha256_before": "ec12c5bc96e9422d74aefc35f2482c5006d5b5b247fa6e8246fb1b5b1840a627",
+   "sha256_now": "233f4b5abc8c50192a5e80d8fc060969bd4107493b271704e192244926b1e8fb",
+   "sha256_without_comments": "a6befe92217dcae798c54484eb1ae73725fcd6c0f123e4ffb75f3e6a2fd28b28",
+   "lines": [
+    {
+     "line": 15,
+     "before_sha256": "417cd3c9277c95577198a30db17d7c85f46370ed359205ebda7207e503c5daed",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    }
+   ]
+  },
+  "BoundaryBorderRank/BorderOps.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
+   "sha256_before": "38c40d68d27d9939d3d04f62b62d371106083fb554c18928ea97fdfea8049c44",
+   "sha256_now": "63fae987a3c5d366bf9a865a392636b1769833b7b3dfaf5b9816c5644add1c05",
+   "sha256_without_comments": "1107e0d30d0d9b86a77c830de73f23ec19dcdfaa7426c266b7c534df7e9b72f6",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "2d4de5e2bf0c7b1cc821a9838bf6d19ac7f04c3ba3713d1b531fdf4cbf420a2c",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    }
+   ]
+  },
+  "BoundaryBorderRank/ExactThinFamily.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
+   "sha256_before": "e9136f4637d8eaf806e12089a388682bff92df120cd7354232127aad6c78255d",
+   "sha256_now": "a83923d9bfad21789f74130cbd69bf2d361d1d18fa2d0831e14f5453f109f6fc",
+   "sha256_without_comments": "c796f66e1117925a1b2b991c2eddd7b28ec4a3bff29e9d2065e6fb5c908569cf",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "2d4de5e2bf0c7b1cc821a9838bf6d19ac7f04c3ba3713d1b531fdf4cbf420a2c",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    }
+   ]
+  },
+  "BoundaryBorderRank/KoszulLB.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
+   "sha256_before": "8c2fa3d55876a8a486d7e6a4f1ab783db8eb54c91d55f1080dc55181c12bd901",
+   "sha256_now": "62f71397858c5cdea58ca366bcdeb665c6cd8556f043ee8738530941f2308842",
+   "sha256_without_comments": "85d143983deb0d5c0ae3e66b5bfbc8728403d00a740d681e55334b581c170ca8",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "2d4de5e2bf0c7b1cc821a9838bf6d19ac7f04c3ba3713d1b531fdf4cbf420a2c",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    }
+   ]
+  },
+  "BoundaryBorderRank/SchonhagePacking.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label from author header comment; updated arXiv:2612.09548v1 Section 6 -> Section 7 docstring citation).",
+   "sha256_before": "666f9b6ccaec05cc10692b6a4c4cf9b9ad4d68b0a86e24350baacbee79206dd8",
+   "sha256_now": "e925698a3e1fc71212d037f16f81712bb685eb5ab9857317a3c2f762d2c85846",
+   "sha256_without_comments": "aec0f40f04a6257d25717b50369c86b08aad1f8664beb47b3e03d562c9070724",
+   "lines": [
+    {
+     "line": 8,
+     "before_sha256": "2d4de5e2bf0c7b1cc821a9838bf6d19ac7f04c3ba3713d1b531fdf4cbf420a2c",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    },
+    {
+     "line": 12,
+     "before": "(including `GF2`), answering the open border-rank question in `arXiv:2612.09548v1` (Sec. 6):",
+     "now": "(including `GF2`), partially answering the open border-rank question in `arXiv:2612.09548v1` (Sec. 7):",
+     "reason": "updated citation locator from Section 6 to Section 7 (Consequences and scope, Specialization) and scoped wording to partially answering"
+    }
+   ]
+  },
+  "BoundaryBorderRank/SchonhageTile.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
+   "sha256_before": "fe6787debd0b45b36ced30ed9e4cc0cac66f5ceaf2b978fb6326cef79c25e27d",
+   "sha256_now": "1622114dea0378549d411e91ec1ccfa6224fd755efd6e242e3b535e3bb417751",
+   "sha256_without_comments": "c73c74faf3b4be970d2e01b651b8f7ab2b29bf237523a13cd5e07f4fd8cf8013",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "2d4de5e2bf0c7b1cc821a9838bf6d19ac7f04c3ba3713d1b531fdf4cbf420a2c",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    }
+   ]
+  },
+  "BoundaryBorderRank/ShellDef.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
+   "sha256_before": "521113f7e4b67e609307f6d17ca211f7319c0a3a897ee332a6bb7d61b6b1b5a8",
+   "sha256_now": "7a3af1cd2fceb0ce41916232f31e7245736f615a9740855b28a47c7bfde236a5",
+   "sha256_without_comments": "9946e2c3965c931b0aa14c51bd3c6f6829baea6e946ed3b95c76bdc332403376",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "2d4de5e2bf0c7b1cc821a9838bf6d19ac7f04c3ba3713d1b531fdf4cbf420a2c",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    }
+   ]
+  },
+  "BoundaryBorderRank/UniversalBeats.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
+   "sha256_before": "f8dea9e7d0b4eceb3b793b71127d6db1b06d09bba37a6b623c260eff4141a4c1",
+   "sha256_now": "ddcc895fc8ba094c43b4ba3c5f848aa1c70f7aa01dfe497195ed436aa8b0fea0",
+   "sha256_without_comments": "0aed7b6f8736e22bf31ef4010fc2b5708f5a850041ed2e538398ea67929d8e8f",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "2d4de5e2bf0c7b1cc821a9838bf6d19ac7f04c3ba3713d1b531fdf4cbf420a2c",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    }
+   ]
+  },
+  "BoundaryBorderRank/Witnesses.lean": {
+   "why": "Comment-only public hygiene (removed internal tracking label from author header comment).",
+   "sha256_before": "6df4327ddc149d932af5002d7db46f8ffb8661d8e4b2c37eb877807cc05c7831",
+   "sha256_now": "ee73582abde4b39f826ad3dacb412e133e1d2116f2f9fd8b463529723a04a33d",
+   "sha256_without_comments": "72c524e92b1a96e880766cfefa750bc6be8ff5deaf6ff8c501fa8b1c786e0ae2",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "2d4de5e2bf0c7b1cc821a9838bf6d19ac7f04c3ba3713d1b531fdf4cbf420a2c",
+     "now": "Author: Keven Crick",
+     "redacted_reason": "pre-publication internal tracking label removed from author header comment"
+    }
+   ]
+  }
+ }
+}

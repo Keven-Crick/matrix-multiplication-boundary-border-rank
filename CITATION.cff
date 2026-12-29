@@ -1,0 +1,169 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, its zero-dependency pure-Init Lean 4.37.0 formalization (BoundaryBorderRank), or its offline reproducibility suite, please cite it as below together with the foundational prior art listed under references."
+type: software
+title: "Algebraic Border Rank of the One-Layer Boundary Shell of Matrix Multiplication: Exact Thin Families, Cornered Strict Separation, and Asymptotic Halving"
+version: 1.0.0
+date-released: "2026-12-29"
+doi: "10.5281/zenodo.25769232"
+license: Apache-2.0
+repository-code: "https://github.com/Keven-Crick/matrix-multiplication-boundary-border-rank"
+authors:
+  - family-names: "Crick"
+    given-names: "Keven"
+    email: "kevencrick@icloud.com"
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: "Independent Researcher"
+keywords:
+  - "border rank"
+  - "matrix multiplication"
+  - "one-layer boundary shell"
+  - "Koszul flattening"
+  - "Schonhage tile"
+  - "algebraic complexity theory"
+  - "Lean 4"
+  - "formal verification"
+references:
+  - type: article
+    title: "Exact Rank of the One-Layer Boundary of Matrix Multiplication"
+    authors:
+      - family-names: "Fan"
+        given-names: "Shuyang"
+      - family-names: "Wang"
+        given-names: "Ze"
+    year: 2026
+    url: "https://arxiv.org/abs/2612.09548v1"
+  - type: software
+    title: "matrix-multiplication-boundary-rank"
+    authors:
+      - family-names: "Fan"
+        given-names: "Shuyang"
+      - family-names: "Wang"
+        given-names: "Ze"
+    year: 2026
+    url: "https://github.com/Surd-AI-Research/matrix-multiplication-boundary-rank"
+  - type: article
+    title: "Border rank lower bounds beyond weak border apolarity"
+    authors:
+      - family-names: "Mańdziuk"
+        given-names: "Tomasz"
+    year: 2026
+    url: "https://arxiv.org/abs/2609.12121v1"
+  - type: article
+    title: "Partial and weighted matrix multiplication"
+    authors:
+      - family-names: "Vrana"
+        given-names: "Péter"
+    year: 2024
+    url: "https://arxiv.org/abs/2408.15728v1"
+  - type: article
+    title: "O(n^{2.7799}) complexity for n x n approximate matrix multiplication"
+    authors:
+      - family-names: "Bini"
+        given-names: "Dario"
+      - family-names: "Capovani"
+        given-names: "Milvio"
+      - family-names: "Romani"
+        given-names: "Francesco"
+      - family-names: "Lotti"
+        given-names: "Grazia"
+    journal: "Information Processing Letters"
+    volume: 8
+    issue: 5
+    start: 234
+    end: 235
+    year: 1979
+    doi: "10.1016/0020-0190(79)90113-3"
+  - type: article
+    title: "Partial and Total Matrix Multiplication"
+    authors:
+      - family-names: "Schönhage"
+        given-names: "Arnold"
+    journal: "SIAM Journal on Computing"
+    volume: 10
+    issue: 3
+    start: 434
+    end: 455
+    year: 1981
+    doi: "10.1137/0210032"
+  - type: article
+    title: "Rank and optimal computation of generic tensors"
+    authors:
+      - family-names: "Strassen"
+        given-names: "Volker"
+    journal: "Linear Algebra and its Applications"
+    volume: 52
+    start: 645
+    end: 685
+    year: 1983
+    doi: "10.1016/0024-3795(83)80041-X"
+  - type: article
+    title: "The border rank of the multiplication of 2 x 2 matrices is seven"
+    authors:
+      - family-names: "Landsberg"
+        given-names: "J. M."
+    journal: "Journal of the American Mathematical Society"
+    volume: 19
+    issue: 2
+    start: 447
+    end: 459
+    year: 2006
+    doi: "10.1090/S0894-0347-05-00506-0"
+  - type: article
+    title: "Equations for secant varieties of Veronese and other varieties"
+    authors:
+      - family-names: "Landsberg"
+        given-names: "J. M."
+      - family-names: "Ottaviani"
+        given-names: "Giorgio"
+    journal: "Annali di Matematica Pura ed Applicata"
+    volume: 192
+    issue: 4
+    start: 569
+    end: 606
+    year: 2013
+    doi: "10.1007/s10231-011-0238-6"
+  - type: article
+    title: "New Lower Bounds for the Border Rank of Matrix Multiplication"
+    authors:
+      - family-names: "Landsberg"
+        given-names: "Joseph M."
+      - family-names: "Ottaviani"
+        given-names: "Giorgio"
+    journal: "Theory of Computing"
+    volume: 11
+    issue: 11
+    start: 285
+    end: 298
+    year: 2015
+    doi: "10.4086/toc.2015.v011a011"
+  - type: book
+    title: "Algebraic Complexity Theory"
+    authors:
+      - family-names: "Bürgisser"
+        given-names: "Peter"
+      - family-names: "Clausen"
+        given-names: "Michael"
+      - family-names: "Shokrollahi"
+        given-names: "M. Amin"
+    publisher:
+      name: "Springer"
+    year: 1997
+    doi: "10.1007/978-3-662-03338-8"
+  - type: book
+    title: "Tensors: Geometry and Applications"
+    authors:
+      - family-names: "Landsberg"
+        given-names: "J. M."
+    publisher:
+      name: "American Mathematical Society"
+    year: 2012
+    doi: "10.1090/gsm/128"
+  - type: conference-paper
+    title: "The Lean 4 Theorem Prover and Programming Language"
+    authors:
+      - family-names: "de Moura"
+        given-names: "Leonardo"
+      - family-names: "Ullrich"
+        given-names: "Sebastian"
+    year: 2021
+    doi: "10.1007/978-3-030-79876-5_37"

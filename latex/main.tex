@@ -1,0 +1,1490 @@
+\documentclass[11pt]{article}
+\PassOptionsToPackage{hyphens}{url}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures{encoding = *, family = tt*}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdfauthor={Keven Crick},
+  pdftitle={Algebraic Border Rank of the One-Layer Boundary Shell of Matrix Multiplication: Exact Thin Families, Cornered Strict Separation, and Asymptotic Halving},
+  pdfsubject={Algebraic Complexity Theory; Tensor Border Rank; Formal Verification in Lean 4},
+  pdfkeywords={border rank, matrix multiplication, one-layer boundary shell, Koszul flattening, Schonhage tile, Lean 4}
+]{hyperref}
+
+\providecommand{\doi}[1]{}
+\renewcommand{\doi}[1]{doi:\,\href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{F}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\Sh}{\mathrm{Sh}}
+\newcommand{\Rbar}{\underline{R}}
+\newcommand{\mm}[3]{\langle #1,#2,#3\rangle}
+\newcommand{\tpair}{T_{\mathrm{pair}}}
+\newcommand{\tctwo}{T^{C}}
+\urlstyle{tt}
+\ExplSyntaxOn
+\tl_const:Nx \c_code_us_tl { \tl_to_str:n { _ } }
+\tl_const:Nx \c_code_sl_tl { \tl_to_str:n { / } }
+\DeclareRobustCommand{\code}[1]{%
+  \begingroup
+  \tl_set:Nx \l_tmpa_tl { \tl_to_str:n {#1} }%
+  \tl_replace_all:NVn \l_tmpa_tl \c_code_us_tl { \_\allowbreak }%
+  \tl_replace_all:NVn \l_tmpa_tl \c_code_sl_tl { /\allowbreak }%
+  \ifmmode\text{\ttfamily\upshape\l_tmpa_tl}\else{\ttfamily\upshape\l_tmpa_tl}\fi%
+  \endgroup
+}
+\ExplSyntaxOff
+\emergencystretch=1.5em
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.70}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\setlength{\bibsep}{2.5pt plus 1pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\title{\bfseries Algebraic Border Rank of the One-Layer Boundary Shell of Matrix Multiplication: Exact Thin Families, Cornered Strict Separation, and Asymptotic Halving}
+\author{Keven Crick\\
+  \small Independent Researcher \quad\textbar\quad
+  \href{mailto:kevencrick@icloud.com}{\nolinkurl{kevencrick@icloud.com}} \quad\textbar\quad
+  ORCID \href{https://orcid.org/0009-0005-1705-5205}{\nolinkurl{0009-0005-1705-5205}}}
+\date{Version 1.0.0 \quad\textbar\quad December 29, 2026\\
+  \small \doi{10.5281/zenodo.25769232} \quad\textbar\quad Concept DOI \doi{10.5281/zenodo.25769231}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The one-layer boundary shell $\Sh_\lambda(a,b,c) = H(a,b,c) + K_\lambda(a,b,c)$ ($\lambda \in \{0,1\}$) is the bilinear tensor obtained by deleting the embedded interior matrix-multiplication block $\mm{a}{b}{c}^{\mathrm{emb}}$ from $\mm{a+1}{b+1}{c+1}$, so that $\mm{a+1}{b+1}{c+1} = \mm{a}{b}{c}^{\mathrm{emb}} + \Sh_1(a,b,c)$ holds pointwise. Fan and Wang (\code{arXiv:2612.09548v1}, Theorem~1.1) determined its exact tensor rank $R_F(\Sh_\lambda(a,b,c)) = ab + bc + ca + 1 + \max(a+b,b+c,c+a) + \mathbf{1}_{\lambda=0,\,\min(a,b,c)\ge 2}$ over every field~$F$, and in Section~7 (``Consequences and scope'', paragraph ``Specialization'') showed that cornerless shells with $a,b,c \ge 2$ satisfy $\Rbar(\Sh_0(a,b,c)) \le h = ab + bc + ca + 1 + \max(a+b,b+c,c+a)$, exhibiting strict rank--border-rank separation for $\Sh_0$ while leaving the exact border rank open.
+
+This paper partially answers that open problem for the algebraic (formal-power-series) border rank $\Rbar_F$ over \emph{every} commutative field~$F$, including $\FF_2$ and $\FF_3$ and without algebraic-closure hypotheses. First, a characteristic-free Koszul $(3,1)$ lower bound $5c+5+\lambda \le 2\Rbar_F(\Sh_\lambda(1,1,c))$ paired with an exact $\{-1,0,1\}$ degree-$4$ $\Z[t]$ witness for $\Sh_0(1,1,1)$ and a degree-$1$ $\Z[t]$ $5$-term pair-extension block determines the exact border ranks $\Rbar_F(\Sh_0(1,1,c)) = \lfloor(5c+6)/2\rfloor$ for all $c \ge 1$ (and cyclic permutations) and $\Rbar_F(\Sh_1(1,1,2k+1)) = 5k+6$ for all $k \ge 0$, together with the sharp $1$-unit even bracket $5k+3 \le \Rbar_F(\Sh_1(1,1,2k)) \le 5k+4$ ($k \ge 1$), separating linearly from Fan and Wang's exact rank $3c+3$. Second, packing $\min(a,b,c)$ diagonal $\Sh_0(1,1,1)$ blocks improves Fan and Wang's Section~7 bound~$h$ by~$1$ for all $\min(a,b,c)\ge 2$ and extends separation to $\min(a,b,c)=1$; for the previously untouched cornered cubes $\Sh_1(n,n,n)$, strict separation $\Rbar_F(\Sh_1(n,n,n)) < 3n^2+2n+1$ holds for every $n \ge 2$, including the small-cube brackets $12 \le \Rbar_F(\Sh_0(2,2,2)) \le 15$ (vs.\ $h=17, R=18$), $12 \le \Rbar_F(\Sh_1(2,2,2)) \le 16 < 17$, $\Rbar_F(\Sh_0(3,3,3)) \le 31$ (vs.\ $h=34, R=35$), and $\Rbar_F(\Sh_1(3,3,3)) \le 32 < 34$. Third, lifting Sch\"onhage's (1981) partial-multiplication tile to a denominator-free $\{-1,0,1\}$ degree-$2$ $\Z[t]$ degeneration and separating all three faces on their \emph{second} coordinate yields a cyclic $3$-family packing establishing $\Rbar_F(\Sh_1(n,n,n)) \le \tfrac{3}{2}n^2 + 9n\lfloor\sqrt{n}\rfloor + 9n + 1$ for every $n \ge 1$---halving the $3n^2 + O(n)$ exact-rank and Section~7 leading constant on unit-step increments without altering the asymptotic exponent~$\omega$---complemented by a pure degree-$1$ partition achieving $\tfrac{9}{4}n^2+3n$ at $n=4q$. Fourth, across $12$ random $\FF_{10007}$ projections ($c\le 6$) for Koszul $(3,1)$ and $16$ random $\FF_{10007}$ projections for Koszul $(5,2)$ on $(2,2,2)$, the best observed ranks are $5c+5+\lambda$ and $67/68$---matching our certified lower bounds $5k+3$ and $\lceil 67/6\rceil = \lceil 68/6\rceil = 12$ (below the $90\times 90$ dimension cap~$15$) and pointing to beyond-weak border apolarity.
+
+All $252$ public theorems ($85$ definitions; $333$ total) are verified in zero-dependency pure-\code{Init} Lean~4.37.0 by \code{leanchecker --fresh} and Rust \code{nanoda} ($4{,}455$ declarations); Apache-2.0 offline artifacts are archived on Zenodo (\doi{10.5281/zenodo.25769232}; Concept \doi{10.5281/zenodo.25769231}) and hosted at \url{https://github.com/Keven-Crick/matrix-multiplication-boundary-border-rank}.
+\end{abstract}
+
+\section{Introduction, Prior Art, and Summary of Results}\label{sec:intro}
+
+\subsection{Context and the One-Layer Boundary Open Problem}
+
+Since Strassen's discovery of subcubic matrix multiplication~\cite{Strassen1969} and the exact determination of $2\times 2$ rank~\cite{Winograd1971,HopcroftKerr1971}, the bilinear complexity of the matrix-multiplication tensor $\mm{a}{b}{c}$ has been studied through two complementary lenses: exact tensor rank $R_F$~\cite{BrockettDobkin1976,Blaser1999,Blaser2003,Smirnov2013,Landsberg2014RankMM,Fawzi2022AlphaTensor} and border rank $\Rbar_F$, introduced by Bini, Capovani, Romani, and Lotti~\cite{BiniCapovaniRomaniLotti1979} and developed through approximate bilinear algorithms, Sch\"onhage's partial multiplication theorem, and Strassen's laser method~\cite{Bini1980Calcolo,BiniLottiRomani1980,Schonhage1981,Lickteig1984,Strassen1987,Strassen1988,CoppersmithWinograd1990,BurgisserClausenShokrollahi1997,Landsberg2012Tensors,Blaser2013,WilliamsXuXuZhou2024,AlmanDuanWilliamsXuXuZhou2025}.
+A natural structural question when passing from $\mm{a}{b}{c}$ to $\mm{a+1}{b+1}{c+1}$ is the complexity of the \emph{one-layer boundary shell}
+\begin{equation}\label{eq:unit-step-intro}
+  \mm{a+1}{b+1}{c+1} = \mm{a}{b}{c}^{\mathrm{emb}} + \Sh_1(a,b,c),
+\end{equation}
+and of its cornerless restriction $\Sh_0(a,b,c)$ obtained by dropping the single corner monomial $\alpha\beta\gamma$.
+The support of $\Sh_\lambda(a,b,c)$ is an explicit instance of Vrana's framework of partial and weighted matrix multiplication~\cite{Vrana2024PartialMM}, which reduces weighted matrix multiplication to powers of partial matrix multiplication through the support-rank exponent.
+
+Fan and Wang~\cite{FanWang2026BoundaryRank} (Theorem~1.1) established the exact tensor rank of $\Sh_\lambda(a,b,c)$ over every field~$F$ and for all integers $a,b,c \ge 1$ and $\lambda \in \{0,1\}$:
+\begin{equation}\label{eq:fan-wang-exact-rank}
+  R_F(\Sh_\lambda(a,b,c))
+  = ab + bc + ca + 1 + \max(a+b,b+c,c+a) + \mathbf{1}_{\lambda=0,\,\min(a,b,c)\ge 2}.
+\end{equation}
+For cubic shells $(a,b,c) = (n,n,n)$ with $n \ge 2$, equation~\eqref{eq:fan-wang-exact-rank} gives $R_F(\Sh_0(n,n,n)) = 3n^2 + 2n + 2$ and $R_F(\Sh_1(n,n,n)) = 3n^2 + 2n + 1$; for thin shells $(1,1,c)$ ($c \ge 1$), it gives $R_F(\Sh_\lambda(1,1,c)) = 3c + 3$ for both $\lambda \in \{0,1\}$.
+
+Crucially, Fan and Wang~\cite{FanWang2026BoundaryRank} also initiated the border-rank study of $\Sh_0$. In \textbf{Section~7 (``Consequences and scope'', paragraph ``Specialization'')}, they construct a border degeneration for cornerless shells with $a,b,c \ge 2$ showing
+\begin{equation}\label{eq:fan-wang-sec7-h}
+  \Rbar(\Sh_0(a,b,c)) \le h(a,b,c) := ab + bc + ca + 1 + \max(a+b,b+c,c+a) \qquad (a,b,c \ge 2).
+\end{equation}
+Although Fan and Wang phrase~\eqref{eq:fan-wang-sec7-h} for geometric border rank over an algebraically closed field, their specialization rescales an integral decomposition by $t$ and $t^{-1}$; multiplying the third factor by~$t$ yields an order-$1$ degeneration in $\Z[t]$, so~\eqref{eq:fan-wang-sec7-h} holds equally for algebraic border rank over \emph{every} field~$F$. Comparing~\eqref{eq:fan-wang-sec7-h} with~\eqref{eq:fan-wang-exact-rank} gave the first strict rank--border-rank separation for $\Sh_0(a,b,c)$ ($a,b,c \ge 2$), by $1$~unit, while leaving both the exact border rank of $\Sh_0$ and \emph{every} border-rank separation for the cornered shell $\Sh_1$ completely open. Their companion repository~\cite{FanWang2026BoundaryRepo} contains full-square multiplication counts, exponent thresholds, the manuscript source including the Section~7 specialization, and $44$~Lean~4.30.0 + Mathlib modules for a rank-$22$ $3\times 3$ companion study (including \code{SymmetricTwoKoszul.lean}), but contains no formalization of the border rank of the boundary shell.
+
+\paragraph{Notation disambiguation.}
+To prevent any collision with Fan and Wang's upper bound~$h(a,b,c)$ in~\eqref{eq:fan-wang-sec7-h}, we denote the monomial count of $\Sh_\lambda(a,b,c)$ throughout this paper by
+\begin{equation}\label{eq:monomial-count}
+  M_\lambda(a,b,c) := ab + bc + ca + a + b + c + \lambda.
+\end{equation}
+Notice that for all $a,b,c \ge 1$,
+\[
+  M_0(a,b,c) - \min(a,b,c) = ab + bc + ca + \max(a+b,b+c,c+a) = h(a,b,c) - 1.
+\]
+
+\paragraph{Explicit paper-level boundary.}
+Every theorem in the Lean~4.37.0 package \code{BoundaryBorderRank} bounds the \emph{algebraic (formal-power-series) border rank} $\Rbar_F(\Sh_\lambda(a,b,c))$ over an arbitrary commutative field~$F$. Whenever we state a strict separation $\Rbar_F(\Sh_\lambda) < R_F(\Sh_\lambda)$, the exact tensor rank $R_F(\Sh_\lambda)$ on the right-hand side is imported from Fan and Wang's Theorem~1.1~\eqref{eq:fan-wang-exact-rank} (proved on paper, outside the Lean kernel). Likewise, the classical coincidence of algebraic border rank and Zariski-closure (geometric) border rank over $\C$ and other algebraically closed fields is cited from~\cite{BurgisserClausenShokrollahi1997,Landsberg2012Tensors} rather than mechanized.
+
+\subsection{Related Work, Prior-Art Reconciliation, and Contribution Taxonomy}
+
+Table~\ref{tab:prior-art} reconciles all direct contemporary and classical prior art against our results under a four-category contribution classification (\emph{Original Discovery}, \emph{Rediscovery + Extension}, \emph{Formalization}, \emph{Independent Verification}). The underlying public literature check was executed on December 29, 2026 across arXiv, Crossref, GitHub, and Zenodo; paywalled venues and non-indexed manuscripts are not exhaustively audited, so global priority beyond the inspected public record is not claimed.
+
+\begin{table}[htbp]
+\centering
+\caption{Prior-art reconciliation and four-category contribution classification (public index audit dated December 29, 2026). All $\Sh_1$ separation, thin-family exactness, cyclic Sch\"onhage halving, and Koszul lower bounds are new relative to~\cite{FanWang2026BoundaryRank,FanWang2026BoundaryRepo}; all $\Sh_0$ upper bounds explicitly build on and improve~\cite[Section~7]{FanWang2026BoundaryRank}.}
+\label{tab:prior-art}
+\scriptsize\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Result Cluster} & \textbf{Category} & \textbf{Scope, Key Prior Art, and Explicit Boundaries} \\
+\midrule
+Exact thin-family $\Rbar_F(\Sh_0(1,1,c)) = \lfloor(5c{+}6)/2\rfloor$ (+ cyclic), odd $\Rbar_F(\Sh_1(1,1,2k{+}1)) = 5k{+}6$, even bracket $[5k{+}3,5k{+}4]$ &
+Original Discovery; Formalization &
+Partially answers Fan--Wang \S7~\cite{FanWang2026BoundaryRank}. Historical precedents at $c{=}1$: $\Rbar(\Sh_0(1,1,1))=5$ from Bini--Capovani--Romani--Lotti~\cite{BiniCapovaniRomaniLotti1979}; $\Rbar_{\C}(\Sh_1(1,1,1))\ge 6$ implied by Landsberg's $\Rbar_{\C}(\mm{2}{2}{2})=7$~\cite{Landsberg2006M2}. Our Koszul $(3,1)$ and $\tpair$ proofs hold over every field~$F$ including $\FF_2$. Even gap $[5k{+}3,5k{+}4]$ stays open. \\
+\addlinespace[3pt]
+Cornered cubic strict separation $\Rbar_F(\Sh_1(n,n,n)) < 3n^2{+}2n{+}1$ ($\forall n \ge 2$); small cubes $(2,2,2)$ and $(3,3,3)$ &
+Original Discovery; Formalization &
+Fan--Wang \S7 separated only cornerless $\Sh_0$ ($a,b,c\ge 2$), leaving $\Sh_1$ untouched. Establishes $\Sh_1(2,2,2)\le 16 < 17$, $\Sh_1(3,3,3)\le 32 < 34$, and strict separation for all $n\ge 2$ over every field~$F$. Exact-rank comparisons import $R_F$ from Fan--Wang Thm.~1.1 (paper-level). \\
+\addlinespace[3pt]
+Cyclic $3$-family Sch\"onhage packing (\code{packB}) and asymptotic $\tfrac{3}{2}n^2$ halving; degree-$1$ $\tfrac{9}{4}n^2{+}3n$ at $n{=}4q$ &
+Original Discovery; Rediscovery + Extension; Formalization &
+Lifts Sch\"onhage's (1981) partial-MM tile~\cite{Schonhage1981} to a denominator-free $\{-1,0,1\}$ degree-$2$ $\Z[t]$ degeneration valid over every field, and packs $3\,\mathrm{packB}(n)$ disjoint tiles cyclically via second-coordinate face separation. Halves the $3n^2{+}O(n)$ leading constant on unit-step increments; does not alter~$\omega$~\cite{AlmanDuanWilliamsXuXuZhou2025}. \\
+\addlinespace[3pt]
+Universal $\Sh_0(a,b,c) \le M_0{-}\min(a,b,c)$; improved $\Sh_0(2,2,2)\le 15$ and $\Sh_0(3,3,3)\le 31$ &
+Rediscovery + Extension; Formalization &
+Improves Fan--Wang \S7's bound $h = ab{+}bc{+}ca{+}1{+}\max(a{+}b,b{+}c,c{+}a)$ ($a,b,c\ge 2$, valid over every field via integral $t,t^{-1}$ scaling) by~$1$ for $\min\ge 2$, extends separation to $\min=1$ (beating $R$ by~$1$), and improves $17\to 15$ ($n{=}2$) and $34\to 31$ ($n{=}3$). \\
+\addlinespace[3pt]
+Characteristic-free Koszul $(3,1)$ and $\Z$-unimodular $(5,2)$ lower bounds plus random-projection rank probes &
+Rediscovery + Extension; Formalization; Independent Verification &
+Specializes Strassen~\cite{Strassen1983} and Landsberg--Ottaviani~\cite{LandsbergOttaviani2013,LandsbergOttaviani2015} over $F[[t]]$ without division (valid in $\mathrm{char}\,F \in \{2,3\}$). Companion to~\cite{Crick2026Gram4x2,Crick2026ExteriorBorderRank,Crick2026DualDichotomy}; shell support fits Vrana~\cite{Vrana2024PartialMM}. Exploratory random $\FF_{10007}$ projection probes observe best ranks $5c+5+\lambda$ ($12$ probes, $c\le 6$) for $K_{3,1}$ and $67/68$ ($16$ probes; certified lower bound~$12$) for $K_{5,2}$, suggesting beyond-weak border apolarity (Ma\'ndziuk~\cite{Mandziuk2026BorderApolarity}) for the open gaps. \\
+\addlinespace[3pt]
+Dual-kernel, dual-ISA pure-\code{Init} Lean~4.37.0 verification &
+Formalization; Independent Verification &
+All $252$ public theorems ($85$ public definitions) checked by \code{leanchecker --fresh} and independent Rust kernel \code{nanoda} ($4{,}455$ declarations, $0$ errors) with byte-identical \code{x86_64}/\code{aarch64} digests prior to $11$ comment-only edits and exact \code{leanexport} equivalence. Contrasts with Mathlib-based rank-$22$ companion repo~\cite{FanWang2026BoundaryRepo}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Summary of Main Theorems}
+
+Table~\ref{tab:headline-results} collects every headline theorem formalized in \code{BoundaryBorderRank}, its exact statement over an arbitrary field~$F$, and its relation to Fan and Wang's exact rank~$R$~\eqref{eq:fan-wang-exact-rank} and Section~7 bound~$h$~\eqref{eq:fan-wang-sec7-h}.
+
+\begin{table}[htbp]
+\centering
+\caption{Master inventory of formally verified border-rank bounds over every field~$F$ (including $\FF_2$ and $\FF_3$), compared against Fan and Wang's paper-level exact rank~$R$ (Theorem~1.1) and Section~7 cornerless bound~$h$~\cite{FanWang2026BoundaryRank}.}
+\label{tab:headline-results}
+\scriptsize\renewcommand{\arraystretch}{0.96}
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Family / Case} & \textbf{Verified Bound (Every Field $F$)} & \textbf{Fan--Wang $R$ / \S7 $h$} & \textbf{Lean Theorem Anchor \& Status} \\
+\midrule
+$\Sh_0(1,1,c)$, $c\ge 1$ (+ cyclic) & $\Rbar_F = \lfloor(5c+6)/2\rfloor$ & $R = 3c+3$ & \code{sh0_11c_exact_border_rank} (+ cyclic \code{1c1}, \code{c11}); \textbf{exact}, gap $\lceil c/2\rceil$ \\
+$\Sh_1(1,1,2k{+}1)$, $k\ge 0$ & $\Rbar_F = 5k+6$ & $R = 6k+6$ & \code{sh1_11_odd_exact_border_rank}; \textbf{exact}, gap $k$ ($k{=}0$: $6=6$) \\
+$\Sh_1(1,1,2k)$, $k\ge 1$ & $5k+3 \le \Rbar_F \le 5k+4$ & $R = 6k+3$ & \code{sh1_11_even_bracket}; $1$-unit open gap (certified $K_{3,1}$ LB $5k{+}3$; $12$ random $\FF_{10007}$ probes for $c\le 6$ observe rank $10k{+}6$) \\
+$\Sh_0(a,b,c)$, $a,b,c\ge 1$ & $\Rbar_F \le M_0(a,b,c) - \min(a,b,c)$ & $h{-}1$ ($\min\ge 2$); $R{-}1$ ($\min{=}1$) & \code{sh0_universal_beat_all_abc}; universal $1$-unit beat over $h$ \\
+$\Sh_0(2,2,2)$ & $12 \le \Rbar_F \le 15$ & $R = 18$, $h = 17$ & \code{sh0_222_bracket}; deg-$1$ $\Z[t]$ witness + $67$-pivot $K_{5,2}$ \\
+$\Sh_1(2,2,2)$ & $12 \le \Rbar_F \le 16$ & $R = 17$ & \code{sh1_222_strict_separation}; \textbf{new sep.}\ ($16<17$) + $68$-pivot $K_{5,2}$ \\
+$\Sh_0(3,3,3)$ & $\Rbar_F \le 31$ & $R = 35$, $h = 34$ & \code{sh0_333_border_rank_le_31}; tile + $T^C(2,3;2)$ + $11$ singletons \\
+$\Sh_1(3,3,3)$ & $\Rbar_F \le 32$ & $R = 34$ & \code{sh1_333_border_rank_le_32}; \textbf{new sep.}\ ($32<34$; $\le 31$ not in this package; follow-up reaches $\le 30$) \\
+$\Sh_0(4q,4q,4q)$ & $\Rbar_F \le 36q^2+12q = \tfrac{9}{4}n^2+3n$ & $R = 48q^2{+}8q{+}2$ ($q\ge 1$) & \code{sh0_4q_degree1_bound}; pure deg-$1$ $\{-1,0,1\}$ cyclic partition \\
+$\Sh_0(n,n,n)$, $n\ge 4$ & $\Rbar_F \le 3n^2{+}3n{-}3\,\mathrm{packB}(n)(m^2{-}1)$ & $R = 3n^2{+}2n{+}2$, $h = 3n^2{+}2n{+}1$ & \code{sh0_cube_schonhage_packing}; $m = \lfloor\sqrt{n}\rfloor$, $3$-way disjoint \\
+$\Sh_1(n,n,n)$, $n\ge 2$ & $\Rbar_F < 3n^2+2n+1$ & $R = 3n^2{+}2n{+}1$ & \code{sh1_cube_strict_separation_all_n}; \textbf{strict sep.}\ $\forall n\ge 2$ \\
+$\Sh_1(n,n,n)$, $n\ge 1$ & $2\Rbar_F \le 3n^2{+}18n\lfloor\sqrt{n}\rfloor{+}18n{+}2$ & $R, h \sim 3n^2$ & \code{sh1_cube_asymptotic_halving}; \textbf{halves constant} to $c_* \in [1,\tfrac{3}{2}]$ \\
+$\mm{n{+}1}{n{+}1}{n{+}1}$ step & $\Rbar_F(\mm{n{+}1}{\cdot}{\cdot}) \le \Rbar_F(\mm{n}{\cdot}{\cdot}) + r_1$ & exact step $3n^2{+}2n{+}1$ & \code{mm_succ_asymptotic_halving}; $r_1 \le \tfrac{3}{2}n^2{+}O(n^{3/2})$ ($\omega$ unchanged) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Algebraic Preliminaries and Formalized Definitions}\label{sec:prelim}
+
+\subsection{Fields, Formal Power Series, and Algebraic Border Rank}
+
+To work simultaneously over every characteristic without depending on external libraries, \code{BoundaryBorderRank/Field.lean} defines a minimal typeclass \code{Field (F : Type)} (at Lean universe level~$0$, which is mathematically harmless) encoding an abelian additive group, a commutative multiplicative monoid, left distributivity, $1 \neq 0$, a total inverse with $\mathrm{inv}(0) = 0$, and $a \neq 0 \implies a\cdot \mathrm{inv}(a) = 1$. Every ring and field law---including the unique ring homomorphism $\mathrm{ofInt} : \Z \to F$---is derived from these axioms. Four concrete kernel-checked instances establish non-vacuity across distinct characteristics: \code{GF2} ($\FF_2$ realized on \code{Bool} via \code{xor}/\code{and}/\code{id}), \code{QRat} ($\Q$ defined as the quotient of unreduced integer-positive pairs $(\code{num} : \code{Int},\, \code{den} : \code{Nat},\, 0 < \code{den})$ modulo cross-multiplication $p_1 q_2 = p_2 q_1$, via \code{Quotient rawRatSetoid}), \code{GF3} ($\FF_3$), and \code{GF5} ($\FF_5$).
+
+Over any field~$F$, \code{BoundaryBorderRank/FPS.lean} models formal power series as sequences \code{FPS F := Nat -> F}, representing $f(t) = \sum_{d=0}^\infty f(d)\,t^d \in F[[t]]$, with termwise addition and the Cauchy product
+\[
+  (f \cdot g)(d) := \sum_{k=0}^{d} f(k)\,g(d-k) \qquad (\code{fpsMul}).
+\]
+Every series $u \in F[[t]]$ with $u(0) \neq 0$ is a unit with explicit recursive inverse \code{fpsInv u} satisfying $u \cdot u^{-1} = 1$ (\code{fpsMul_inv_cancel}). Because $F[[t]]$ is a discrete valuation ring whose ideals are generated by powers of~$t$, Gaussian elimination pivoting on minimal $t$-valuation yields the following characteristic-free kernel lemma.
+
+\begin{lemma}[DVR Right-Kernel Lemma; \code{fps_exists_nonzero_kernel}]\label{lem:dvr-kernel}
+Let $F$ be any field, let $m < N$ be natural numbers, and let $V \in F[[t]]^{m \times N}$. Then there exists a column vector $x \in F[[t]]^N$ such that $Vx = 0$ identically in $F[[t]]^m$ and $x_j(0) \neq 0$ for at least one index $j \in \{0,\dots,N-1\}$.
+\end{lemma}
+
+\begin{proof}
+Proceed by induction on~$m$. If $m = 0$, take the first standard basis vector $x = e_0$, which satisfies $x_0(0) = 1 \neq 0$. For $m+1 < N+1$, examine row~$0$ of~$V$. If row~$0$ is identically zero in $F[[t]]$, apply the induction hypothesis to the remaining $m$ rows. Otherwise, by well-ordering of~$\N$ (\code{nat_exists_min}), select the minimum degree $v_0 \in \N$ at which some entry $V_{0,j_0}(v_0) \neq 0$. Writing $q_j(t) := t^{-v_0} V_{0,j}(t) \in F[[t]]$, the pivot $u := q_{j_0}$ satisfies $u(0) \neq 0$ and therefore has an inverse $u^{-1} \in F[[t]]$. Eliminating column~$j_0$ from rows $1,\dots,m$ produces an $m \times N$ matrix $V'_{i,k} = V_{i+1,k'} - V_{i+1,j_0} u^{-1} q_{k'}$ over $F[[t]]$ (with $k'$ ranging over $\{0,\dots,N\}\setminus\{j_0\}$). By induction, $V'y = 0$ for some $y \in F[[t]]^N$ with $y_{j_y}(0) \neq 0$. Setting $x_{j_0} := -u^{-1}\sum_{k} q_{k'} y_k$ and $x_{k'} := y_k$ preserves $x_{k'}(0) = y_{j_y}(0) \neq 0$ at $k' = \mathrm{removeIdx}(j_0, j_y)$ while annihilating all $m+1$ rows of~$V$.
+\end{proof}
+
+\begin{definition}[Algebraic Border Rank; \code{HasBorderRankGen}]\label{def:border-rank}
+Let $T : \mathrm{Fin}\,d_A \times \mathrm{Fin}\,d_B \times \mathrm{Fin}\,d_C \to F$ be a $3$-tensor over a field~$F$. We say that $T$ has \emph{algebraic border rank at most~$r$}, written $\Rbar_F(T) \le r$ (and formalized as \code{HasBorderRankGen T r}), if there exist an order $D \in \N$ and factor families $a : \mathrm{Fin}\,r \to \mathrm{Fin}\,d_A \to F[[t]]$, $b : \mathrm{Fin}\,r \to \mathrm{Fin}\,d_B \to F[[t]]$, $c : \mathrm{Fin}\,r \to \mathrm{Fin}\,d_C \to F[[t]]$ such that for all $(x,y,z)$,
+\begin{equation}\label{eq:fps-degen}
+  \sum_{k=0}^{r-1} \bigl(a_k(x) \cdot b_k(y) \cdot c_k(z)\bigr)(d) =
+  \begin{cases}
+    0, & 0 \le d < D,\\
+    T(x,y,z), & d = D.
+  \end{cases}
+\end{equation}
+The exact algebraic border rank $\Rbar_F(T)$ is the least $r \in \N$ satisfying~\eqref{eq:fps-degen}.
+\end{definition}
+
+Truncating each factor series above degree~$D$ leaves coefficients at degrees $d \le D$ unchanged, so formal-power-series and polynomial degenerations define the same invariant~\cite[Ch.~15, 20]{BurgisserClausenShokrollahi1997}. Over $\C$ (and over any algebraically closed field), algebraic border rank equals Zariski-closure (geometric) border rank~\cite{BurgisserClausenShokrollahi1997,Landsberg2012Tensors}.
+
+The module \code{BoundaryBorderRank/BorderOps.lean} establishes the standard calculus for \code{HasBorderRankGen} over every field~$F$: monotonicity (\code{hasBorderRankGen_mono}), rank-$1$ singletons (\code{hasBorderRankGen_single}), subadditivity via exact degree-shifting $t^{D-D_i}$ (\code{hasBorderRankGen_add}, \code{hasBorderRankGen_finSum}), functoriality under linear maps (\code{hasBorderRankGen_linear_map}), embeddings (\code{hasBorderRankGen_embed}), and reindexings (\code{hasBorderRankGen_reindex}), and cyclic symmetry $(A,B,C)\mapsto(B,C,A)$ (\code{hasBorderRankGen_cycle_ABC}). Particularly useful for characteristic-free upper bounds is the integer polynomial lift (\code{hasBorderRankGen_of_intPoly}): any exact identity of the form~\eqref{eq:fps-degen} with factors in $\Z[t]$ and target tensor $T_\Z$ pushes forward along $\mathrm{ofInt} : \Z \to F$ to establish $\Rbar_F(\mathrm{ofInt}\circ T_\Z) \le r$ simultaneously over \emph{every} field~$F$, including $\FF_2$ (where any even coefficient such as $\pm 2$ reduces to~$0$ while preserving the exact cancellation).
+
+\subsection{The One-Layer Boundary Shell and Unit-Step Decomposition}
+
+Following Fan and Wang~\cite[eqs.~(1)--(2)]{FanWang2026BoundaryRank}, \code{BoundaryBorderRank/ShellDef.lean} partitions the index set of a $(p+1)\times(q+1)$ matrix into four disjoint blocks via the inductive type \code{ModeIdx p q}, with explicit verified bijection \code{modeToFin}/\code{finToMode} onto $\mathrm{Fin}((p+1)(q+1))$:
+\[
+  \mathrm{old}(i,j) \text{ for } (i,j) \in [p]\times[q], \qquad
+  \mathrm{plus}(i) = (i,q), \qquad
+  \mathrm{minus}(j) = (p,j), \qquad
+  \mathrm{corner} = (p,q).
+\]
+Writing the three matrix spaces as $A \in F^{(a+1)\times(b+1)}$, $B \in F^{(b+1)\times(c+1)}$, and $C \in F^{(c+1)\times(a+1)}$ with block coordinates $(A_{ij}, A_+^i, A_-^j, \alpha)$, $(B_{jk}, B_+^j, B_-^k, \beta)$, and $(C_{ki}, C_+^k, C_-^i, \gamma)$, the \emph{one-layer boundary shell} $\Sh_\lambda(a,b,c) = H(a,b,c) + K_\lambda(a,b,c)$ ($\lambda \in F$, specifically $\lambda \in \{0,1\}$) is the trilinear form
+\begin{align}
+  H(a,b,c) &= \underbrace{\sum_{i=0}^{a-1}\sum_{j=0}^{b-1} A_{ij} B_+^j C_-^i}_{\text{Face }A\; (ab)}
+            + \underbrace{\sum_{j=0}^{b-1}\sum_{k=0}^{c-1} A_-^j B_{jk} C_+^k}_{\text{Face }B\; (bc)}
+            + \underbrace{\sum_{k=0}^{c-1}\sum_{i=0}^{a-1} A_+^i B_-^k C_{ki}}_{\text{Face }C\; (ca)}, \label{eq:shell-faces}\\
+  K_\lambda(a,b,c) &= \underbrace{\sum_{i=0}^{a-1} A_+^i \beta C_-^i}_{\text{Edge }A\; (a)}
+                    + \underbrace{\sum_{j=0}^{b-1} A_-^j B_+^j \gamma}_{\text{Edge }B\; (b)}
+                    + \underbrace{\sum_{k=0}^{c-1} \alpha B_-^k C_+^k}_{\text{Edge }C\; (c)}
+                    + \lambda\,\alpha\beta\gamma. \label{eq:shell-edges}
+\end{align}
+Its support has $M_\lambda(a,b,c) = ab+bc+ca+a+b+c+\lambda$ nonzero entries, formalized term-for-term by \code{shTensorMode} and \code{shTensor}. Figure~\ref{fig:shell-geometry}(a) illustrates this four-block coordinate geometry. Three immediate structural identities hold over every field~$F$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Corner addition} (\code{hasBorderRankGen_sh1_of_sh0}): $\Rbar_F(\Sh_1(a,b,c)) \le \Rbar_F(\Sh_0(a,b,c)) + 1$, by adding the rank-$1$ corner tensor $\alpha\beta\gamma$.
+  \item \emph{Cyclic invariance} (\code{hasBorderRankGen_sh_cycle}): $\Rbar_F(\Sh_\lambda(b,c,a)) = \Rbar_F(\Sh_\lambda(a,b,c))$.
+  \item \emph{Unit-step decomposition} (\code{mm_succ_border_rank_le}): denoting $\mm{a}{b}{c} = \sum_{i,j,k} A_{ij}B_{jk}C_{ki}$ (\code{mmTensor}), the coordinate bijection \code{mmToShellIdx} gives the exact pointwise identity $\mm{a+1}{b+1}{c+1} = \mm{a}{b}{c}^{\mathrm{emb}} + \Sh_1(a,b,c)$, and hence
+  \begin{equation}\label{eq:mm-succ}
+    \Rbar_F(\mm{a+1}{b+1}{c+1}) \le \Rbar_F(\mm{a}{b}{c}) + \Rbar_F(\Sh_1(a,b,c)).
+  \end{equation}
+\end{enumerate}
+
+% Requires in preamble: \usepackage{tikz,amsmath,amssymb}, \usetikzlibrary{arrows.meta}
+\begin{figure}[htbp]
+\centering
+\definecolor{okOrange}{HTML}{E69F00}\definecolor{okSky}{HTML}{56B4E9}\definecolor{okGreen}{HTML}{009E73}\definecolor{okYellow}{HTML}{F0E442}\definecolor{okBlue}{HTML}{0072B2}\definecolor{okRed}{HTML}{D55E00}\definecolor{okPurple}{HTML}{CC79A7}%
+\begin{tikzpicture}[
+  font=\sffamily\fontsize{6.8}{8.2}\selectfont,
+  sm/.style={inner sep=0pt, font=\sffamily\fontsize{6.2}{7.5}\selectfont},
+  ti/.style={inner sep=0pt, font=\sffamily\fontsize{5.6}{6.8}\selectfont},
+  pl/.style={inner sep=0pt, anchor=base west, font=\sffamily\fontsize{7.3}{8.8}\selectfont},
+  arr/.style={-{Stealth[length=3.6pt,width=2.4pt]}}
+]
+
+% =========================================================================
+% Panel (a): One-layer boundary shell Sh_lambda(a, b, c) decomposition
+% =========================================================================
+\node[pl] at (0.0, 6.45) {\textbf{(a)}~One-layer shell $\mathrm{Sh}_\lambda(a,b,c)$ in $\langle a{+}1,b{+}1,c{+}1\rangle$};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (0.0, 0.0) rectangle (7.65, 6.22);
+
+% Three partitioned matrices A, B, C (compact spacing)
+\begin{scope}[shift={(0.32, 4.02)}]
+  \fill[black!7] (0, 0.44) rectangle (1.38, 1.56);
+  \fill[okBlue!24] (1.38, 0.44) rectangle (1.84, 1.56);
+  \fill[okGreen!24] (0, 0.0) rectangle (1.38, 0.44);
+  \fill[okRed!35] (1.38, 0.0) rectangle (1.84, 0.44);
+  \draw[black!60, line width=0.5pt] (0, 0) rectangle (1.84, 1.56);
+  \draw[black!45, line width=0.4pt] (1.38, 0) -- (1.38, 1.56) (0, 0.44) -- (1.84, 0.44);
+  \node[sm, text=black!65] at (0.69, 1.00) {$\mathrm{old}\; A_{ij}$};
+  \node[ti, text=okBlue!90!black] at (1.61, 1.00) {$A_+^i$};
+  \node[ti, text=okGreen!80!black] at (0.69, 0.22) {$A_-^j$};
+  \node[ti, text=okRed!85!black] at (1.61, 0.22) {$\alpha$};
+  \node[ti, align=center, anchor=south] at (0.92, 1.63) {\textbf{Mode $A$}\\ $(a{+}1){\times}(b{+}1)$};
+\end{scope}
+
+\begin{scope}[shift={(2.90, 4.02)}]
+  \fill[black!7] (0, 0.44) rectangle (1.38, 1.56);
+  \fill[okBlue!24] (1.38, 0.44) rectangle (1.84, 1.56);
+  \fill[okGreen!24] (0, 0.0) rectangle (1.38, 0.44);
+  \fill[okRed!35] (1.38, 0.0) rectangle (1.84, 0.44);
+  \draw[black!60, line width=0.5pt] (0, 0) rectangle (1.84, 1.56);
+  \draw[black!45, line width=0.4pt] (1.38, 0) -- (1.38, 1.56) (0, 0.44) -- (1.84, 0.44);
+  \node[sm, text=black!65] at (0.69, 1.00) {$\mathrm{old}\; B_{jk}$};
+  \node[ti, text=okBlue!90!black] at (1.61, 1.00) {$B_+^j$};
+  \node[ti, text=okGreen!80!black] at (0.69, 0.22) {$B_-^k$};
+  \node[ti, text=okRed!85!black] at (1.61, 0.22) {$\beta$};
+  \node[ti, align=center, anchor=south] at (0.92, 1.63) {\textbf{Mode $B$}\\ $(b{+}1){\times}(c{+}1)$};
+\end{scope}
+
+\begin{scope}[shift={(5.48, 4.02)}]
+  \fill[black!7] (0, 0.44) rectangle (1.38, 1.56);
+  \fill[okBlue!24] (1.38, 0.44) rectangle (1.84, 1.56);
+  \fill[okGreen!24] (0, 0.0) rectangle (1.38, 0.44);
+  \fill[okRed!35] (1.38, 0.0) rectangle (1.84, 0.44);
+  \draw[black!60, line width=0.5pt] (0, 0) rectangle (1.84, 1.56);
+  \draw[black!45, line width=0.4pt] (1.38, 0) -- (1.38, 1.56) (0, 0.44) -- (1.84, 0.44);
+  \node[sm, text=black!65] at (0.69, 1.00) {$\mathrm{old}\; C_{ki}$};
+  \node[ti, text=okBlue!90!black] at (1.61, 1.00) {$C_+^k$};
+  \node[ti, text=okGreen!80!black] at (0.69, 0.22) {$C_-^i$};
+  \node[ti, text=okRed!85!black] at (1.61, 0.22) {$\gamma$};
+  \node[ti, align=center, anchor=south] at (0.92, 1.63) {\textbf{Mode $C$}\\ $(c{+}1){\times}(a{+}1)$};
+\end{scope}
+
+% Legend strip
+\fill[black!7] (0.32, 3.55) rectangle (0.54, 3.74);
+\draw[black!45, line width=0.3pt] (0.32, 3.55) rectangle (0.54, 3.74);
+\node[ti, anchor=west] at (0.61, 3.645) {interior $\langle a,b,c\rangle$};
+\fill[okBlue!24] (2.36, 3.55) rectangle (2.58, 3.74);
+\draw[black!45, line width=0.3pt] (2.36, 3.55) rectangle (2.58, 3.74);
+\node[ti, anchor=west] at (2.65, 3.645) {$\mathrm{plus}$ col.};
+\fill[okGreen!24] (3.92, 3.55) rectangle (4.14, 3.74);
+\draw[black!45, line width=0.3pt] (3.92, 3.55) rectangle (4.14, 3.74);
+\node[ti, anchor=west] at (4.21, 3.645) {$\mathrm{minus}$ row};
+\fill[okRed!35] (5.68, 3.55) rectangle (5.90, 3.74);
+\draw[black!45, line width=0.3pt] (5.68, 3.55) rectangle (5.90, 3.74);
+\node[ti, anchor=west] at (5.97, 3.645) {corner $\alpha,\beta,\gamma$};
+
+% Face blocks box
+\fill[okBlue!8] (0.24, 2.22) rectangle (7.41, 3.36);
+\draw[okBlue!55, rounded corners=1.5pt, line width=0.45pt] (0.24, 2.22) rectangle (7.41, 3.36);
+\node[sm, anchor=west, text=okBlue!90!black] at (0.38, 3.16) {\textbf{Three face blocks $H(a,b,c)$} (Fan--Wang eq.~(1)):};
+\node[ti, anchor=west] at (0.38, 2.82) {Face $A$: $\sum_{i,j} A_{ij} B_+^j C_-^i$ ($ab$) \quad Face $B$: $\sum_{j,k} A_-^j B_{jk} C_+^k$ ($bc$)};
+\node[ti, anchor=west] at (0.38, 2.46) {Face $C$: $\sum_{k,i} A_+^i B_-^k C_{ki}$ ($ca$) \quad subtotal: $ab + bc + ca$};
+
+% Edge lines + corner box
+\fill[okOrange!10] (0.24, 1.04) rectangle (7.41, 2.10);
+\draw[okOrange!70!black, rounded corners=1.5pt, line width=0.45pt] (0.24, 1.04) rectangle (7.41, 2.10);
+\node[sm, anchor=west, text=okOrange!80!black] at (0.38, 1.90) {\textbf{Three edge lines $+$ corner $K_\lambda(a,b,c)$} (eq.~(2)):};
+\node[ti, anchor=west] at (0.38, 1.56) {Edges: $\sum_i A_+^i \beta C_-^i$ ($a$) $+ \sum_j A_-^j B_+^j \gamma$ ($b$) $+ \sum_k \alpha B_-^k C_+^k$ ($c$)};
+\node[ti, anchor=west] at (0.38, 1.24) {Corner: $\lambda\,\alpha\beta\gamma$ \quad ($\lambda{=}0$: cornerless $\mathrm{Sh}_0$; \; $\lambda{=}1$: cornered $\mathrm{Sh}_1$)};
+
+% Unit-step identity footer (two centered lines, strictly inside box)
+\fill[black!5] (0.24, 0.16) rectangle (7.41, 0.92);
+\draw[black!35, line width=0.35pt] (0.24, 0.16) rectangle (7.41, 0.92);
+\node[ti, align=center] at (3.825, 0.68) {Monomials: $M_\lambda(a,b,c) = ab + bc + ca + a + b + c + \lambda$};
+\node[ti, align=center, text=okBlue!90!black] at (3.825, 0.36) {\textbf{Unit step:} $\langle a{+}1,b{+}1,c{+}1\rangle = \langle a,b,c\rangle^{\mathrm{emb}} + \mathrm{Sh}_1(a,b,c)$};
+
+% =========================================================================
+% Panel (b): Cyclic 3-family Schonhage tile packing (packB)
+% =========================================================================
+\node[pl] at (7.95, 6.45) {\textbf{(b)}~Cyclic Sch\"onhage packing ($\mathrm{packB}(n)$, $e{=}\lfloor\sqrt{n}\rfloor{+}1$)};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (7.95, 0.0) rectangle (16.00, 6.22);
+
+% Face C
+\begin{scope}[shift={(8.32, 3.68)}]
+  \fill[black!4] (0, 0) rectangle (2.06, 2.02);
+  \fill[okOrange!28] (0.05, 0.05) rectangle (0.86, 1.86);
+  \foreach \x in {0.21, 0.37, 0.53, 0.69} {
+    \draw[okOrange!80!black, line width=0.35pt] (\x, 0.05) -- (\x, 1.86);
+  }
+  \foreach \rx in {1.08, 1.54} {
+    \foreach \ry in {0.06, 0.53, 1.00, 1.47} {
+      \fill[okBlue!28] (\rx, \ry) rectangle (\rx+0.42, \ry+0.41);
+      \draw[okBlue!85!black, line width=0.4pt] (\rx, \ry) rectangle (\rx+0.42, \ry+0.41);
+    }
+  }
+  \draw[black!60, line width=0.5pt] (0, 0) rectangle (2.06, 2.02);
+  \draw[black!75, densely dashed, line width=0.55pt] (1.03, -0.05) -- (1.03, 2.07);
+  \node[ti, anchor=south] at (1.03, 2.13) {\textbf{Face $C$} ($n{\times}n$)};
+  \node[ti, anchor=north] at (0.51, -0.07) {$2\text{nd}{<}s$};
+  \node[ti, anchor=north] at (1.55, -0.07) {$2\text{nd}{\ge}s$};
+  \node[ti, text=okOrange!80!black, fill=white, fill opacity=0.84, text opacity=1, inner sep=1pt] at (0.46, 0.96) {$A$-slices};
+  \node[ti, text=okBlue!90!black, fill=white, fill opacity=0.84, text opacity=1, inner sep=1pt] at (1.52, 0.96) {$e{\times}e$};
+\end{scope}
+
+% Face B
+\begin{scope}[shift={(10.94, 3.68)}]
+  \fill[black!4] (0, 0) rectangle (2.06, 2.02);
+  \fill[okBlue!26] (0.05, 0.05) rectangle (0.86, 1.86);
+  \foreach \x in {0.21, 0.37, 0.53, 0.69} {
+    \draw[okBlue!85!black, line width=0.35pt] (\x, 0.05) -- (\x, 1.86);
+  }
+  \foreach \rx in {1.08, 1.54} {
+    \foreach \ry in {0.06, 0.53, 1.00, 1.47} {
+      \fill[okGreen!28] (\rx, \ry) rectangle (\rx+0.42, \ry+0.41);
+      \draw[okGreen!80!black, line width=0.4pt] (\rx, \ry) rectangle (\rx+0.42, \ry+0.41);
+    }
+  }
+  \draw[black!60, line width=0.5pt] (0, 0) rectangle (2.06, 2.02);
+  \draw[black!75, densely dashed, line width=0.55pt] (1.03, -0.05) -- (1.03, 2.07);
+  \node[ti, anchor=south] at (1.03, 2.13) {\textbf{Face $B$} ($n{\times}n$)};
+  \node[ti, anchor=north] at (0.51, -0.07) {$2\text{nd}{<}s$};
+  \node[ti, anchor=north] at (1.55, -0.07) {$2\text{nd}{\ge}s$};
+  \node[ti, text=okBlue!90!black, fill=white, fill opacity=0.84, text opacity=1, inner sep=1pt] at (0.46, 0.96) {$C$-slices};
+  \node[ti, text=okGreen!80!black, fill=white, fill opacity=0.84, text opacity=1, inner sep=1pt] at (1.52, 0.96) {$e{\times}e$};
+\end{scope}
+
+% Face A
+\begin{scope}[shift={(13.56, 3.68)}]
+  \fill[black!4] (0, 0) rectangle (2.06, 2.02);
+  \fill[okGreen!26] (0.05, 0.05) rectangle (0.86, 1.86);
+  \foreach \x in {0.21, 0.37, 0.53, 0.69} {
+    \draw[okGreen!80!black, line width=0.35pt] (\x, 0.05) -- (\x, 1.86);
+  }
+  \foreach \rx in {1.08, 1.54} {
+    \foreach \ry in {0.06, 0.53, 1.00, 1.47} {
+      \fill[okOrange!28] (\rx, \ry) rectangle (\rx+0.42, \ry+0.41);
+      \draw[okOrange!80!black, line width=0.4pt] (\rx, \ry) rectangle (\rx+0.42, \ry+0.41);
+    }
+  }
+  \draw[black!60, line width=0.5pt] (0, 0) rectangle (2.06, 2.02);
+  \draw[black!75, densely dashed, line width=0.55pt] (1.03, -0.05) -- (1.03, 2.07);
+  \node[ti, anchor=south] at (1.03, 2.13) {\textbf{Face $A$} ($n{\times}n$)};
+  \node[ti, anchor=north] at (0.51, -0.07) {$2\text{nd}{<}s$};
+  \node[ti, anchor=north] at (1.55, -0.07) {$2\text{nd}{\ge}s$};
+  \node[ti, text=okGreen!80!black, fill=white, fill opacity=0.84, text opacity=1, inner sep=1pt] at (0.46, 0.96) {$B$-slices};
+  \node[ti, text=okOrange!80!black, fill=white, fill opacity=0.84, text opacity=1, inner sep=1pt] at (1.52, 0.96) {$e{\times}e$};
+\end{scope}
+
+% Clean non-overlapping cyclic arrows
+\draw[arr, okBlue!90!black, line width=0.75pt] (10.38, 4.98) to[bend left=20] (11.12, 4.98);
+\draw[arr, okGreen!80!black, line width=0.75pt] (13.00, 4.98) to[bend left=20] (13.74, 4.98);
+\draw[arr, okOrange!85!black, line width=0.75pt] (15.10, 3.24) -- (15.10, 3.04) -- (8.78, 3.04) -- (8.78, 3.24);
+\node[ti, text=okOrange!85!black, inner sep=0.5pt] at (11.94, 2.84) {cyclic shift $(A,B,C)\to(B,C,A)$ pairs $A$-rects $\to$ $A$-slices (on Face $C$)};
+
+% Single Schonhage tile box (strictly inside 8.18..15.77)
+\fill[okGreen!8] (8.18, 1.24) rectangle (15.77, 2.66);
+\draw[okGreen!65!black, rounded corners=1.5pt, line width=0.45pt] (8.18, 1.24) rectangle (15.77, 2.66);
+\node[sm, anchor=west, text=okGreen!80!black] at (8.32, 2.46) {\textbf{Sch\"onhage deg-2 $\{-1,0,1\}$ tile over $\mathbb{Z}[t]$} ($m{=}\lfloor\sqrt{n}\rfloor$, $e{=}m{+}1$):};
+\node[ti, anchor=west] at (8.32, 2.12) {Covers $\langle e,1,e\rangle \oplus \langle 1,m^2,1\rangle$ ($e^2{+}m^2$ terms) in border rank $e^2{+}1$};
+\node[ti, anchor=west] at (8.32, 1.78) {Saving $m^2{-}1$/tile; \; $b = \mathrm{packB}(n) = \min\big(s,\;\lfloor\frac{n-s}{e}\rfloor\lfloor\frac{n}{e}\rfloor\big)$ per family};
+\node[ti, anchor=west, text=black!75] at (8.32, 1.44) {2nd-coord split ($<s$ vs.\ $\ge s$) enforces 3-way face disjointness};
+
+% Asymptotic halving result bar (strictly inside 8.18..15.77)
+\fill[black!5] (8.18, 0.16) rectangle (15.77, 1.08);
+\draw[black!35, line width=0.35pt] (8.18, 0.16) rectangle (15.77, 1.08);
+\node[ti, align=center] at (11.975, 0.80) {$\underline{R}_F(\mathrm{Sh}_0(n,n,n)) \le 3n^2{+}3n{-}3\,\mathrm{packB}(n)(m^2{-}1)$ \quad ($n\ge 4$, $\forall F$)};
+\node[ti, align=center, text=okBlue!90!black] at (11.975, 0.42) {\textbf{Halving:} $\underline{R}_F(\mathrm{Sh}_1(n,n,n)) \le \tfrac{3}{2}n^2{+}9n\lfloor\sqrt{n}\rfloor{+}9n{+}1$ \; (vs.\ $R{=}3n^2{+}2n{+}1$)};
+
+\end{tikzpicture}
+\caption{Geometric structure of the one-layer boundary shell and cyclic Sch\"onhage packing. \textbf{(a)}~Partition of $(a{+}1)\times(b{+}1)$, $(b{+}1)\times(c{+}1)$, and $(c{+}1)\times(a{+}1)$ matrix coordinates into interior $\mathrm{old}$, $\mathrm{plus}$, $\mathrm{minus}$, and $\mathrm{corner}$ blocks, decomposing $\mathrm{Sh}_\lambda(a,b,c) = H(a,b,c) + K_\lambda(a,b,c)$ into three faces ($ab{+}bc{+}ca$), three edges ($a{+}b{+}c$), and the corner $\lambda\,\alpha\beta\gamma$. \textbf{(b)}~For cubic shells ($n\ge 4$), splitting every $n\times n$ face on its \emph{second} coordinate at $s = \lfloor n/2\rfloor$ (with $s=1$ when $n<2e$) separates all $e\times e$ tile rectangles ($\text{2nd coord}\ge s$) from all $m^2$-monomial partner slices ($\text{2nd coord}<b\le s$) simultaneously across all three cyclic rotations, carving $\frac{3}{2}n^2 + O(n^{3/2})$ out of the $3n^2+3n+\lambda$ shell over every field~$F$.}
+\label{fig:shell-geometry}
+\end{figure}
+
+
+\section{Characteristic-Free Koszul \texorpdfstring{$(3,1)$}{(3,1)} and \texorpdfstring{$\Z$}{Z}-Unimodular Koszul \texorpdfstring{$(5,2)$}{(5,2)} Lower Bounds}\label{sec:koszul}
+
+Over algebraically closed fields, matrix-flattening and Koszul Young-flattening border-rank lower bounds are usually derived via Zariski lower semicontinuity of matrix rank~\cite{Strassen1983,LandsbergOttaviani2013,LandsbergOttaviani2015,HauensteinIkenmeyerLandsberg2013}. To obtain bounds valid over \emph{every} field~$F$---in particular $\FF_2$ and $\FF_3$---we bypass Zariski topology entirely and operate directly over the discrete valuation ring $F[[t]]$ using Lemma~\ref{lem:dvr-kernel}.
+
+\subsection{General \texorpdfstring{$F[[t]]$}{F[[t]]} Flattening Template}
+
+\begin{proposition}[{General $F[[t]]$ Flattening Lower Bound; \code{fps_border_rank_lb_general}}]\label{prop:fps-flattening}
+Let $T \in F^{d_A \times d_B \times d_C}$, and let $K : F^N \to F^M$ be a linear map that is injective on $F^N$. Suppose there exists a constant $r_1 \in \N$ such that for every order-$D$, rank-$r$ formal-power-series degeneration $(a,b,c)$ of~$T$, there exists a family $R : \mathrm{Fin}\,r \times \mathrm{Fin}\,r_1 \times \mathrm{Fin}\,N \to F[[t]]$ with the property that whenever $v \in F[[t]]^N$ satisfies $\sum_{j=0}^{N-1} R_{k,t,j}\,v_j = 0$ in $F[[t]]$ for all $(k,t) \in \mathrm{Fin}\,r \times \mathrm{Fin}\,r_1$, its constant term $v(0) \in F^N$ lies in $\ker K$. Then $N \le r \cdot r_1$, and in particular $\Rbar_F(T) \ge \lceil N / r_1 \rceil$.
+\end{proposition}
+
+\begin{proof}
+Suppose for contradiction that $r \cdot r_1 < N$. Flattening the indices $(k,t)$ yields an $(r r_1) \times N$ matrix over $F[[t]]$. By Lemma~\ref{lem:dvr-kernel}, there exists $v \in F[[t]]^N$ in its right kernel with $v_{j_0}(0) \neq 0$ for some~$j_0$. By hypothesis, $K(v(0)) = 0$, contradicting the injectivity of~$K$.
+\end{proof}
+
+Applying Proposition~\ref{prop:fps-flattening} with $r_1 = 1$ to the three ordinary matrix flattenings yields \code{border_rank_ge_of_modeA_inj}, \code{border_rank_ge_of_modeB_inj}, and \code{border_rank_ge_of_modeC_inj}: if a mode flattening of~$T$ is injective, then $\Rbar_F(T)$ is at least that mode's dimension. For $\Sh_1(n,n,n)$, every Mode-$A$ slice is nonzero on a distinct support position (faces $A,B,C$, edges $A,B,C$, and corner), giving the immediate floor $\Rbar_F(\Sh_1(n,n,n)) \ge (n+1)^2$.
+
+\subsection{Koszul \texorpdfstring{$(3,1)$}{(3,1)} and \texorpdfstring{$(5,2)$}{(5,2)} Flattenings Without Division}
+
+Given a $3$-tensor $T \in F^{d_A \times d_B \times d_C}$ and an $m$-slice linear projection $P : \mathrm{Fin}\,m \to \mathrm{Fin}\,d_A \to F$, let $S_s(y,z) := \sum_{x=0}^{d_A-1} P_{s,x} T(x,y,z)$ (\code{projSlice}) denote the $s$-th projected slice ($0 \le s < m$).
+
+\begin{proposition}[Characteristic-Free Koszul $(3,1)$ Bound; \code{koszul31_border_rank_lb}]\label{prop:koszul31}
+For $m = 3$, define the Koszul $(3,1)$ linear map $K_{3,1}(S) : (F^{d_B})^3 \to (F^{d_C})^3$ (\code{koszul31Apply}) on $v = (v_0,v_1,v_2)$ by the three row blocks
+\[
+  \bigl(S_1 v_0 - S_0 v_1,\;\; S_2 v_0 - S_0 v_2,\;\; S_2 v_1 - S_1 v_2\bigr).
+\]
+If $K_{3,1}(S)$ is injective when restricted to $N$ chosen columns $\mathrm{colIdx} : \mathrm{Fin}\,N \to \mathrm{Fin}\,3 \times \mathrm{Fin}\,d_B$, then over every field~$F$,
+\[
+  N \le 2\,\Rbar_F(T), \qquad\text{i.e.,}\qquad \Rbar_F(T) \ge \lceil N/2 \rceil.
+\]
+\end{proposition}
+
+\begin{proof}
+We instantiate Proposition~\ref{prop:fps-flattening} with $r_1 = 2$. Fix a degeneration $(D,a,b,c)$ of~$T$ over $F[[t]]$. For each summand $k \in \mathrm{Fin}\,r$, set $p_s(t) := \sum_x P_{s,x} a_k(x)(t) \in F[[t]]$ ($s \in \{0,1,2\}$) and $B_s(t) := \sum_{j:\,\mathrm{colIdx}(j)_1 = s} b_k(\mathrm{colIdx}(j)_2)(t)\,u_j(t)$ for $u \in F[[t]]^N$. The three blocks of $K_{3,1}$ evaluated on the $k$-th summand are $E_{01} = p_1 B_0 - p_0 B_1$, $E_{02} = p_2 B_0 - p_0 B_2$, and $E_{12} = p_2 B_1 - p_1 B_2$. If all $p_s = 0$, take $R_k = 0$. Otherwise, let $m_s \in \N$ be the minimal degree at which some $p_{s_0}(m_s) \neq 0$, and put $p'_s(t) := t^{-m_s} p_s(t) \in F[[t]]$ so that $p'_{s_0}(0) \neq 0$ is a unit in $F[[t]]$. Across all characteristics, the exact Koszul syzygy
+\[
+  p'_2 E_{01} - p'_1 E_{02} + p'_0 E_{12} = 0
+\]
+holds identically in $F[[t]]$. Choosing the two rows $R_{k,0}, R_{k,1}$ corresponding to the two blocks that contain $s_0$ forces those two expressions to vanish, whence multiplying by $(p'_{s_0})^{-1}$ forces the third block to vanish as well (\code{fps_eq_zero_of_mul_unit}). Summing over $k$ and taking the coefficient of $t^D$ shows that all lower-degree contributions vanish and $K_{3,1}(S)(u(0)) = 0$. Thus $N \le 2r$.
+\end{proof}
+
+\begin{proposition}[Characteristic-Free Koszul $(5,2)$ Bound and $\Z$-Unimodular Verifier; \code{koszul52_border_rank_lb}, \code{koszul52_lb_of_ut_cert}]\label{prop:koszul52}
+For $m = 5$, identify $\mathrm{Fin}\,10$ with pairs $0 \le \alpha < \beta < 5$ and triples $0 \le \alpha < \beta < \gamma < 5$, and define the Koszul $(5,2)$ flattening $K_{5,2}(S) : \bigwedge^2 F^5 \otimes F^{d_B} \to \bigwedge^3 F^5 \otimes F^{d_C}$ (\code{koszul52Apply}) by
+\[
+  \bigl(K_{5,2}(S) v\bigr)_{(\alpha<\beta<\gamma)} := S_\alpha v_{\beta\gamma} - S_\beta v_{\alpha\gamma} + S_\gamma v_{\alpha\beta}.
+\]
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item If $K_{5,2}(S)$ is injective on $N$ chosen columns in $\mathrm{Fin}\,10 \times \mathrm{Fin}\,d_B$, then over every field~$F$ (including $\mathrm{char}\,F \in \{2,3\}$),
+  \[
+    N \le 6\,\Rbar_F(T), \qquad\text{i.e.,}\qquad \Rbar_F(T) \ge \lceil N/6 \rceil.
+  \]
+  \item Suppose $T = \mathrm{ofInt}\circ T_\Z$ is an integer tensor, $P_\Z \in \Z^{5 \times d_A}$, $S_\Z = P_\Z \cdot T_\Z$, $\mathrm{cols}$ selects $N$ columns of $K_{5,2}(S_\Z)$, and $L$ is a sparse $N$-row integer combination matrix such that $U := L \cdot K_{5,2}(S_\Z){[:, \mathrm{cols}]} \in \Z^{N \times N}$ is upper triangular with strictly lower entries $U_{i,j} = 0$ ($j < i$) and unit diagonal $U_{i,i} \in \{-1, +1\}$ for all $0 \le i < N$. Then $N \le 6\,\Rbar_F(T)$ holds over every field~$F$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(a), we apply Proposition~\ref{prop:fps-flattening} with $r_1 = \binom{4}{2} = 6$. For each rank-$1$ summand $k$, define $p_s(t) \in F[[t]]$ ($0 \le s < 5$) and shift by the minimal nonzero valuation $m_s$ so that $p'_{s_0}(0) \neq 0$ is a unit in $F[[t]]$. Each $4$-tuple $0 \le a < b < c < d < 5$ satisfies the exact integer-coefficient Koszul syzygy
+\[
+  p'_a E_{bcd} - p'_b E_{acd} + p'_c E_{abd} - p'_d E_{abc} = 0
+\]
+in $F[[t]]$, with zero divisions by $2$ or $3$. Selecting the $\binom{4}{2} = 6$ row blocks whose triple contains the unit index~$s_0$ determines all remaining $\binom{4}{3} = 4$ row blocks via the four $4$-tuple syzygies containing~$s_0$, by cancelling the unit $p'_{s_0}$. Taking the coefficient of $t^D$ yields $K_{5,2}(S)(u(0)) = 0$, hence $N \le 6r$.
+
+For~(b), pushing the integer identity $U = L \cdot K_{5,2}(S_\Z)[:, \mathrm{cols}]$ forward along $\mathrm{ofInt} : \Z \to F$ yields an upper-triangular matrix over~$F$ whose diagonal entries are $\pm 1 \neq 0$ in \emph{every} field~$F$ (since $1 \neq 0$ and $-1 \neq 0$). Backward induction from $i = N-1$ down to $0$ proves that $K_{5,2}(S)(u) = 0 \implies U u = 0 \implies u = 0$, so~(a) applies immediately.
+\end{proof}
+
+\section{Exact Border Rank of the Thin Family and the Sharp Even Bracket}\label{sec:thin}
+
+We now establish our first main theorem, which determines the exact algebraic border rank of the infinite thin family $\Sh_0(1,1,c)$ (and its cyclic permutations) and the odd cornered thin family $\Sh_1(1,1,2k+1)$, together with a sharp $1$-unit bracket for even $c = 2k$, over every field~$F$.
+
+\begin{theorem}[Thin-Family Exact Border Rank and Even Bracket; \code{ExactThinFamily.lean}]\label{thm:thin-family}
+Let $F$ be an arbitrary commutative field.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item For every integer $c \ge 1$ (\code{sh0_11c_exact_border_rank}, with cyclic variants \code{sh0_1c1_exact_border_rank} and \code{sh0_c11_exact_border_rank}),
+  \[
+    \Rbar_F(\Sh_0(1,1,c)) = \Rbar_F(\Sh_0(1,c,1)) = \Rbar_F(\Sh_0(c,1,1)) = \left\lfloor \frac{5c+6}{2} \right\rfloor = \left\lceil \frac{5c+5}{2} \right\rceil.
+  \]
+  \item (\code{sh1_11_odd_exact_border_rank}) For every integer $k \ge 0$ (i.e.\ odd $c = 2k+1$),
+  \[
+    \Rbar_F(\Sh_1(1,1,2k+1)) = 5k + 6.
+  \]
+  \item (\code{sh1_11_even_bracket}) For every integer $k \ge 1$ (i.e.\ even $c = 2k$),
+  \[
+    5k + 3 \le \Rbar_F(\Sh_1(1,1,2k)) \le 5k + 4.
+  \]
+\end{enumerate}
+\end{theorem}
+
+Comparing with Fan and Wang's Theorem~1.1~\eqref{eq:fan-wang-exact-rank}, where $R_F(\Sh_\lambda(1,1,c)) = 3c + 3$, Theorem~\ref{thm:thin-family} exhibits a linear rank--border-rank separation $R_F(\Sh_0(1,1,c)) - \Rbar_F(\Sh_0(1,1,c)) = \lceil c/2 \rceil$ for all $c \ge 1$, and $R_F(\Sh_1(1,1,2k+1)) - \Rbar_F(\Sh_1(1,1,2k+1)) = k$ for all $k \ge 1$ (while at $c=1$, $\Rbar_F(\Sh_1(1,1,1)) = 6 = R_F(\Sh_1(1,1,1))$, showing no separation at $(1,1,1)$). Note the classical precedents at $c=1$: Bini, Capovani, Romani, and Lotti~\cite{BiniCapovaniRomaniLotti1979} constructed a $5$-term degeneration of the $6$-monomial $\mm{2}{2}{2}$ restriction $\Sh_0(1,1,1)$, and Landsberg's theorem $\Rbar_{\C}(\mm{2}{2}{2}) = 7$~\cite{Landsberg2006M2} already implies $\Rbar_{\C}(\Sh_1(1,1,1)) \ge 6$ via~\eqref{eq:unit-step-intro}; Theorem~\ref{thm:thin-family} establishes exactness for all $c \ge 1$ over every field~$F$.
+
+\subsection{Characteristic-Free Koszul \texorpdfstring{$(3,1)$}{(3,1)} Lower Bounds}
+
+\begin{lemma}[\code{sh0_11c_border_rank_lb}, \code{sh1_11c_border_rank_lb}]\label{lem:thin-lb}
+For every $c \in \N$, $\lambda \in \{0,1\}$, and field~$F$,
+\[
+  5c + 5 + \lambda \le 2\,\Rbar_F(\Sh_\lambda(1,1,c)).
+\]
+\end{lemma}
+
+\begin{proof}
+Mode~$A$ of $\Sh_\lambda(1,1,c)$ has dimension $(1+1)(1+1) = 4$ with basis $\{A_{00}, A_+, A_-, \alpha\}$. Define the $3$-slice projection $P : F^4 \to F^3$ (\code{projThin11}) by
+\[
+  S_0 := A_{00} + \alpha, \qquad S_1 := A_+, \qquad S_2 := A_-.
+\]
+Mode~$B$ has $2c+2$ basis coordinates $\{B_{0k}, B_+, B_-^k, \beta\}_{0\le k < c}$ and Mode~$C$ has $2c+2$ coordinates $\{C_{k0}, C_+^k, C_-, \gamma\}_{0\le k < c}$. Direct evaluation of~\eqref{eq:shell-faces}--\eqref{eq:shell-edges} gives the exact action of each slice $S_s$ on any vector $w \in F^{2c+2}$ (indexed by Mode~$C$ coordinates):
+\begin{align*}
+  (S_0 w)_{C_{k0}} &= 0, & (S_0 w)_{C_+^k} &= w(B_-^k), & (S_0 w)_{C_-} &= w(B_+), & (S_0 w)_{\gamma} &= \lambda\,w(\beta), \\
+  (S_1 w)_{C_{k0}} &= w(B_-^k), & (S_1 w)_{C_+^k} &= 0, & (S_1 w)_{C_-} &= w(\beta), & (S_1 w)_{\gamma} &= 0, \\
+  (S_2 w)_{C_{k0}} &= 0, & (S_2 w)_{C_+^k} &= w(B_{0k}), & (S_2 w)_{C_-} &= 0, & (S_2 w)_{\gamma} &= w(B_+).
+\end{align*}
+Let $v = (v_0,v_1,v_2) \in \ker K_{3,1}(S)$, so that $S_1 v_0 = S_0 v_1$ (block~$0$), $S_2 v_0 = S_0 v_2$ (block~$1$), and $S_2 v_1 = S_1 v_2$ (block~$2$). An $11$-step triangular back-substitution (\code{koszul31_sh11c_kernel}) reads off forced zeros directly without divisions:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item Block~$0$ at $C_{k0}$: $v_0(B_-^k) - 0 = 0 \implies v_0(B_-^k) = 0$ ($c$ coords).
+  \item Block~$0$ at $C_+^k$: $0 - v_1(B_-^k) = 0 \implies v_1(B_-^k) = 0$ ($c$ coords).
+  \item Block~$2$ at $C_{k0}$: $0 - v_2(B_-^k) = 0 \implies v_2(B_-^k) = 0$ ($c$ coords).
+  \item Block~$1$ at $C_+^k$: $v_0(B_{0k}) - v_2(B_-^k) = 0 \implies v_0(B_{0k}) = 0$ by~(3) ($c$ coords).
+  \item Block~$2$ at $C_+^k$: $v_1(B_{0k}) - 0 = 0 \implies v_1(B_{0k}) = 0$ ($c$ coords).
+  \item Block~$2$ at $\gamma$: $v_1(B_+) - 0 = 0 \implies v_1(B_+) = 0$.
+  \item Block~$0$ at $C_-$: $v_0(\beta) - v_1(B_+) = 0 \implies v_0(\beta) = 0$ by~(6).
+  \item Block~$1$ at $C_-$: $0 - v_2(B_+) = 0 \implies v_2(B_+) = 0$.
+  \item Block~$2$ at $C_-$: $0 - v_2(\beta) = 0 \implies v_2(\beta) = 0$.
+  \item Block~$1$ at $\gamma$: $v_0(B_+) - \lambda\,v_2(\beta) = 0 \implies v_0(B_+) = 0$ by~(9).
+  \item When $\lambda = 1$, Block~$0$ at $\gamma$: $0 - 1\cdot v_1(\beta) = 0 \implies v_1(\beta) = 0$.
+\end{enumerate}
+Restricting $K_{3,1}(S)$ to these $5c+5$ distinct columns for $\lambda = 0$ (\code{colIdxSh0}) and $5c+6$ columns for $\lambda = 1$ (\code{colIdxSh1}) gives an injective map over every field~$F$. Proposition~\ref{prop:koszul31} therefore yields $5c+5+\lambda \le 2\,\Rbar_F(\Sh_\lambda(1,1,c))$.
+\end{proof}
+
+\subsection{Explicit \texorpdfstring{$\Z[t]$}{Z[t]} Upper Bounds and Step-\texorpdfstring{$2$}{2} Induction}
+
+\begin{lemma}[Base $c=1$ and Pair-Extension Block $\tpair$; \code{sh0_111_border_rank_le_5}, \code{tPair_border_rank_le_5}]\label{lem:thin-ub}
+Over every field~$F$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item $\Rbar_F(\Sh_0(1,1,1)) \le 5$, witnessed by an exact $\{-1,0,1\}$ degree-$4$ $\Z[t]$ degeneration.
+  \item For any $c \in \N$ and distinct indices $k_0 \neq k_1 \in \mathrm{Fin}\,c$, the $6$-monomial two-slice block
+  \[
+    \tpair(c;k_0,k_1) := \sum_{\ell \in \{k_0,k_1\}} \bigl(A_- B_{0\ell} C_+^\ell + A_+ B_-^\ell C_{\ell 0} + \alpha B_-^\ell C_+^\ell\bigr)
+  \]
+  satisfies $\Rbar_F(\tpair(c;k_0,k_1)) \le 5$, witnessed by an exact $\{-1,0,1\}$ degree-$1$ $\Z[t]$ degeneration.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(a), the $5$ rank-$1$ terms over $\Z[t]$ (\code{sh111A4}, \code{sh111B4}, \code{sh111C4}) are
+\begin{align*}
+  T_0 &= \bigl((t^3{+}t^4)A_{00} - A_- - t^2\alpha\bigr) \otimes \bigl(t^2 B_{00} + (1{+}t)B_+ + B_-\bigr) \otimes \bigl(t C_+ + C_- - (t^3{+}t^4)\gamma\bigr),\\
+  T_1 &= \bigl(-(t^3{+}t^4)A_{00} + (1{+}t)A_- + (t^2{+}t^3)\alpha\bigr) \otimes \bigl(t^2 B_{00} + B_+ + B_-\bigr) \otimes \bigl(t C_+ + C_- - t^3\gamma\bigr),\\
+  T_2 &= \bigl((1{+}t)A_+ + A_- + t^2\alpha\bigr) \otimes \bigl(t^2 B_{00} + B_- + (t^3{+}t^4)\beta\bigr) \otimes \bigl((t^3{+}t^4)C_{00} + C_-\bigr),\\
+  T_3 &= \bigl(-(1{+}t)A_+ - (1{+}t)A_- - (t^2{+}t^3)\alpha\bigr) \otimes \bigl(t^2 B_{00} + B_- + t^3\beta\bigr) \otimes \bigl(t^3 C_{00} + C_-\bigr),\\
+  T_4 &= (-A_-) \otimes B_- \otimes (t^2 C_+).
+\end{align*}
+Direct polynomial expansion over $\Z[t]$ verifies that $\sum_{r=0}^4 T_r = t^4\bigl(A_{00}B_+C_- + A_-B_{00}C_+ + A_+B_-C_{00} + A_+\beta C_- + A_-B_+\gamma + \alpha B_-C_+\bigr) + O(t^5) = t^4\Sh_0(1,1,1) + O(t^5)$. Applying \code{hasBorderRankGen_of_intPoly} lifts this identity to every field~$F$.
+
+For~(b), the $5$ rank-$1$ terms over $\Z[t]$ (\code{tPairCanonA}, \code{tPairCanonB}, \code{tPairCanonC}) are
+\begin{align*}
+  U_0 &= (A_- + t\alpha) \otimes (B_-^{k_0} - B_-^{k_1} + t B_{0,k_0}) \otimes C_+^{k_0},\\
+  U_1 &= A_- \otimes (B_-^{k_0} - B_-^{k_1} + t B_{0,k_1}) \otimes C_+^{k_1},\\
+  U_2 &= (A_+ + t\alpha) \otimes B_-^{k_0} \otimes (C_+^{k_0} + C_+^{k_1} + t C_{k_0,0}),\\
+  U_3 &= A_+ \otimes (-B_-^{k_1}) \otimes (C_+^{k_0} + C_+^{k_1} - t C_{k_1,0}),\\
+  U_4 &= (-A_+ - A_- - t\alpha) \otimes (B_-^{k_0} - B_-^{k_1}) \otimes (C_+^{k_0} + C_+^{k_1}).
+\end{align*}
+At $t^0$, the $A_-$ terms sum to $A_-(B_-^{k_0}-B_-^{k_1})(C_+^{k_0}+C_+^{k_1} - (C_+^{k_0}+C_+^{k_1})) = 0$ and the $A_+$ terms sum to $A_+(B_-^{k_0}-B_-^{k_1})(C_+^{k_0}+C_+^{k_1}) - A_+(B_-^{k_0}-B_-^{k_1})(C_+^{k_0}+C_+^{k_1}) = 0$. At $t^1$, the $\alpha$ terms cancel to $\alpha B_-^{k_0}C_+^{k_0} + \alpha B_-^{k_1}C_+^{k_1}$, while the four remaining $O(t)$ factors produce exactly $A_-B_{0,k_0}C_+^{k_0} + A_-B_{0,k_1}C_+^{k_1} + A_+B_-^{k_0}C_{k_0,0} + A_+B_-^{k_1}C_{k_1,0}$. Thus $\sum_{r=0}^4 U_r = t\,\tpair(c;k_0,k_1) + O(t^2)$ over $\Z[t]$, lifting to every field~$F$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:thin-family}]
+For $c = 2$, removing the $6$ monomials of $\tpair(2;0,1)$ from $\Sh_0(1,1,2)$ leaves exactly the $3$ singletons $A_{00}B_+C_-$, $A_+\beta C_-$, and $A_-B_+\gamma$; subadditivity gives $\Rbar_F(\Sh_0(1,1,2)) \le 5 + 3 = 8$ (\code{sh0_112_border_rank_le_8}). For any $c \ge 1$, embedding $\Sh_0(1,1,c)$ into $\Sh_0(1,1,c+2)$ by zero-padding coordinates $k \in \{c,c+1\}$ and adding $\tpair(c+2; c, c+1)$ shows $\Rbar_F(\Sh_0(1,1,c+2)) \le \Rbar_F(\Sh_0(1,1,c)) + 5$ (\code{sh0_11c_add2_step}). Strong induction from the base cases $c = 1$ ($\le 5$) and $c = 2$ ($\le 8$) yields $\Rbar_F(\Sh_0(1,1,c)) \le \lfloor(5c+6)/2\rfloor$ for all $c \ge 1$ (\code{sh0_11c_border_rank_le}).
+
+Combining this upper bound with Lemma~\ref{lem:thin-lb} ($5c+5 \le 2r \iff \lfloor(5c+6)/2\rfloor \le r$) proves part~(a) for $(1,1,c)$, and cyclic symmetry (\code{hasBorderRankGen_sh_cycle}) gives $(1,c,1)$ and $(c,1,1)$. Adding the single corner term $\alpha\beta\gamma$ (\code{hasBorderRankGen_sh1_of_sh0}) gives $\Rbar_F(\Sh_1(1,1,c)) \le \lfloor(5c+6)/2\rfloor + 1$: for odd $c = 2k+1$, this upper bound is $5k+6$, which matches Lemma~\ref{lem:thin-lb} ($5(2k+1)+6 = 10k+11 \le 2r \implies 5k+6 \le r$), proving~(b); for even $c = 2k$ ($k\ge 1$), the upper bound is $5k+4$ while Lemma~\ref{lem:thin-lb} gives $5(2k)+6 = 10k+6 \le 2r \implies 5k+3 \le r$, proving~(c).
+\end{proof}
+
+Table~\ref{tab:thin-family} tabulates the thin family for $c = 1,\dots,12$ and $c = 60$, together with the exact Koszul $(3,1)$ ranks computed over $\FF_2, \FF_3, \FF_5$, and $\Q$.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact border rank and sharp even bracket for the thin family $\Sh_\lambda(1,1,c)$ over every field~$F$ (Theorem~\ref{thm:thin-family}), compared with Fan and Wang's exact tensor rank $R = 3c+3$~\cite{FanWang2026BoundaryRank}. For $c \le 6$, the exact rank of $K_{3,1}(P\cdot\Sh_\lambda)$ equals $5c+5+\lambda$ identically across $\FF_2, \FF_3, \FF_5, \Q$ (and is the best observed rank across $12$ random $\FF_{10007}$ audit probes).}
+\label{tab:thin-family}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$c$ & $M_0(1,1,c)$ & $\Rbar_F(\Sh_0)$ (exact) & $\Rbar_F(\Sh_1)$ & Exact $R$ & Gap $R{-}\Rbar_F(\Sh_0)$ & $\mathrm{rank}\,K_{3,1}(\Sh_0)$ & $\mathrm{rank}\,K_{3,1}(\Sh_1)$ \\
+\midrule
+1  &   6 &   5 & $6$ (exact)     &   6 &  1 & 10 & 11 \\
+2  &   9 &   8 & $[8, 9]$        &   9 &  1 & 15 & 16 \\
+3  &  12 &  10 & $11$ (exact)    &  12 &  2 & 20 & 21 \\
+4  &  15 &  13 & $[13, 14]$      &  15 &  2 & 25 & 26 \\
+5  &  18 &  15 & $16$ (exact)    &  18 &  3 & 30 & 31 \\
+6  &  21 &  18 & $[18, 19]$      &  21 &  3 & 35 & 36 \\
+7  &  24 &  20 & $21$ (exact)    &  24 &  4 & --- & --- \\
+8  &  27 &  23 & $[23, 24]$      &  27 &  4 & --- & --- \\
+9  &  30 &  25 & $26$ (exact)    &  30 &  5 & --- & --- \\
+10 &  33 &  28 & $[28, 29]$      &  33 &  5 & --- & --- \\
+11 &  36 &  30 & $31$ (exact)    &  36 &  6 & --- & --- \\
+12 &  39 &  33 & $[33, 34]$      &  39 &  6 & --- & --- \\
+\midrule
+60 & 183 & 153 & $[153, 154]$    & 183 & 30 & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Universal \texorpdfstring{$\Sh_0$}{Sh0} Improvement, Degree-\texorpdfstring{$1$}{1} Blocks, and Small Cubes}\label{sec:universal-small}
+
+\subsection{Universal Improvement Over Fan--Wang Section~7}
+
+\begin{theorem}[Universal $\Sh_0$ Beat; \code{sh0_universal_beat_all_abc}]\label{thm:universal-beat}
+For all integers $a,b,c \ge 1$ and every field~$F$,
+\[
+  \Rbar_F(\Sh_0(a,b,c)) \le ab + bc + ca + a + b + c - \min(a,b,c) = ab + bc + ca + \max(a+b,b+c,c+a).
+\]
+In particular (with $h$ and $R_F$ imported from~\cite{FanWang2026BoundaryRank}, paper-level), $\Rbar_F(\Sh_0(a,b,c)) \le h(a,b,c) - 1$ whenever $\min(a,b,c) \ge 2$ (improving Fan and Wang's Section~7 bound~\eqref{eq:fan-wang-sec7-h} by~$1$ and beating exact rank~$R$ by~$2$), and $\Rbar_F(\Sh_0(a,b,c)) \le R_F(\Sh_0(a,b,c)) - 1$ whenever $\min(a,b,c) = 1$.
+\end{theorem}
+
+\begin{proof}
+Set $m := \min(a,b,c)$. For each diagonal index $r \in \{0,\dots,m-1\}$, embed $\Sh_0(1,1,1)$ into $\Sh_0(a,b,c)$ via \code{diagSh111} supported on the $6$ monomials $A_{rr}B_+^r C_-^r$, $A_-^r B_{rr} C_+^r$, $A_+^r B_-^r C_{rr}$, $A_+^r \beta C_-^r$, $A_-^r B_+^r \gamma$, and $\alpha B_-^r C_+^r$. By Lemma~\ref{lem:thin-ub}(a) and \code{hasBorderRankGen_embed}, each block has border rank at most~$5$ (\code{diagSh111_border_rank_le_5}). The $m$ diagonal blocks are pairwise support-disjoint and cover $6m$ distinct monomials of $\Sh_0(a,b,c)$: $m$ on each of the three faces and $m$ on each of the three edges. Covering the remaining $(ab-m)+(bc-m)+(ca-m)+(a-m)+(b-m)+(c-m) = M_0(a,b,c) - 6m$ monomials by rank-$1$ singletons yields a total border rank of $5m + (M_0(a,b,c)-6m) = M_0(a,b,c) - m$. For $\min(a,b,c) \ge 2$, comparing with~\eqref{eq:fan-wang-sec7-h} gives $(M_0 - m) = h - 1$ and $R - (M_0 - m) = 2$; for $\min(a,b,c) = 1$, comparing with~\eqref{eq:fan-wang-exact-rank} gives $R - (M_0 - 1) = 1$ (verified exhaustively across all $12^3 = 1{,}728$ triples in $\{1,\dots,12\}^3$).
+\end{proof}
+
+\subsection{Universal Degree-\texorpdfstring{$1$}{1} Cross Block and the \texorpdfstring{$4q$}{4q} Partition}
+
+Generalizing $\tpair$ to arbitrary slices of sizes $a'$ and $b'$ produces a pure degree-$1$ saving of $\tfrac{3}{4}n^2$ on cubic shells without invoking degree-$2$ degenerations.
+
+\begin{proposition}[Universal Degree-$1$ Cross Block and $4q$ Partition; \code{tc2Block_border_rank_le}, \code{sh0_4q_degree1_bound}]\label{prop:tc2-4q}
+Let $F$ be any field, let $a,b,c,a',b' \in \N$, let $f_A : \mathrm{Fin}\,a' \hookrightarrow \mathrm{Fin}\,a$ and $f_B : \mathrm{Fin}\,b' \hookrightarrow \mathrm{Fin}\,b$ be injective maps, and let $k_0 \neq k_1 \in \mathrm{Fin}\,c$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item The $(2a' + 2b' + 2)$-monomial two-slice cross block
+  \[
+    \tctwo(f_A,f_B;k_0,k_1) := \sum_{\ell \in \{k_0,k_1\}} \left(\sum_{u=0}^{b'-1} A_-^{f_B(u)} B_{f_B(u),\ell} C_+^\ell + \sum_{u=0}^{a'-1} A_+^{f_A(u)} B_-^\ell C_{\ell,f_A(u)} + \alpha B_-^\ell C_+^\ell\right)
+  \]
+  admits an exact $\{-1,0,1\}$ degree-$1$ $\Z[t]$ degeneration of border rank $a' + b' + \max(a',b') + 2$.
+  \item For every $q \in \N$ and $n = 4q$, $\Sh_0(4q,4q,4q)$ partitions cyclically into $6q$ disjoint copies of $\tctwo(2q,2q;2)$, establishing
+  \[
+    \Rbar_F(\Sh_0(4q,4q,4q)) \le 36q^2 + 12q = \frac{9}{4}n^2 + 3n.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(a), put $m := \max(a',b')$ and assemble $R = b' + a' + m + 2$ rank-$1$ terms over $\Z[t]$ in five groups (formalized verbatim in \code{UniversalBeats.lean}):
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Group~1} ($0 \le j < b'$): $A_-^{f_B(j)} \otimes (B_-^{k_0} - t B_{f_B(j),k_0}) \otimes (-C_+^{k_0} - \mathbf{1}_{j<a'}\,t C_{k_0,f_A(j)})$;
+  \item \emph{Group~2} ($0 \le i < a'$): $A_+^{f_A(i)} \otimes (B_-^{k_1} - \mathbf{1}_{i<b'}\,t B_{f_B(i),k_1}) \otimes (C_+^{k_1} + t C_{k_1,f_A(i)})$;
+  \item \emph{Group~3} ($0 \le s < m$): $(\mathbf{1}_{s<b'} A_-^{f_B(s)} + \mathbf{1}_{s<a'} A_+^{f_A(s)}) \otimes (B_-^{k_0} + \mathbf{1}_{s<b'}\,t B_{f_B(s),k_1}) \otimes (C_+^{k_1} + \mathbf{1}_{s<a'}\,t C_{k_0,f_A(s)})$;
+  \item \emph{Cancel~1}: $(-\sum_{u<b'} A_-^{f_B(u)} - t\alpha) \otimes B_-^{k_0} \otimes (C_+^{k_1} - C_+^{k_0})$;
+  \item \emph{Cancel~2}: $(-\sum_{u<a'} A_+^{f_A(u)} + t\alpha) \otimes (B_-^{k_0} + B_-^{k_1}) \otimes C_+^{k_1}$.
+\end{itemize}
+At $t^0$, every $A_-^{f_B(j)}$ term cancels across Group~1, Group~3, and Cancel~1, and every $A_+^{f_A(i)}$ term cancels across Group~2, Group~3, and Cancel~2. At $t^1$, the diagonal $O(t)$ cross terms cancel pairwise between Group~1/Group~3 and Group~2/Group~3, while the remaining $O(t)$ factors produce exactly the $2b'$ Face-$B$ monomials, $2a'$ Face-$C$ monomials, and the two Edge-$C$ monomials $\alpha B_-^{k_0}C_+^{k_0} + \alpha B_-^{k_1}C_+^{k_1}$.
+
+For~(b), split $\{0,\dots,4q-1\}$ into lower half $L = \{0,\dots,2q-1\}$ and upper half $H = \{2q,\dots,4q-1\}$. Pairing consecutive indices $(2t,2t+1)$ in~$L$ with $(f_A,f_B) = (H,L)$ gives $q$ blocks of rank $6q+2$ each covering $L\times L$ on Face~$B$, $L\times H$ on Face~$C$, and $L$ on Edge~$C$; pairing $(2q+2t,2q+2t+1)$ in~$H$ with $(f_A,f_B) = (L,H)$ covers $H\times H$ on Face~$B$, $H\times L$ on Face~$C$, and $H$ on Edge~$C$. Adding the two cyclic rotations $(A,B,C)\mapsto(B,C,A)\mapsto(C,A,B)$ covers every quadrant of every face and every edge exactly once in total rank $6q(6q+2) = 36q^2+12q$.
+\end{proof}
+
+\subsection{Small Cubes \texorpdfstring{$n = 2$}{n = 2} and \texorpdfstring{$n = 3$}{n = 3}: First Cornered Separations}
+
+\begin{theorem}[Small-Cube Brackets and Strict Separations]\label{thm:small-cubes}
+Over every commutative field~$F$ (including $\FF_2$ and $\FF_3$; formalized in \code{Witnesses.lean} and \code{SchonhageTile.lean}, with $h$ and $R_F$ imported from~\cite{FanWang2026BoundaryRank}, paper-level):
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item (\code{sh0_222_bracket}, \code{sh1_222_strict_separation})
+  \[
+    12 \le \Rbar_F(\Sh_0(2,2,2)) \le 15 < 17 = h(2,2,2) < 18 = R_F(\Sh_0(2,2,2)),
+  \]
+  \[
+    12 \le \Rbar_F(\Sh_1(2,2,2)) \le 16 < 17 = R_F(\Sh_1(2,2,2)).
+  \]
+  \item (\code{sh0_333_border_rank_le_31}, \code{sh1_333_border_rank_le_32})
+  \[
+    \Rbar_F(\Sh_0(3,3,3)) \le 31 < 34 = h(3,3,3) < 35 = R_F(\Sh_0(3,3,3)),
+  \]
+  \[
+    \Rbar_F(\Sh_1(3,3,3)) \le 32 < 34 = R_F(\Sh_1(3,3,3)).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), the upper bound $\Rbar_F(\Sh_0(2,2,2)) \le 15$ is established by an explicit denominator-free degree-$1$ $\Z[t]$ degeneration of $15$ rank-$1$ terms with integer coefficients in $\{-2,-1,0,1,2\}$ (\code{sh222A0..C1} in \code{Witnesses.lean}), verified exhaustively over all $9^3 = 729$ tensor coordinates at $t^0$ and $t^1$ by structural balanced kernel reduction (\code{allRangeFuel}, zero \code{native_decide} and zero \code{decide} tactic) and lifted to every field~$F$ via \code{hasBorderRankGen_of_intPoly}; in $\FF_2$, the five $\pm 2$ coefficients in \code{sh222B1} vanish cleanly while preserving the exact $t^0$ and $t^1$ identities. Corner addition (\code{hasBorderRankGen_sh1_of_sh0}) gives $\Rbar_F(\Sh_1(2,2,2)) \le 16$.
+
+For the lower bounds in~(a), \code{Witnesses.lean} provides explicit $0/1$ projections $P_0, P_1 \in \Z^{5\times 9}$ (\code{sh222_P0}, \code{sh222_P1}), column lists of lengths $N = 67$ (for $\Sh_0$) and $N = 68$ (for $\Sh_1$), and sparse integer row-combination lists $L_0, L_1$ whose products with $K_{5,2}$ are upper triangular with strictly lower entries $0$ and diagonal entries in $\{-1,+1\}$. Proposition~\ref{prop:koszul52}(b) (\code{koszul52_lb_of_ut_cert}) yields $67 \le 6r$ for $\Sh_0(2,2,2)$ and $68 \le 6r$ for $\Sh_1(2,2,2)$, both implying $r \ge 12$ over every field~$F$.
+
+For~(b), we decompose the $36$ monomials of $\Sh_0(3,3,3)$ into three pairwise support-disjoint pieces:
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item One Sch\"onhage $(2,2)$ tile (Proposition~\ref{prop:schonhage-tile} below, rank $(2+1)(2+1)+1 = 10$, covering $13$ monomials): all $9$ monomials of Face~$C$ ($A_+^i B_-^k C_{ki}$ for $0\le i,k < 3$), plus the $4$ monomials sharing $C_+^0$ on Face~$B$ and Edge~$C$ ($A_-^j B_{j0} C_+^0$ for $j \in \{0,1,2\}$ and $\alpha B_-^0 C_+^0$).
+  \item One cyclically rotated $\tctwo(2,3;2)$ block (Proposition~\ref{prop:tc2-4q}(a), rank $2 + 3 + \max(2,3) + 2 = 10$, covering $12$ monomials): indices $j \in \{0,1\}$ on Face~$A$ ($6$ monomials $A_{ij}B_+^j C_-^i$ for $i\in\{0,1,2\}$), $k\in\{1,2\}$ with $j\in\{0,1\}$ on Face~$B$ ($4$ monomials $A_-^j B_{jk} C_+^k$), and Edge~$B$ for $j \in \{0,1\}$ ($2$ monomials $A_-^j B_+^j \gamma$).
+  \item The remaining $36 - 13 - 12 = 11$ monomials covered as rank-$1$ singletons: $A_{i,2}B_+^2 C_-^i$ ($i\in\{0,1,2\}$), $A_-^2 B_{2,k} C_+^k$ ($k\in\{1,2\}$), $A_+^i \beta C_-^i$ ($i\in\{0,1,2\}$), $A_-^2 B_+^2 \gamma$, and $\alpha B_-^k C_+^k$ ($k\in\{1,2\}$).
+\end{enumerate}
+Subadditivity gives $\Rbar_F(\Sh_0(3,3,3)) \le 10 + 10 + 11 = 31$, and adding the corner gives $\Rbar_F(\Sh_1(3,3,3)) \le 32$. (Within this formalization, no upper bound $\le 31$ is established for $\Sh_1(3,3,3)$; subsequent follow-up work by the author sharpens both $3\times 3\times 3$ shells uniformly to $\Rbar_F(\Sh_\lambda(3,3,3)) \le 30$ over every field, while the exact $3\times 3\times 3$ border ranks remain open.)
+\end{proof}
+
+Table~\ref{tab:small-cases} summarizes all ten small shell instances across $(1,1,1)$, $(1,1,2)$, $(1,1,3)$, $(2,2,2)$, and $(3,3,3)$.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete small-case comparison over every field~$F$, contrasting verified algebraic border-rank bounds against Fan and Wang's exact tensor rank~$R$ (Theorem~1.1) and Section~7 cornerless bound~$h$~\cite{FanWang2026BoundaryRank}.}
+\label{tab:small-cases}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{@{}lrrrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Tensor} & $M_\lambda$ & $\Rbar_F$ (Verified) & $R$ (Thm.~1.1) & \S7 $h$ & \textbf{Koszul Pivots} & \textbf{Status / Notes} \\
+\midrule
+$\Sh_0(1,1,1)$ &  6 & $= 5$      &  6 & --- & $K_{3,1}$: 10 & Exact; classical precedent~\cite{BiniCapovaniRomaniLotti1979} \\
+$\Sh_1(1,1,1)$ &  7 & $= 6$      &  6 & --- & $K_{3,1}$: 11 & Exact; no sep.; over $\C$ implied by~\cite{Landsberg2006M2} \\
+$\Sh_0(1,1,2)$ &  9 & $= 8$      &  9 & --- & $K_{3,1}$: 15 & Exact; strict separation ($8 < 9$) \\
+$\Sh_1(1,1,2)$ & 10 & $[8, 9]$   &  9 & --- & $K_{3,1}$: 16 & Open $1$-unit gap (certified LB $8$; best observed rank $16$ across $12$ random $\FF_{10007}$ probes) \\
+$\Sh_0(1,1,3)$ & 12 & $= 10$     & 12 & --- & $K_{3,1}$: 20 & Exact; gap $2$ \\
+$\Sh_1(1,1,3)$ & 13 & $= 11$     & 12 & --- & $K_{3,1}$: 21 & Exact; first odd cornered separation ($11 < 12$) \\
+$\Sh_0(2,2,2)$ & 18 & $[12, 15]$ & 18 & 17  & $K_{5,2}$: 67 & Improves \S7 $h$ by $2$; certified LB $12$ (best observed $K_{5,2}$ rank $67$ across $16$ random $\FF_{10007}$ probes) \\
+$\Sh_1(2,2,2)$ & 19 & $[12, 16]$ & 17 & --- & $K_{5,2}$: 68 & \textbf{New strict separation} ($16 < 17$); certified LB $12$ (best observed rank $68$ across $16$ random $\FF_{10007}$ probes) \\
+$\Sh_0(3,3,3)$ & 36 & $\le 31$   & 35 & 34  & mode: 16      & Improves \S7 $h$ by $3$; LB beyond $16$ open (follow-up reaches $\le 30$) \\
+$\Sh_1(3,3,3)$ & 37 & $\le 32$   & 34 & --- & mode: 16      & \textbf{New strict separation} ($32 < 34$; $\le 31$ not in this package; follow-up reaches $\le 30$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\section{Cyclic Sch\"onhage Packing and Asymptotic \texorpdfstring{$(3/2)n^2$}{(3/2)n\textasciicircum 2} Halving}\label{sec:packing}
+
+To reduce the leading quadratic coefficient on cubic shells $\Sh_\lambda(n,n,n)$ from $3n^2$ to $\tfrac{3}{2}n^2$, we lift Sch\"onhage's classical partial-multiplication degeneration~\cite{Schonhage1981} to a denominator-free $\{-1,0,1\}$ degree-$2$ $\Z[t]$ identity valid over every field~$F$, and pack $3\,\mathrm{packB}(n)$ disjoint copies symmetrically across the three faces.
+
+\subsection{Denominator-Free Degree-\texorpdfstring{$2$}{2} Sch\"onhage Tile Over \texorpdfstring{$\Z[t]$}{Z[t]}}
+
+\begin{proposition}[Abstract Degree-$2$ Sch\"onhage Tile; \code{schonhage_abstract}, \code{schonhage_embed_sum}]\label{prop:schonhage-tile}
+For all $e_1, h_1 \in \N$ and every commutative field~$F$, the partial-multiplication direct-sum tensor
+\[
+  \mathrm{Sch}(e_1,h_1) := \mm{e_1+1}{1}{h_1+1} \oplus \mm{1}{e_1 h_1}{1}
+  = \sum_{p=0}^{e_1}\sum_{q=0}^{h_1} x_p y_q w_{p,q}
+  + \sum_{u=0}^{e_1-1}\sum_{v=0}^{h_1-1} u_{u,v} v_{u,v} c_*
+\]
+(which has $(e_1+1)(h_1+1) + e_1 h_1$ monomials) satisfies
+\[
+  \Rbar_F(\mathrm{Sch}(e_1,h_1)) \le (e_1 + 1)(h_1 + 1) + 1,
+\]
+saving $e_1 h_1 - 1$ rank-$1$ terms relative to its monomial count via an exact $\{-1,0,1\}$ degree-$2$ $\Z[t]$ degeneration.
+\end{proposition}
+
+\begin{proof}
+Index the first $(e_1+1)(h_1+1)$ rank-$1$ terms by pairs $(p,q) \in \{0,\dots,e_1\}\times\{0,\dots,h_1\}$, and define the $\Z[t]$ factor polynomials
+\begin{align*}
+  A_{p,q}(t) &= x_p + t\sum_{u=0}^{e_1-1}\sum_{v=0}^{h_1-1} \delta_{q,v}\bigl(\delta_{p,u} - \delta_{p,e_1}\bigr)\,u_{u,v},\\
+  B_{p,q}(t) &= y_q + t\sum_{u=0}^{e_1-1}\sum_{v=0}^{h_1-1} \delta_{p,u}\bigl(\delta_{q,v} - \delta_{q,h_1}\bigr)\,v_{u,v},\\
+  C_{p,q}(t) &= c_* + t^2 w_{p,q},
+\end{align*}
+together with one cancellation term
+\[
+  T_{\mathrm{cancel}} := \left(-\sum_{p=0}^{e_1} x_p\right) \otimes \left(\sum_{q=0}^{h_1} y_q\right) \otimes c_*.
+\]
+Evaluating $S(t) := \sum_{p=0}^{e_1}\sum_{q=0}^{h_1} A_{p,q}(t)\otimes B_{p,q}(t)\otimes C_{p,q}(t) + T_{\mathrm{cancel}}$ order by order over $\Z[t]$:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Degree $t^0$:} $\sum_{p,q} x_p \otimes y_q \otimes c_* - (\sum_p x_p)\otimes(\sum_q y_q)\otimes c_* = 0$ identically.
+  \item \emph{Degree $t^1$:} $C_{p,q}$ contributes only $c_*$. For each fixed $q$, the $A$-linear $O(t)$ sum carries $\sum_{p=0}^{e_1}(\delta_{p,u} - \delta_{p,e_1}) = 1 - 1 = 0$ for every $u \in \{0,\dots,e_1-1\}$ (\code{hsum_cancel}); symmetrically, for each fixed $p$, the $B$-linear $O(t)$ sum carries $\sum_{q=0}^{h_1}(\delta_{q,v} - \delta_{q,h_1}) = 1 - 1 = 0$ for every $v \in \{0,\dots,h_1-1\}$. Thus the $t^1$ coefficient vanishes identically with zero extra cancellation terms.
+  \item \emph{Degree $t^2$:} The $t^2 w_{p,q}$ piece gives $\sum_{p=0}^{e_1}\sum_{q=0}^{h_1} x_p\otimes y_q\otimes w_{p,q}$. The $t\cdot t\cdot c_*$ piece pairs $A_{p,q}$'s $O(t)$ term with $B_{p,q}$'s $O(t)$ term: because $p < e_1$ forces $p = u = u'$ and $q < h_1$ forces $q = v = v'$, while at $p = e_1$ the $B$-factor vanishes ($\delta_{e_1,u'} = 0$ since $u' < e_1$) and at $q = h_1$ the $A$-factor vanishes ($\delta_{h_1,v} = 0$ since $v < h_1$), the cross sum collapses cleanly to $\sum_{u=0}^{e_1-1}\sum_{v=0}^{h_1-1} u_{u,v}\otimes v_{u,v}\otimes c_*$.
+\end{itemize}
+Because every coefficient lies in $\{-1,0,1\} \subset \Z$, \code{hasBorderRankGen_of_intPoly} lifts the degeneration to every field~$F$, and \code{hasBorderRankGen_embed} gives the general embedded sum (\code{schonhage_embed_sum}).
+\end{proof}
+
+\subsection{Second-Coordinate Face Separation and Three-Way Disjoint Packing}
+
+For any cube dimension $n \ge 4$, define the integer packing parameters in \code{SchonhagePacking.lean} (\code{packB}):
+\begin{equation}\label{eq:packb-params}
+  m := \lfloor\sqrt{n}\rfloor, \qquad
+  e := m + 1, \qquad
+  s := \begin{cases} 1, & n < 2e,\\ \lfloor n/2\rfloor, & n \ge 2e,\end{cases}
+  \qquad
+  q_1 := \left\lfloor\frac{n-s}{e}\right\rfloor, \qquad
+  q_2 := \left\lfloor\frac{n}{e}\right\rfloor,
+\end{equation}
+and set the number of tiles per cyclic family to
+\begin{equation}\label{eq:packb-def}
+  b := \mathrm{packB}(n) := \min(s,\; q_1 q_2).
+\end{equation}
+Since $n \ge 4$ implies $m \ge 2$, $m^2 \le n < (m+1)^2 = e^2$ (\code{natSqrt_sq_le}, \code{natSqrt_lt_succ_sq}), we have $e \le n$, $q_1 \ge 1$, $q_2 \ge 1$, $s \ge 1$, and $1 \le b \le \min(s, q_1 q_2)$ (\code{pack_params_valid}).
+
+\begin{theorem}[Cyclic Sch\"onhage Packing, All-$n$ Cornered Separation, and Asymptotic Halving; \code{SchonhagePacking.lean}]\label{thm:packing-halving}
+Let $F$ be an arbitrary commutative field.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item (\code{sh0_cube_schonhage_packing}) For every integer $n \ge 4$,
+  \begin{equation}\label{eq:sh0-packing}
+    \Rbar_F(\Sh_0(n,n,n)) \le 3n^2 + 3n - 3\,\mathrm{packB}(n)\bigl(\lfloor\sqrt{n}\rfloor^2 - 1\bigr).
+  \end{equation}
+  \item (\code{sh1_cube_strict_separation_all_n}) For every integer $n \ge 2$, the cornered cubic shell strictly separates from Fan and Wang's exact tensor rank $R_F(\Sh_1(n,n,n)) = 3n^2+2n+1$ (imported from~\cite{FanWang2026BoundaryRank}, paper-level):
+  \[
+    \Rbar_F(\Sh_1(n,n,n)) < 3n^2 + 2n + 1.
+  \]
+  \item (\code{sh1_cube_asymptotic_halving}) For every integer $n \ge 1$,
+  \begin{equation}\label{eq:halving}
+    2\,\Rbar_F(\Sh_1(n,n,n)) \le 3n^2 + 18n\lfloor\sqrt{n}\rfloor + 18n + 2,
+  \end{equation}
+  or equivalently $\Rbar_F(\Sh_1(n,n,n)) \le \tfrac{3}{2}n^2 + 9n\lfloor\sqrt{n}\rfloor + 9n + 1$.
+  \item (\code{mm_succ_asymptotic_halving}) For every integer $n \ge 1$ and every $r_0 \in \N$ with $\Rbar_F(\mm{n}{n}{n}) \le r_0$, there exists $r_1 \in \N$ such that
+  \[
+    \Rbar_F(\mm{n+1}{n+1}{n+1}) \le r_0 + r_1
+    \qquad\text{and}\qquad
+    2r_1 \le 3n^2 + 18n\lfloor\sqrt{n}\rfloor + 18n + 2.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~(a): Second-coordinate face separation.}
+Write each of the three $n\times n$ faces of $\Sh_0(n,n,n)$ in its canonical index order: Face~$C$ carries pairs $(k,i)$ ($A_+^i B_-^k C_{ki}$), Face~$B$ carries $(j,k)$ ($A_-^j B_{jk} C_+^k$), and Face~$A$ carries $(i,j)$ ($A_{ij} B_+^j C_-^i$). For each family index $\tau \in \{0,\dots,b-1\}$, write $\tau = t_1 q_2 + t_2$ with $0 \le t_1 < q_1$ and $0 \le t_2 < q_2$. Place the $\tau$-th $C$-family Sch\"onhage $(m,m)$ tile (with $e = m+1$ and rank $e^2+1$, Proposition~\ref{prop:schonhage-tile}) as follows:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item Its $e \times e$ rectangle $\mm{e}{1}{e}$ covers the Face-$C$ block
+  \[
+    i \in \bigl[s + t_1 e,\; s + (t_1+1)e\bigr) \subseteq [s, n), \qquad
+    k \in \bigl[t_2 e,\; (t_2+1)e\bigr) \subseteq [0, n).
+  \]
+  \item Its $m^2$-monomial partner slice $\mm{1}{m^2}{1}$ covers the first $m^2$ entries $j \in \{0,\dots,m^2-1\} \subseteq [0,n)$ of column $k = \tau$ on Face~$B$ (all sharing the common Mode-$C$ coordinate $c_* = C_+^\tau$).
+\end{itemize}
+Because $t_1, t_2$ uniquely determine~$\tau$, the $b$ rectangles on Face~$C$ are pairwise disjoint and every covered Face-$C$ monomial has \emph{second} coordinate $i \ge s$. Meanwhile, the $b$ partner slices on Face~$B$ occupy distinct columns $k = \tau \in \{0,\dots,b-1\}$, so every covered Face-$B$ monomial has \emph{second} coordinate $k < b \le s$.
+
+Now define the one-third tensor $W_C$ as the sum of these $b$ tiles (border rank $b(e^2+1)$ covering $b e^2$ monomials on Face~$C$ and $b m^2$ monomials on Face~$B$), together with rank-$1$ singletons for the $n^2 - b e^2 - b m^2$ remaining uncovered monomials of Face~$C$ (splitting Face~$C$ into its $\text{2nd coord} \ge s$ region minus the $b$ rectangles, and its $\text{2nd coord} < s$ region minus the $b$ slices reserved for the $A$-family), plus the $n$ Edge-$C$ singletons. Counting covered positions via \code{countTrue_of_inj} gives a total border rank for $W_C$ of
+\[
+  b(e^2+1) + (n^2 - b e^2 - b m^2) + n = n^2 + n - b(m^2 - 1).
+\]
+Crucially, under the cyclic mode rotation $(A,B,C)\mapsto(B,C,A)\mapsto(C,A,B)$ (Figure~\ref{fig:shell-geometry}(b)), the three families $W_C, W_B, W_A$ place rectangles exclusively in the half-face $\{\text{2nd coord} \ge s\}$ and partner slices exclusively in the half-face $\{\text{2nd coord} < s\}$ on all three faces simultaneously! Every monomial of $\Sh_0(n,n,n)$ is therefore covered by exactly one of $W_C, W_B, W_A$ (kernel-verified by case analysis across all three faces and edges in \code{sh0_cube_schonhage_packing}). Subadditivity and cyclic invariance give
+\[
+  \Rbar_F(\Sh_0(n,n,n)) \le 3\bigl(n^2 + n - b(m^2-1)\bigr) = 3n^2 + 3n - 3b(m^2-1).
+\]
+
+\emph{Part~(b): Strict separation for all $n \ge 2$.}
+Cases $n = 2$ ($16 < 17$) and $n = 3$ ($32 < 34$) are Theorem~\ref{thm:small-cubes}. For $n \ge 4$, adding the corner gives $\Rbar_F(\Sh_1(n,n,n)) \le 3n^2 + 3n - 3b(m^2-1) + 1$, which is strictly less than $3n^2 + 2n + 1$ as soon as $n < 3b(m^2-1)$. If $m = 2$, then $n < (2+1)^2 = 9$ and $b \ge 1$ gives $3b(m^2-1) \ge 9 > n$. If $m \ge 3$, then $3m \le m^2$ and $m^2 \ge 9$ imply $n < (m+1)^2 = m^2 + 2m + 1 \le 3(m^2-1) \le 3b(m^2-1)$.
+
+\emph{Part~(c): Explicit all-$n$ halving bound.}
+For $n \in \{1,2,3\}$, $m = 1$ and the bounds $r = 6, 16, 32$ satisfy~\eqref{eq:halving} directly. For $n \ge 4$, we establish the pure-$\N$ inequality
+\begin{equation}\label{eq:core-nat}
+  3n^2 \le 6b(m^2-1) + 18nm + 12n,
+\end{equation}
+which immediately implies $2\bigl(3n^2 + 3n - 3b(m^2-1) + 1\bigr) = 6n^2 + 6n - 6b(m^2-1) + 2 \le 3n^2 + 18nm + 18n + 2$. Three exhaustive cases prove~\eqref{eq:core-nat}:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Case 0 ($m \le 4$):} Since $n \le m^2 + 2m \le 6m + 4$, multiplying by $3n$ gives $3n^2 \le 18nm + 12n$.
+  \item \emph{Case A ($m \ge 5$ and $b = s = \lfloor n/2\rfloor$):} Because $m \ge 5$ gives $n \ge m^2 \ge 5m > 2(m+1) = 2e$, we have $s = \lfloor n/2\rfloor$, hence $n \le 2b + 1$. Using $n \le (m^2-1) + (2m+1)$ gives
+  \[
+    3n^2 \le 3n(m^2-1) + 6nm + 3n \le 3(2b+1)(m^2-1) + 6nm + 3n \le 6b(m^2-1) + 18nm + 12n.
+  \]
+  \item \emph{Case B ($m \ge 5$ and $b = q_1 q_2 < s$):} Here $2b \le n$, $n \le 2(n-s) \le 2(q_1+1)e$, and $n \le (q_2+1)e$. Multiplying the last two inequalities and scaling by~$3$ yields
+  \[
+    3n^2 \le 6b e^2 + 6(q_1+q_2)e^2 + 6e^2.
+  \]
+  Substituting $e^2 = (m^2-1) + 2e$, $12be \le 6ne$, and $2(q_1+q_2)e = 2q_1 e + 2q_2 e \le (n+1) + 2n = 3n+1$ gives
+  \[
+    3n^2 \le 6b(m^2-1) + 15ne + 3e + 6e^2.
+  \]
+  Finally, using $15ne = 15nm + 15n$, $15n \le 3nm$ (from $m\ge 5$), $2e^2 = 2(m^2+2m+1) \le 3n$ (so $6e^2 \le 9n$), and $3e \le 3n$ yields $15ne + 3e + 6e^2 \le 18nm + 12n$, establishing~\eqref{eq:core-nat}.
+\end{itemize}
+
+\emph{Part~(d)} follows immediately by combining part~(c) with~\eqref{eq:mm-succ} (\code{mm_succ_border_rank_le}).
+\end{proof}
+
+Figure~\ref{fig:thin-and-cube} plots the thin-family bounds of Theorem~\ref{thm:thin-family} alongside the normalized cubic scaling $\Rbar_F(\Sh_\lambda(n,n,n))/n^2$ for $n = 1,\dots,200$, and Table~\ref{tab:cube-scaling} reports exact evaluated packing numbers through $n = 2{,}000$. Observe that at moderate multiples of~$4$ ($n \in \{4,8,16,40\}$), the pure degree-$1$ partition of Proposition~\ref{prop:tc2-4q}(b) yields a smaller bound than the raw $\mathrm{packB}(n)$ formula because floor quantization of $q_1, q_2$ leaves unused boundary strips; from $n = 100$ onward, the degree-$2$ Sch\"onhage packing decisively dominates and descends toward $3/2$, reaching $1.874$ at $n = 200$ and $1.597$ at $n = 2{,}000$.
+
+\begin{remark}[Scope on the matrix-multiplication exponent $\omega$]\label{rem:omega}
+Theorem~\ref{thm:packing-halving}(d) halves the \emph{unit-step} increment from $\mm{n}{n}{n}$ to $\mm{n+1}{n+1}{n+1}$ relative to the $3n^2+O(n)$ exact-rank increment ($3n^2+2n+1$ in~\cite{FanWang2026BoundaryRank}), yielding $\Rbar_F(\mm{n}{n}{n}) \le \tfrac{1}{2}n^3 + O(n^{5/2})$ by telescoping from $n=1$. Because Strassen's recursion~\cite{Strassen1969} and modern laser-method bounds~\cite{CoppersmithWinograd1990,ConnerGesmundoLandsbergVentura2022,WilliamsXuXuZhou2024,AlmanDuanWilliamsXuXuZhou2025} already give subcubic scaling $O(n^{\omega+\varepsilon})$ with $\omega < 2.371339$, Theorem~\ref{thm:packing-halving}(d) does \emph{not} improve~$\omega$; its significance lies in the geometry of one-layer boundary tensors and explicit finite-$n$ border-rank increments over arbitrary fields.
+\end{remark}
+
+% Requires in preamble: \usepackage{tikz,pgfplots,amsmath,amssymb}, \usetikzlibrary{arrows.meta}
+\begin{figure}[htbp]
+\centering
+\definecolor{okOrange}{HTML}{E69F00}\definecolor{okSky}{HTML}{56B4E9}\definecolor{okGreen}{HTML}{009E73}\definecolor{okYellow}{HTML}{F0E442}\definecolor{okBlue}{HTML}{0072B2}\definecolor{okRed}{HTML}{D55E00}\definecolor{okPurple}{HTML}{CC79A7}%
+\begin{tikzpicture}[
+  font=\sffamily\fontsize{6.9}{8.3}\selectfont,
+  sm/.style={inner sep=0pt, font=\sffamily\fontsize{6.3}{7.6}\selectfont},
+  ti/.style={inner sep=0pt, font=\sffamily\fontsize{5.7}{6.9}\selectfont},
+  pl/.style={inner sep=0pt, anchor=base west, font=\sffamily\fontsize{7.4}{8.9}\selectfont},
+  arr/.style={-{Stealth[length=3.6pt,width=2.4pt]}}
+]
+
+% =========================================================================
+% Panel (a): Thin family Sh_lambda(1, 1, c) for c = 1..12
+% =========================================================================
+\begin{axis}[
+  name=thin,
+  at={(0cm,0cm)},
+  anchor=south west,
+  scale only axis,
+  clip=false,
+  width=6.35cm,
+  height=5.05cm,
+  xmin=0.4, xmax=12.6,
+  ymin=2, ymax=42.5,
+  xtick={1,2,3,4,5,6,7,8,9,10,11,12},
+  ytick={5,10,15,20,25,30,35,40},
+  ymajorgrids=true,
+  grid style={black!10, line width=0.3pt},
+  axis line style={black!55, line width=0.45pt},
+  tick style={black!55, line width=0.45pt},
+  tick align=outside,
+  tick pos=left,
+  major tick length=2pt,
+  every tick label/.append style={font=\sffamily\fontsize{6.3}{7.5}\selectfont},
+  label style={font=\sffamily\fontsize{6.7}{8.0}\selectfont},
+  xlabel={Thin-shell length $c$},
+  ylabel={Rank / border rank},
+  ylabel style={yshift=-2pt},
+  xlabel style={yshift=2pt}
+]
+
+\node[pl] at ([xshift=-0.75cm, yshift=0.28cm]rel axis cs:0,1) {\textbf{(a)}~Thin family $\mathrm{Sh}_\lambda(1,1,c)$ ($c=1,\dots,12$, every field $F$)};
+
+% Fan-Wang exact rank R = 3c + 3
+\addplot[okRed, line width=0.85pt, mark=square*, mark size=1.45pt] coordinates {
+  (1,6) (2,9) (3,12) (4,15) (5,18) (6,21) (7,24) (8,27) (9,30) (10,33) (11,36) (12,39)
+};
+
+% Exact Sh_0(1,1,c) = floor((5c+6)/2)
+\addplot[okBlue, line width=0.85pt, mark=*, mark size=1.55pt] coordinates {
+  (1,5) (2,8) (3,10) (4,13) (5,15) (6,18) (7,20) (8,23) (9,25) (10,28) (11,30) (12,33)
+};
+
+% Exact odd Sh_1(1,1,2k+1) = 5k + 6
+\addplot[okGreen!85!black, only marks, mark=diamond*, mark size=2.05pt] coordinates {
+  (1,6) (3,11) (5,16) (7,21) (9,26) (11,31)
+};
+
+% Even Sh_1(1,1,2k) 1-unit brackets [5k+3, 5k+4]
+\draw[okOrange!90!black, line width=1.1pt] (axis cs:2,8) -- (axis cs:2,9) (axis cs:4,13) -- (axis cs:4,14) (axis cs:6,18) -- (axis cs:6,19) (axis cs:8,23) -- (axis cs:8,24) (axis cs:10,28) -- (axis cs:10,29) (axis cs:12,33) -- (axis cs:12,34);
+\draw[okOrange!90!black, line width=0.85pt]
+  (axis cs:1.80,8) -- (axis cs:2.20,8) (axis cs:1.80,9) -- (axis cs:2.20,9)
+  (axis cs:3.80,13) -- (axis cs:4.20,13) (axis cs:3.80,14) -- (axis cs:4.20,14)
+  (axis cs:5.80,18) -- (axis cs:6.20,18) (axis cs:5.80,19) -- (axis cs:6.20,19)
+  (axis cs:7.80,23) -- (axis cs:8.20,23) (axis cs:7.80,24) -- (axis cs:8.20,24)
+  (axis cs:9.80,28) -- (axis cs:10.20,28) (axis cs:9.80,29) -- (axis cs:10.20,29)
+  (axis cs:11.80,33) -- (axis cs:12.20,33) (axis cs:11.80,34) -- (axis cs:12.20,34);
+
+% Clean separation callout placed well clear of red curve
+\draw[{Stealth[length=2.8pt,width=2.0pt]}-{Stealth[length=2.8pt,width=2.0pt]}, black!65, line width=0.55pt]
+  (axis cs:12.30,33.2) -- (axis cs:12.30,38.8);
+\node[ti, anchor=west, align=left, text=black!75, draw=black!25, fill=white, rounded corners=1.2pt, inner sep=2.2pt]
+  at (axis cs:1.05,37.8) {\textbf{Gap} $R{-}\underline{R}_F(\mathrm{Sh}_0) = \lceil c/2\rceil$\\ ($6$ at $c{=}12$; $30$ at $c{=}60$)};
+\draw[arr, black!55, line width=0.45pt] (axis cs:6.55,38.2) -- (axis cs:12.15,36.0);
+
+% Direct curve labels
+\node[ti, anchor=east, align=right, text=okRed!85!black] at (axis cs:6.6,29.5)
+  {Exact rank $R = 3c{+}3$\\ (Fan--Wang Thm.~1.1)};
+\draw[arr, okRed!85!black, line width=0.45pt] (axis cs:6.70,28.0) -- (axis cs:7.65,26.3);
+
+\node[ti, anchor=west, align=left, text=okBlue!90!black] at (axis cs:5.2,9.8)
+  {Exact $\underline{R}_F(\mathrm{Sh}_0) = \lfloor\frac{5c+6}{2}\rfloor$};
+\draw[arr, okBlue!90!black, line width=0.45pt] (axis cs:7.8,11.6) -- (axis cs:7.05,19.2);
+
+\node[ti, anchor=west, align=left, text=okGreen!75!black] at (axis cs:5.2,6.2)
+  {Odd $\underline{R}_F(\mathrm{Sh}_1) = 5k{+}6$ ($\diamond$)};
+\node[ti, anchor=west, align=left, text=okOrange!80!black] at (axis cs:5.2,3.7)
+  {Even $\mathrm{Sh}_1 \in [5k{+}3,5k{+}4]$ (bars)};
+
+\end{axis}
+
+% =========================================================================
+% Panel (b): Cube scaling R_bar / n^2 for n = 1..200
+% =========================================================================
+\begin{axis}[
+  name=cube,
+  at={(thin.south east)},
+  xshift=1.45cm,
+  anchor=south west,
+  scale only axis,
+  clip=false,
+  xmode=log,
+  width=6.85cm,
+  height=5.05cm,
+  xmin=0.9, xmax=235,
+  ymin=0.8, ymax=6.35,
+  xtick={1,2,3,5,10,25,50,100,200},
+  xticklabels={1,2,3,5,10,25,50,100,200},
+  ytick={1,1.5,2,2.5,3,4,5,6},
+  yticklabels={1.0,1.5,2.0,2.5,3.0,4.0,5.0,6.0},
+  ymajorgrids=true,
+  grid style={black!10, line width=0.3pt},
+  axis line style={black!55, line width=0.45pt},
+  tick style={black!55, line width=0.45pt},
+  tick align=outside,
+  tick pos=left,
+  major tick length=2pt,
+  every tick label/.append style={font=\sffamily\fontsize{6.3}{7.5}\selectfont},
+  label style={font=\sffamily\fontsize{6.7}{8.0}\selectfont},
+  xlabel={Cube dimension $n$ (log scale)},
+  ylabel={Normalized bound / $n^2$},
+  ylabel style={yshift=-2pt},
+  xlabel style={yshift=2pt}
+]
+
+\node[pl] at ([xshift=-0.75cm, yshift=0.28cm]rel axis cs:0,1) {\textbf{(b)}~Cube scaling $\underline{R}_F(\mathrm{Sh}_\lambda(n,n,n))/n^2$ ($n=1,\dots,200$)};
+
+% Asymptotic reference lines
+\draw[okGreen!85!black, densely dashed, line width=0.65pt] (axis cs:0.9,1.5) -- (axis cs:235,1.5);
+\draw[black!45, dotted, line width=0.65pt] (axis cs:0.9,1.0) -- (axis cs:235,1.0);
+\node[ti, anchor=south west, text=okGreen!80!black] at (axis cs:1.05,1.55) {asymptotic halving $3/2$};
+\node[ti, anchor=south west, text=black!55] at (axis cs:1.05,1.04) {mode-$A$ flattening floor $1$};
+
+% Fan-Wang R(Sh_1)/n^2 (= Fan-Wang Sec. 7 h/n^2 for n >= 2)
+\addplot[okRed, line width=0.85pt, mark=square*, mark size=1.3pt] coordinates {
+  (1,6.0000) (2,4.2500) (3,3.7778) (4,3.5625) (5,3.4400) (6,3.3611) (8,3.2656) (10,3.2100)
+  (12,3.1736) (16,3.1289) (20,3.1025) (25,3.0816) (36,3.0563) (50,3.0404) (64,3.0315)
+  (80,3.0252) (100,3.0201) (144,3.0139) (200,3.0100)
+};
+
+% Degree-1 4q partition Sh_0(4q,4q,4q)/n^2 -> 9/4 = 2.25
+\addplot[okPurple!80!black, densely dashed, line width=0.8pt, mark=triangle*, mark size=1.45pt, mark options={solid, fill=white, line width=0.45pt}] coordinates {
+  (4,3.0000) (8,2.6250) (12,2.5000) (16,2.4375) (20,2.4000) (24,2.3750) (32,2.3438)
+  (40,2.3250) (48,2.3125) (64,2.2969) (80,2.2875) (100,2.2800) (144,2.2708) (200,2.2650)
+};
+
+% Cyclic Schonhage packing Sh_1(n,n,n)/n^2 -> 3/2 = 1.50
+\addplot[okBlue, line width=0.9pt, mark=*, mark size=1.1pt, mark repeat=4] coordinates {
+  (1,6.0000) (2,4.0000) (3,3.5556) (4,3.2500) (5,3.2800) (6,3.0278) (7,3.0816) (8,3.1094)
+  (9,2.7531) (10,2.8300) (12,2.7569) (14,2.8520) (15,2.5644) (16,2.6641) (18,2.7531)
+  (20,2.2525) (24,2.5017) (25,2.2000) (28,2.3737) (30,2.3011) (35,2.2049) (36,2.2739)
+  (40,2.4194) (45,2.1338) (48,2.2426) (49,1.9821) (50,2.0236) (60,2.2103) (63,2.0320)
+  (64,2.0781) (72,1.8752) (80,2.0927) (81,1.8666) (90,1.9668) (99,1.9285) (100,1.9609)
+  (110,1.8001) (120,1.9938) (121,1.7954) (135,1.9359) (143,1.8591) (144,1.8830) (160,1.8122)
+  (168,1.9235) (169,1.7472) (180,1.8967) (195,1.8093) (196,1.8275) (200,1.8743)
+};
+
+% Direct curve labels (all cleanly separated!)
+\node[ti, anchor=south east, align=right, text=okRed!85!black] at (axis cs:222,3.18)
+  {$R(\mathrm{Sh}_1)/n^2 = h/n^2 \to 3$\\ (Fan--Wang Thm.~1.1 \& \S7)};
+
+\node[ti, anchor=south east, align=right, text=okPurple!75!black] at (axis cs:222,2.46)
+  {deg-1 $4q$ partition $\to 9/4$};
+
+\node[ti, anchor=north east, align=right, text=okBlue!90!black, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.2pt] at (axis cs:222,1.44)
+  {Sch\"onhage packing $\mathrm{Sh}_1$\\ ($1.874$ at $n{=}200$; $1.597$ at $n{=}2000$)};
+\draw[arr, okBlue!90!black, line width=0.45pt] (axis cs:165,1.46) -- (axis cs:169,1.70);
+
+% Small-case callout box (n = 2, 3) anchored with clean arrows from left edge
+\node[name=smallbox, draw=okBlue!65, fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.5pt, inner sep=2.5pt, anchor=north east, align=left, font=\sffamily\fontsize{5.6}{6.8}\selectfont]
+  at (axis cs:222,6.22) {%
+  \textbf{Small cubes (strict sep.):}\\
+  $n{=}2$: $\mathrm{Sh}_0 \le 15$ (vs.\ $h{=}17, R{=}18$), $\mathrm{Sh}_1 \le 16 < 17$\\
+  $n{=}3$: $\mathrm{Sh}_0 \le 31$ (vs.\ $h{=}34, R{=}35$), $\mathrm{Sh}_1 \le 32 < 34$};
+
+\draw[arr, okBlue!80!black, line width=0.45pt] ([yshift=1.5pt]smallbox.west) -- (axis cs:2.15,4.08);
+\draw[arr, okBlue!80!black, line width=0.45pt] ([yshift=-4.5pt]smallbox.west) -- (axis cs:3.22,3.62);
+
+\end{axis}
+\end{tikzpicture}
+\caption{Quantitative thin-family exactness and cubic asymptotic halving over every field~$F$. \textbf{(a)}~Exact border rank $\underline{R}_F(\mathrm{Sh}_0(1,1,c)) = \lfloor(5c+6)/2\rfloor$, exact odd cornered values $\underline{R}_F(\mathrm{Sh}_1(1,1,2k+1)) = 5k+6$, and sharp $1$-unit even brackets $[5k+3,5k+4]$ against Fan and Wang's exact tensor rank $R = 3c+3$, exhibiting linear separation $\lceil c/2\rceil$. \textbf{(b)}~Normalized cubic bounds $\underline{R}_F(\mathrm{Sh}_\lambda(n,n,n))/n^2$ for $n = 1,\dots,200$: exact rank $R(\mathrm{Sh}_1)/n^2$ and Fan and Wang's \S7 cornerless bound $h/n^2$ both tend to $3$, the pure degree-$1$ cyclic $4q$ partition tends to $9/4$, and the cyclic Sch\"onhage degree-$2$ packing halves the leading constant to $3/2$ (reaching $1.874$ at $n=200$ and $1.597$ at $n=2000$) while separating $\mathrm{Sh}_1(n,n,n)$ from $3n^2+2n+1$ for every $n\ge 2$.}
+\label{fig:thin-and-cube}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact cubic packing values for $\Sh_0(n,n,n)$ and $\Sh_1(n,n,n)$ across $n \in \{1,\dots,2000\}$ over every field~$F$, showing $m = \lfloor\sqrt{n}\rfloor$, $\mathrm{packB}(n)$, monomial count $M_1$, our upper bounds (Theorem~\ref{thm:small-cubes} for $n\le 3$; Theorem~\ref{thm:packing-halving} for $n\ge 4$), the pure degree-$1$ $4q$ bound on $\Sh_0$ (Proposition~\ref{prop:tc2-4q}), Fan and Wang's Section~7 $h$ and Theorem~1.1 exact rank $R(\Sh_1)$, and normalized upper-bound ratio $(\Sh_1\text{ UB})/n^2$.}
+\label{tab:cube-scaling}
+\scriptsize\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$n$ & $m$ & $\mathrm{packB}(n)$ & $M_1$ & $\Sh_0$ UB & $\Sh_1$ UB & Deg-$1$ $4q$ ($\Sh_0$) & \S7 $h$ & $R(\Sh_1)$ & $\Sh_1\text{ UB}/n^2$ \\
+\midrule
+1     &  1 & --- &          7 &          5 &          6 &       --- &        --- &          6 & 6.000 \\
+2     &  1 & --- &         19 &         15 &         16 &       --- &         17 &         17 & 4.000 \\
+3     &  1 & --- &         37 &         31 &         32 &       --- &         34 &         34 & 3.556 \\
+4     &  2 &   1 &         61 &         51 &         52 &        48 &         57 &         57 & 3.250 \\
+5     &  2 &   1 &         91 &         81 &         82 &       --- &         86 &         86 & 3.280 \\
+6     &  2 &   2 &        127 &        108 &        109 &       --- &        121 &        121 & 3.028 \\
+8     &  2 &   2 &        217 &        198 &        199 &       168 &        209 &        209 & 3.109 \\
+9     &  3 &   2 &        271 &        222 &        223 &       --- &        262 &        262 & 2.753 \\
+16    &  4 &   3 &        817 &        681 &        682 &       624 &        801 &        801 & 2.664 \\
+25    &  5 &   8 &      1,951 &      1,374 &      1,375 &       --- &      1,926 &      1,926 & 2.200 \\
+36    &  6 &  10 &      3,997 &      2,946 &      2,947 &     3,024 &      3,961 &      3,961 & 2.274 \\
+40    &  6 &  10 &      4,921 &      3,870 &      3,871 &     3,720 &      4,881 &      4,881 & 2.419 \\
+100   & 10 &  36 &     30,301 &     19,608 &     19,609 &    22,800 &     30,201 &     30,201 & 1.961 \\
+200   & 14 &  78 &    120,601 &     74,970 &     74,971 &    90,600 &    120,401 &    120,401 & 1.874 \\
+400   & 20 & 171 &    481,201 &    276,513 &    276,514 &   361,200 &    480,801 &    480,801 & 1.728 \\
+1,000 & 31 & 465 &  3,003,001 &  1,663,800 &  1,663,801 & 2,253,000 &  3,002,001 &  3,002,001 & 1.664 \\
+2,000 & 44 & 968 & 12,006,001 &  6,386,760 &  6,386,761 & 9,006,000 & 12,004,001 & 12,004,001 & 1.597 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exploratory Koszul Rank Probes and Explicitly Open Problems}\label{sec:open}
+
+To illuminate the remaining gaps in Theorems~\ref{thm:thin-family}, \ref{thm:small-cubes}, and~\ref{thm:packing-halving}, we pair our certified Mode-$A$ Koszul lower bounds with exploratory finite-sample projection probes over $\FF_{10007}$ (executed during the independent audit, outside \code{verify_all.py}). Figure~\ref{fig:koszul-and-tcb}(a) summarizes the complete lower-bound landscape.
+
+\paragraph{1. Observed Koszul $(3,1)$ ranks on even cornered thin shells.}
+For $\Sh_\lambda(1,1,c)$ ($1 \le c \le 6$), exact rank evaluation over $\FF_2, \FF_3, \FF_5$, and $\Q$ with the fixed projection $P = [A_{00}+\alpha, A_+, A_-]$ (\code{verify_all.py}) gives $\mathrm{rank}\,K_{3,1}(P\cdot\Sh_\lambda(1,1,c)) = 5c+5+\lambda$ identically (Table~\ref{tab:thin-family}). Across $12$ random projections $P \in \FF_{10007}^{3\times 4}$ for $1 \le c \le 6$ (exploratory audit probes, outside \code{verify_all.py}), the best observed rank was $5c+5+\lambda$ in every case---matching our certified lower bound $\lceil(10k+6)/2\rceil = 5k+3$ for even $c = 2k$. While finite-sample probes do not establish an all-projection upper bound across arbitrary~$k$ and fields, they give strong empirical evidence that Mode-$A$ Koszul $(3,1)$ flattenings do not reach $5k+4$ on $\Sh_1(1,1,2k)$. Exploratory numerical optimization over $\C$ at $c = 2, r = 8$ stalled without converging (a non-rigorous observation only; no lower bound $\ge 9$ is established).
+
+\paragraph{2. Observed Koszul $(5,2)$ ranks at $(2,2,2)$: $67/68$ vs.\ dimension cap $90$.}
+For $\Sh_\lambda(2,2,2)$, the Koszul $(5,2)$ matrix $K_{5,2}(P\cdot \Sh_\lambda)$ has dimensions $90 \times 90$, which naively suggests a theoretical dimension cap of $\lceil 90/6\rceil = 15$. However, across $16$ random projections $P \in \FF_{10007}^{5\times 9}$ (exploratory audit probes, outside \code{verify_all.py}), the best observed ranks are $67$ for $\Sh_0(2,2,2)$ and $68$ for $\Sh_1(2,2,2)$---matching our $\Z$-unimodular unit-pivot certificates in Theorem~\ref{thm:small-cubes}(a) and giving the certified lower bound $\lceil 67/6\rceil = \lceil 68/6\rceil = 12$. Although $16$ random $\FF_{10007}$ projections do not establish an all-projection generic ceiling across every field, they strongly suggest that Mode-$A$ Koszul $(5,2)$ stays well below the naive $90\times 90$ dimension cap~$15$.
+
+\begin{openproblem}[Exact Values and Asymptotic Constant]\label{op:gaps}
+Four concrete problems remain open over every field~$F$ (and already over~$\C$):
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \emph{Even thin cornered shells:} Determine whether $\Rbar_F(\Sh_1(1,1,2k))$ equals $5k+3$ or $5k+4$ for $k \ge 1$ (starting with $\Sh_1(1,1,2) \in \{8,9\}$).
+  \item \emph{Small cubes $(2,2,2)$ and $(3,3,3)$:} Close $\Rbar_F(\Sh_0(2,2,2)) \in [12,15]$ and $\Rbar_F(\Sh_1(2,2,2)) \in [12,16]$, and determine the exact border ranks of $\Sh_\lambda(3,3,3)$ (for which this formalization establishes $\Rbar_F(\Sh_0(3,3,3)) \le 31$ and $\Rbar_F(\Sh_1(3,3,3)) \le 32$, while subsequent follow-up work by the author sharpens both $3\times 3\times 3$ shells uniformly to $\Rbar_F(\Sh_\lambda(3,3,3)) \le 30$ over every field, with nontrivial lower bounds beyond mode flattening~$16$ remaining open). Because our certified Mode-$A$ $K_{3,1}$ and $K_{5,2}$ bounds match the best ranks observed across random $\FF_{10007}$ projection probes, closing these gaps likely requires stronger algebraic-geometric obstructions such as border apolarity~\cite{BuczynskaBuczynski2021Apolarity,ConnerHarperLandsberg2023}, Ma\'ndziuk's beyond-weak border apolarity~\cite{Mandziuk2026BorderApolarity} (which already handles structured Sch\"onhage triple sums of border rank~$12$), or higher Young flattenings~\cite{LandsbergOttaviani2013,LandsbergMichalek2018BorderRank}.
+  \item \emph{Asymptotic leading constant:} Determine
+  \[
+    c_* := \liminf_{n\to\infty} \frac{\Rbar_F(\Sh_1(n,n,n))}{n^2} \in \left[1,\, \frac{3}{2}\right],
+  \]
+  and decide whether higher-degree or asymptotic-spectrum constructions~\cite{Strassen1988,ConnerGesmundoLandsbergVentura2022} push $c_*$ down to the mode-$A$ flattening floor~$1$ or whether a genuine obstruction forces $c_* > 1$.
+  \item \emph{General rectangular asymptotic packing:} Extend the cubic $(3/2)n^2$ halving to balanced non-cubic shapes $(a,b,c)$ (targeting $\tfrac{1}{2}(ab+bc+ca) + o(ab+bc+ca)$).
+\end{enumerate}
+\end{openproblem}
+
+% Requires in preamble: \usepackage{tikz,amsmath,amssymb}, \usetikzlibrary{arrows.meta}
+\begin{figure}[htbp]
+\centering
+\definecolor{okOrange}{HTML}{E69F00}\definecolor{okSky}{HTML}{56B4E9}\definecolor{okGreen}{HTML}{009E73}\definecolor{okYellow}{HTML}{F0E442}\definecolor{okBlue}{HTML}{0072B2}\definecolor{okRed}{HTML}{D55E00}\definecolor{okPurple}{HTML}{CC79A7}%
+\begin{tikzpicture}[
+  font=\sffamily\fontsize{6.8}{8.2}\selectfont,
+  sm/.style={inner sep=0pt, font=\sffamily\fontsize{6.1}{7.4}\selectfont},
+  ti/.style={inner sep=0pt, font=\sffamily\fontsize{5.5}{6.7}\selectfont},
+  pl/.style={inner sep=0pt, anchor=base west, font=\sffamily\fontsize{7.3}{8.8}\selectfont},
+  arr/.style={-{Stealth[length=3.6pt,width=2.4pt]}}
+]
+
+% =========================================================================
+% Panel (a): Koszul lower-bound landscape vs. open gaps (x = 0.0 .. 7.72)
+% =========================================================================
+\node[pl] at (0.0, 6.45) {\textbf{(a)}~Koszul lower-bound landscape, probes, and open gaps};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (0.0, 0.0) rectangle (7.72, 6.22);
+
+% Header strip
+\fill[black!6] (0.16, 5.68) rectangle (7.56, 6.08);
+\draw[black!40, line width=0.4pt] (0.16, 5.68) -- (7.56, 5.68) (0.16, 6.08) -- (7.56, 6.08);
+\node[ti, anchor=west] at (0.24, 5.88) {\textbf{Shell family}};
+\node[ti, align=center] at (3.28, 5.88) {\textbf{Koszul / flattening LB}};
+\node[ti, align=center] at (5.42, 5.88) {\textbf{Proved $\underline{R}_F$}};
+\node[ti, align=center] at (6.90, 5.88) {\textbf{Status}};
+
+% Row 1: Sh_0(1,1,c)
+\fill[okGreen!9] (0.16, 4.94) rectangle (7.56, 5.60);
+\draw[black!22, line width=0.35pt] (0.16, 4.94) rectangle (7.56, 5.60);
+\node[sm, anchor=west] at (0.24, 5.36) {$\mathrm{Sh}_0(1,1,c)$};
+\node[ti, anchor=west, text=black!60] at (0.24, 5.10) {$c\ge 1$ (+ cyclic)};
+\node[ti, align=center] at (3.28, 5.27) {$K_{3,1}$ rank $5c{+}5$\\ $\Rightarrow \ge \lceil(5c{+}5)/2\rceil$};
+\node[sm, align=center, text=okGreen!78!black] at (5.42, 5.27) {\textbf{$\lfloor\frac{5c+6}{2}\rfloor$}};
+\node[ti, fill=okGreen!24, text=okGreen!75!black, rounded corners=1.2pt, inner sep=1.8pt] at (6.90, 5.27) {\textbf{EXACT}};
+
+% Row 2: Sh_1(1,1,2k+1)
+\fill[okGreen!9] (0.16, 4.20) rectangle (7.56, 4.86);
+\draw[black!22, line width=0.35pt] (0.16, 4.20) rectangle (7.56, 4.86);
+\node[sm, anchor=west] at (0.24, 4.62) {$\mathrm{Sh}_1(1,1,2k{+}1)$};
+\node[ti, anchor=west, text=black!60] at (0.24, 4.36) {$k\ge 0$ (odd $c$)};
+\node[ti, align=center] at (3.28, 4.53) {$K_{3,1}$ rank $10k{+}11$\\ $\Rightarrow \ge 5k{+}6$};
+\node[sm, align=center, text=okGreen!78!black] at (5.42, 4.53) {\textbf{$5k{+}6$}};
+\node[ti, fill=okGreen!24, text=okGreen!75!black, rounded corners=1.2pt, inner sep=1.8pt] at (6.90, 4.53) {\textbf{EXACT}};
+
+% Row 3: Sh_1(1,1,2k)
+\fill[okOrange!10] (0.16, 3.44) rectangle (7.56, 4.12);
+\draw[black!22, line width=0.35pt] (0.16, 3.44) rectangle (7.56, 4.12);
+\node[sm, anchor=west] at (0.24, 3.88) {$\mathrm{Sh}_1(1,1,2k)$};
+\node[ti, anchor=west, text=black!60] at (0.24, 3.62) {$k\ge 1$ (even $c$)};
+\node[ti, align=center] at (3.28, 3.78) {$K_{3,1}$ rank $10k{+}6$\\ (best of 12 $\mathbb{F}_{10007}$ probes)};
+\node[sm, align=center, text=okOrange!80!black] at (5.42, 3.78) {$[5k{+}3, 5k{+}4]$};
+\node[ti, fill=okOrange!28, text=okOrange!75!black, rounded corners=1.2pt, inner sep=1.8pt] at (6.90, 3.78) {1-unit gap};
+
+% Row 4: Sh_0(2,2,2)
+\fill[okBlue!9] (0.16, 2.68) rectangle (7.56, 3.36);
+\draw[black!22, line width=0.35pt] (0.16, 2.68) rectangle (7.56, 3.36);
+\node[sm, anchor=west] at (0.24, 3.12) {$\mathrm{Sh}_0(2,2,2)$};
+\node[ti, anchor=west, text=black!60] at (0.24, 2.86) {$R{=}18,\; h{=}17$};
+\node[ti, align=center] at (3.28, 3.02) {$K_{5,2}$ $\mathbb{Z}$-unim.\ $67$\\ (LB $12$; best of 16 probes)};
+\node[sm, align=center, text=okBlue!90!black] at (5.42, 3.02) {$[12,\; 15]$};
+\node[ti, fill=okBlue!20, text=okBlue!90!black, rounded corners=1.2pt, inner sep=1.8pt] at (6.90, 3.02) {cert.\ LB 12};
+
+% Row 5: Sh_1(2,2,2)
+\fill[okBlue!9] (0.16, 1.92) rectangle (7.56, 2.60);
+\draw[black!22, line width=0.35pt] (0.16, 1.92) rectangle (7.56, 2.60);
+\node[sm, anchor=west] at (0.24, 2.36) {$\mathrm{Sh}_1(2,2,2)$};
+\node[ti, anchor=west, text=black!60] at (0.24, 2.10) {$R{=}17$ (new sep.)};
+\node[ti, align=center] at (3.28, 2.26) {$K_{5,2}$ $\mathbb{Z}$-unim.\ $68$\\ (LB $12$; best of 16 probes)};
+\node[sm, align=center, text=okBlue!90!black] at (5.42, 2.26) {$[12,\; 16]$};
+\node[ti, fill=okBlue!20, text=okBlue!90!black, rounded corners=1.2pt, inner sep=1.8pt] at (6.90, 2.26) {cert.\ LB 12};
+
+% Row 6: Asymptotic constant c_*
+\fill[okPurple!9] (0.16, 1.18) rectangle (7.56, 1.84);
+\draw[black!22, line width=0.35pt] (0.16, 1.18) rectangle (7.56, 1.84);
+\node[sm, anchor=west] at (0.24, 1.60) {$\mathrm{Sh}_1(n,n,n)/n^2$};
+\node[ti, anchor=west, text=black!60] at (0.24, 1.35) {$c_* = \liminf$};
+\node[ti, align=center] at (3.28, 1.51) {mode-$A$ dim.\ $(n{+}1)^2$\\ $\Rightarrow c_* \ge 1$};
+\node[sm, align=center, text=okPurple!75!black] at (5.42, 1.51) {$c_* \in [1, 3/2]$};
+\node[ti, fill=okPurple!22, text=okPurple!75!black, rounded corners=1.2pt, inner sep=1.8pt] at (6.90, 1.51) {open};
+
+% Footer pointing to Ma'ndziuk border apolarity (strictly inside 0.16..7.56)
+\fill[black!5] (0.16, 0.16) rectangle (7.56, 1.06);
+\draw[black!35, line width=0.35pt] (0.16, 0.16) rectangle (7.56, 1.06);
+\node[ti, anchor=west] at (0.28, 0.82) {\textbf{Random $\mathbb{F}_{10007}$ probes:} best $5c{+}5{+}\lambda$ ($12$ $K_{3,1}$ probes, $c{\le}6$);};
+\node[ti, anchor=west] at (0.28, 0.44) {best $67/68$ ($16$ $K_{5,2}$ probes; cert.\ LB $12$). Apolarity suggested next.};
+
+% =========================================================================
+% Panel (b): Dual-kernel Dual-ISA verification stack (x = 7.98 .. 16.00)
+% =========================================================================
+\node[pl] at (7.98, 6.45) {\textbf{(b)}~Dual-kernel, dual-ISA verification stack and trust boundary};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (7.98, 0.0) rectangle (16.00, 6.22);
+
+% Layer 1: Pure-Init Lean 4.37.0 library
+\fill[okBlue!10] (8.16, 4.94) rectangle (15.82, 6.04);
+\draw[okBlue!70, rounded corners=1.8pt, line width=0.5pt] (8.16, 4.94) rectangle (15.82, 6.04);
+\node[sm, anchor=west, text=okBlue!90!black] at (8.30, 5.83) {\textbf{1. Pure-\texttt{Init} Lean 4.37.0} (\texttt{BoundaryBorderRank}, \texttt{packages=[]})};
+\node[ti, anchor=west] at (8.30, 5.49) {10 submodules + root + \texttt{Audit.lean}: \textbf{252} pub.\ thms, \textbf{85} defs (333 total)};
+\node[ti, anchor=west] at (8.30, 5.17) {0 Mathlib / \texttt{sorry} / custom \texttt{axiom} / \texttt{native\_decide}; 3 std.\ axioms only};
+
+% Arrow 1 -> 2
+\draw[arr, black!55, line width=0.7pt] (11.99, 4.94) -- (11.99, 4.64);
+
+% Layer 2: Environment metaprogram, pins, and semantic mutants
+\fill[okSky!14] (8.16, 3.54) rectangle (15.82, 4.64);
+\draw[okSky!75!black, rounded corners=1.8pt, line width=0.5pt] (8.16, 3.54) rectangle (15.82, 4.64);
+\node[sm, anchor=west, text=okBlue!85!black] at (8.30, 4.43) {\textbf{2. Independent audit checks, pins, and fail-closed controls}};
+\node[ti, anchor=west] at (8.30, 4.09) {\textbf{1,942}-const.\ metaprogram (0 flagged; 19 compiler aux., 0 refs); \textbf{39} pins};
+\node[ti, anchor=west] at (8.30, 3.77) {\textbf{16} twins + \textbf{22} mutants (\texttt{x86\_64} post-scrub); 16/16 \texttt{\#eval} match};
+
+% Fork arrows 2 -> Kernel 1 & Kernel 2
+\draw[arr, okGreen!80!black, line width=0.7pt] (10.02, 3.54) -- (10.02, 3.20);
+\draw[arr, okGreen!80!black, line width=0.7pt] (13.96, 3.54) -- (13.96, 3.20);
+
+% Layer 3 left: Kernel 1
+\fill[okGreen!12] (8.16, 2.02) rectangle (11.88, 3.20);
+\draw[okGreen!75!black, rounded corners=1.8pt, line width=0.55pt] (8.16, 2.02) rectangle (11.88, 3.20);
+\node[sm, align=center, text=okGreen!80!black] at (10.02, 2.98) {\textbf{3a. Kernel 1: \texttt{leanchecker}}};
+\node[ti, align=center] at (10.02, 2.61) {\texttt{--fresh} \texttt{Init} + 12 mods\\ (pre Dual-ISA; post \texttt{x86\_64})};
+\node[ti, align=center, text=black!70] at (10.02, 2.22) {0 errors; planted-false refused};
+
+% Layer 3 right: Kernel 2
+\fill[okGreen!12] (12.10, 2.02) rectangle (15.82, 3.20);
+\draw[okGreen!75!black, rounded corners=1.8pt, line width=0.55pt] (12.10, 2.02) rectangle (15.82, 3.20);
+\node[sm, align=center, text=okGreen!80!black] at (13.96, 2.98) {\textbf{3b. Kernel 2: Rust \texttt{nanoda}}};
+\node[ti, align=center] at (13.96, 2.61) {\textbf{4,455} exported decls\\ (pre Dual-ISA; post \texttt{x86\_64})};
+\node[ti, align=center, text=black!70] at (13.96, 2.22) {0 type errors; 3 std.\ axioms};
+
+% Cross-ISA digest badge
+\node[ti, fill=okGreen!20, draw=okGreen!70!black, rounded corners=1.2pt, inner sep=2pt, text=okGreen!75!black]
+  at (11.99, 1.68) {\textbf{Byte-identical \texttt{x86\_64}/\texttt{aarch64} digests} (pre-scrub; 0 code edits; post \texttt{x86\_64})};
+
+% Layer 4: Explicit paper-only boundary (strictly inside 8.16..15.82)
+\fill[okRed!7] (8.16, 0.16) rectangle (15.82, 1.38);
+\draw[okRed!75!black, densely dashed, rounded corners=1.8pt, line width=0.55pt] (8.16, 0.16) rectangle (15.82, 1.38);
+\node[sm, anchor=west, text=okRed!85!black] at (8.30, 1.17) {\textbf{Explicit paper-only boundary (outside Lean kernel)}};
+\node[ti, anchor=west] at (8.30, 0.81) {\textbullet\;Strict-sep.\ comparisons import exact rank $R_F$ from Fan--Wang Thm.~1.1};
+\node[ti, anchor=west] at (8.30, 0.45) {\textbullet\;Zariski-closure equivalence over $\mathbb{C}$ is classical; Lean proves alg.\ $\underline{R}_F\;\forall F$};
+
+\end{tikzpicture}
+\caption{Lower-bound landscape and dual-kernel verification boundary. \textbf{(a)}~Characteristic-free Koszul $(3,1)$ and $\mathbb{Z}$-unimodular Koszul $(5,2)$ lower bounds close $\mathrm{Sh}_0(1,1,c)$ and odd $\mathrm{Sh}_1(1,1,2k+1)$ exactly, and match the best observed ranks across exploratory random $\mathbb{F}_{10007}$ projections ($12$ probes giving $5c+5+\lambda$ for $K_{3,1}$ at $c\le 6$; $16$ probes giving $67/68$ for $K_{5,2}$ at $(2,2,2)$, certified lower bound~$12$), identifying beyond-weak border apolarity as the natural next tool. \textbf{(b)}~All $252$ public theorems ($85$ public definitions) are checked in pure-\texttt{Init} Lean~4.37.0 by two independent kernels (\texttt{leanchecker --fresh} and the Rust kernel \texttt{nanoda} across $4{,}455$ declarations) with byte-identical \texttt{x86\_64} and \texttt{aarch64} pre-scrub digests ($0$ code edits), complemented on \texttt{x86\_64} only by byte-identical post-scrub \texttt{leanexport}/\texttt{nanoda} checks and the offline \texttt{verify.py --with-lean} replay ($16$ twins, $22$ mutants), while exact-rank comparisons against Fan and Wang's Theorem~1.1 are explicitly marked as paper-level imports.}
+\label{fig:koszul-and-tcb}
+\end{figure}
+
+
+\section{Pure-\texorpdfstring{\code{Init}}{Init} Lean~4.37.0 Formalization, Dual-Kernel Audit, and Reproducibility}\label{sec:formal}
+
+\subsection{Zero-Dependency Architecture and Anti-Inflation Accounting}
+
+Every mathematical theorem in Sections~\ref{sec:prelim}--\ref{sec:packing} is mechanized in \code{BoundaryBorderRank}, a self-contained Lean~4.37.0 library~\cite{deMouraUllrich2021Lean4} importing \code{Init} exclusively (\code{lake-manifest.json} fixes \code{"packages":[]}; zero Mathlib dependency). Static and environment-level audits verify zero occurrences of \code{sorry}, \code{admit}, custom \code{axiom}, \code{native_decide}, \code{bv_decide}, the \code{decide} tactic (the only occurrences of the identifier \code{decide} are term-level \code{Bool} masks in \code{SchonhagePacking.lean}), \code{unsafe}, \code{partial}, \code{opaque}, \code{implemented_by}, \code{extern}, \code{set_option}, macros/notation extensions, or \code{Lean.*} imports. Every theorem depends exclusively on the three standard Lean axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+
+To prevent theorem-count inflation, Table~\ref{tab:lean-modules} reports the exact module-by-module decomposition across all $12$ source files ($9{,}557$ total lines): \textbf{252 public audited theorems} (all $252$ explicitly printed via \texttt{\#print axioms} in \code{Audit.lean}), \textbf{81 private helper theorems} ($333$ theorems in total), and \textbf{85 public definitions} ($127$ \code{def} plus $2$ \code{abbrev} including private definitions). A Lean environment metaprogram walking every compiled constant in \code{BoundaryBorderRank*} audited all \textbf{1,942} constants and reported \textbf{0 flagged authored constants}: the only $19$ flagged symbols are standard Lean~4.37.0 compiler auxiliaries ($13$ \code{*._unsafe_rec} recursive equations for clean base definitions, $3$ \code{ctorIdx} definitions carrying \code{@[implemented_by]}, and $3$ unsafe \code{ctorIdx._impl} symbols for \code{GF3}, \code{GF5}, and \code{ModeIdx}), with \textbf{0} authored constants referencing any auxiliary.
+
+\begin{table}[htbp]
+\centering
+\caption{Module inventory of the pure-\code{Init} Lean~4.37.0 library \code{BoundaryBorderRank} (\code{lean/}, $12$ Lean files, $9{,}557$ lines). Every one of the $252$ public theorems is audited via \texttt{\#print axioms} in \code{Audit.lean}.}
+\label{tab:lean-modules}
+\scriptsize\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabularx}{\textwidth}{@{}lrrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Module (\code{lean/})} & \textbf{Lines} & \textbf{Pub.\ Thms} & \textbf{Priv.\ Thms} & \textbf{Pub.\ Defs} & \textbf{Mathematical Role} \\
+\midrule
+\code{Field.lean}            & 1,556 & 146 &  1 & 45 & \code{Field} class, \code{ofInt}, \code{GF2}/\code{QRat}/\code{GF3}/\code{GF5}, \code{finSum} \\
+\code{FPS.lean}              &   405 &  24 &  1 & 12 & \code{FPS}, \code{fpsMul}, \code{fpsInv}, DVR kernel, \code{HasBorderRankGen} \\
+\code{BorderOps.lean}        &   469 &  26 &  0 &  4 & Shift, subadditivity, linear maps, cyclic sym., $\Z[t]$ lift \\
+\code{KoszulLB.lean}         &   895 &   8 &  6 &  6 & Mode flattenings, characteristic-free $K_{3,1}$ and $K_{5,2}$ \\
+\code{ShellDef.lean}         &   345 &   8 &  2 &  8 & \code{ModeIdx}, \code{mmTensor}, \code{shTensor}, unit-step identity \\
+\code{ExactThinFamily.lean}  & 1,138 &  12 & 14 &  4 & Thin LB ($5c{+}5{+}\lambda$), $\Sh_0(1,1,1)\le 5$, $\tpair$, Thm.~\ref{thm:thin-family} \\
+\code{UniversalBeats.lean}   & 1,586 &   4 & 12 &  2 & Universal $\Sh_0$ beat (Thm.~\ref{thm:universal-beat}), $\tctwo$, $4q$ deg-$1$ bound \\
+\code{Witnesses.lean}        & 1,058 &   7 & 39 &  0 & $15$-term $\Sh_0(2,2,2)$ witness, $\Z$-unim.\ $K_{5,2}$ ($67/68$) \\
+\code{SchonhageTile.lean}    &   893 &  13 &  3 &  3 & \code{natSqrt}, deg-$2$ Sch\"onhage tile, $\Sh_\lambda(3,3,3)$ \\
+\code{SchonhagePacking.lean} &   915 &   4 &  3 &  1 & \code{packB}, $3$-way cyclic packing, all-$n$ sep.\ \& halving \\
+\code{BoundaryBorderRank.lean} &  17 &   0 &  0 &  0 & Root umbrella module importing all $10$ submodules \\
+\code{Audit.lean}            &   280 &   0 &  0 &  0 & \texttt{\#print axioms} over all $252/252$ public theorems \\
+\midrule
+\textbf{Total}               & \textbf{9,557} & \textbf{252} & \textbf{81} & \textbf{85} & \textbf{333 total theorems; 1,942 env.\ constants; 0 deps} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Dual-ISA Pre-Scrub Verification vs.\ Post-Scrub Equivalence and Public Replay}
+
+To maintain exact provenance transparency, we separate the verification record into two distinct stages (summarized in Table~\ref{tab:verification-runs} and Figure~\ref{fig:koszul-and-tcb}(b)):
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Two settled Dual-ISA (\code{x86_64} and \code{aarch64}) pre-comment-scrub runs} on the frozen reference source archive (SHA-256 \code{a0c42dc1..edc0b572}, $15$ files):
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item \emph{Author Dual-ISA replay:} Built with \code{lake --wfail build BoundaryBorderRank Audit}, audited all $252$ theorems, passed \code{lake env leanchecker -v BoundaryBorderRank} and \code{lake env leanchecker -v --fresh Audit}, accepted $10/10$ paired twins, refused $12/12$ semantic Lean mutants, passed $10/10$ Python positive controls, and refused $10/10$ Python negative controls on both \code{x86_64} ($213.0\,$s) and \code{aarch64} ($490.0\,$s), producing the byte-identical cross-ISA digest \code{91697c66..c72ba401}.
+    \item \emph{Independent hostile Dual-ISA audit:} Re-implemented from scratch without reusing the author harness. Checked all $1{,}942$ environment constants ($0$ flagged), ran \code{lake env leanchecker --fresh BoundaryBorderRank} plus all $12/12$ individual modules, exported all $252$ public theorems and dependencies for the independent Rust kernel \textbf{\code{nanoda}} ($4{,}455$ declarations, $0$ type errors, standard axioms only on both architectures), compiled $39/39$ independent statement pins restated from prose, refused $6/6$ false pin mutants on both ISAs and $4/4$ deep source-module mutants on \code{x86_64}, verified $16/16$ \texttt{\#eval} shell supports and $8/8$ \code{mmTensor} supports against equations~\eqref{eq:shell-faces}--\eqref{eq:shell-edges}, and produced the byte-identical cross-ISA digest \code{79a5fc21..e9a7cf8e} (\code{x86_64}: $375.4\,$s; \code{aarch64}: $415.3\,$s).
+  \end{itemize}
+  \item \textbf{\code{x86_64}-only post-comment-scrub equivalence and public offline replay} on the released \code{lean/} directory (sources manifest digest \code{6cba9203..54eec662}):
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item \emph{Comment-only hygiene provenance (\code{source_edits.json}):} Exactly $0$ lines of Lean code, definitions, theorem statements, proofs, imports, or options were modified relative to the settled Dual-ISA archive (\code{edited_lean_code_lines = 0}). Five of the $15$ files are byte-identical; $10$ files received strictly $11$ comment-only edits (removing pre-publication tracking tags from $10$ author header comments and updating \code{SchonhagePacking.lean:12} from Section~6 to Section~7 with ``partially answering'').
+    \item \emph{Byte-identical export (\code{x86_64}):} Running \code{leanexport} on \code{BoundaryBorderRank} across all $252$ public theorems before and after the $11$ comment edits produced \textbf{100\% byte-for-byte identical} exports ($58{,}674{,}168$ bytes, $1{,}162{,}605$ lines, SHA-256 \code{fcd6f8dc..783c5004}) and identical axiom audits (\code{b582b579..c49856cd}), verified with $0$ type errors by \code{nanoda} across all $4{,}455$ declarations.
+    \item \emph{Public offline replay (\code{x86_64}):} Running \code{python3 -I -B verify.py --with-lean} from \code{/} on the released \code{0555}/\code{0444} read-only tree completed in $716.5\,$s (digest \code{ae40068f..ee4e0863}): clean \code{--wfail} build ($236.8\,$s), $252/252$ axiom match, \code{leanchecker -v --fresh Audit} ($188.0\,$s), planted-false and corrupted-\code{.olean} refusals, \textbf{16/16} paired twins accepted, \textbf{22/22} Lean mutants refused ($283.3\,$s), and \textbf{32/32} in-memory damaged-copy and mathematical single-fault controls refused by \code{verify_all.py}.
+  \end{itemize}
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of all verification runs, clearly separating settled Dual-ISA pre-comment-scrub runs from \code{x86_64} post-comment-scrub \code{leanexport} equivalence and public offline replay.}
+\label{tab:verification-runs}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.5cm}lrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Verification Stage} & \textbf{ISA} & \textbf{Wall (s)} & \textbf{Controls} & \textbf{Kernel(s) \& Deterministic Digest} \\
+\midrule
+Author pre-scrub replay & \code{x86_64} & 213.0 & 10 twins / 22 neg & \code{leanchecker -v --fresh Audit}; \code{91697c66..c72ba401} \\
+Author pre-scrub replay & \code{aarch64} & 490.0 & 10 twins / 22 neg & \code{leanchecker -v --fresh Audit}; \code{91697c66..c72ba401} \\
+Independent hostile audit & \code{x86_64} & 375.4 & 39 pins / 10 mut & \code{leanchecker --fresh} + \code{nanoda} (4,455 decls); \code{79a5fc21..e9a7cf8e} \\
+Independent hostile audit & \code{aarch64} & 415.3 & 39 pins / 6 mut & \code{leanchecker --fresh} + \code{nanoda} (4,455 decls); \code{79a5fc21..e9a7cf8e} \\
+\midrule
+Post-scrub \code{leanexport} diff & \code{x86_64} & --- & 0 code / 11 cmt & Byte-identical $58{,}674{,}168$\,B (\code{fcd6f8dc..783c5004}); \code{nanoda} 4,455 \\
+\code{verify.py --with-lean} & \code{x86_64} & 716.5 & 16 twins / 22 mut & \code{leanchecker -v --fresh Audit} + 32/32 ctrl; \code{ae40068f..ee4e0863} \\
+\code{verify_all.py} (no Lean) & any & $<10$ & 32/32 fault ctrl & Read-only stdlib zero-float integrity, hygiene, exact math \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Offline Reproduction Commands and Exit-Code Contract}
+
+The standalone Apache-2.0 reproducibility repository, archived on Zenodo (\doi{10.5281/zenodo.25769232}; Concept DOI \doi{10.5281/zenodo.25769231}) and hosted at \url{https://github.com/Keven-Crick/matrix-multiplication-boundary-border-rank}, requires only Python~3.11+ standard library for fast offline verification and Lean~4.37.0 for full kernel replay. Both scripts operate strictly read-only (safe on \code{0555}/\code{0444} directories invoked from \code{/}) and leave zero bytecode caches or stray files:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \code{python3 -I -B verify_all.py} --- Fast ($<10\,$s, no Lean toolchain required): validates \code{SHA256SUMS}, Lean static hygiene, comment-only provenance, receipt consistency, independent zero-float algebraic cross-checks across all witnesses/packings/Koszul certificates, and $32/32$ in-memory single-fault controls.
+  \item \code{python3 -I -B verify.py --with-lean [--toolchain DIR] [--out FILE]} --- Full replay: builds \code{BoundaryBorderRank} and \code{Audit} under \code{--wfail}, checks all $252/252$ axioms, runs \code{lake env leanchecker -v --fresh Audit}, verifies planted-false and corrupted-\code{.olean} refusals, and compiles all $16$ paired twins and $22$ mutants.
+\end{itemize}
+Both scripts enforce a strict three-state exit-code contract: exit \code{0} on full \code{VERDICT: PASS}; exit \code{1} on any integrity mismatch, stray file, Lean hygiene defect, mathematical mismatch, or mutant failure; and exit \code{2} on a missing required file listed in \code{SHA256SUMS} (damaged copy), invalid \code{--toolchain}, missing \code{--out} parent directory, or unrecognized CLI flag.
+
+\appendix
+
+\section{Fail-Closed Lean Mutant and Single-Fault Control Suite}\label{app:mutants}
+
+Table~\ref{tab:mutants} enumerates all $22$ genuine fail-closed Lean mutants stored in \code{lean_mutants.json} and replayed by \code{verify.py --with-lean}. Every paired test (\code{M01}--\code{M10}, \code{K1}--\code{K6}) compiles with exit code~$0$ when instantiated with its proved bound (\code{Twin}) and fails with the recorded Lean type-checker diagnostic when mutated by $1$~unit or shifted onto a claim not established by the target theorem (\code{Mutant}), confirming that refusal comes strictly from the mutated mathematical claim rather than syntax error. The six deep source mutants (\code{M11}, \code{M12}, \code{S1}--\code{S4}) directly corrupt definitions or witnesses inside the library and fail inside the targeted module.
+
+In addition, \code{verify_all.py} runs $32$ in-memory single-fault controls ($19$ integrity, hygiene, provenance, and receipt faults plus $13$ mutated-input algebraic negative controls: sign flips in $\Sh_0(1,1,1)$ and $\tctwo$, dropping a term in $\tpair$ or $\Sh_0(2,2,2)$, corrupting \code{sh222A1}, \code{P67}, and \code{L68}, omitting the Sch\"onhage cancellation term, replacing second-coordinate separation with buggy first-coordinate separation, omitting the corner in the unit-step identity, and three support-comparator mutations).
+
+\begin{table}[htbp]
+\centering
+\caption{Complete fail-closed Lean~4.37.0 mutant suite (\code{lean_mutants.json}): $16$ paired accepted-twin / refused-mutant tests (\code{M01}--\code{M10}, \code{K1}--\code{K6}) and $6$ deep library source mutants (\code{M11}, \code{M12}, \code{S1}--\code{S4}). All $16/16$ twins compile and all $22/22$ mutants are refused.}
+\label{tab:mutants}
+\scriptsize\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{ID} & \textbf{Twin $\to$ Mut.} & \textbf{Target Theorem / Module} & \textbf{Rejected mutation or corruption} \\
+\midrule
+\code{M01} & $15 \to 16$ & \code{sh0_11c_exact_border_rank} & Claim $\Rbar_{\FF_2}(\Sh_0(1,1,5)) \ge 16$ (exact is $15$) \\
+\code{M02} & $16 \to 17$ & \code{sh1_11_odd_exact_border_rank} & Claim $\Rbar_{\Q}(\Sh_1(1,1,5)) \ge 17$ (exact is $16$) \\
+\code{M03} & $8 \to 9$ & \code{sh1_11_even_bracket} & Claim $\Rbar_{\FF_2}(\Sh_1(1,1,2)) \ge 9$ beyond bracket $[8,9]$ \\
+\code{M04} & $12 \to 13$ & \code{sh0_222_border_rank_ge_12} & Claim $\Rbar_{\FF_2}(\Sh_0(2,2,2)) \ge 13$ beyond $K_{5,2}$ ($67 \Rightarrow 12$) \\
+\code{M05} & $12 \to 13$ & \code{sh1_222_border_rank_ge_12} & Claim $\Rbar_{\Q}(\Sh_1(2,2,2)) \ge 13$ beyond $K_{5,2}$ ($68 \Rightarrow 12$) \\
+\code{M06} & $15 \to 14$ & \code{sh0_222_border_rank_le_15} & Claim $\Rbar_{\FF_2}(\Sh_0(2,2,2)) \le 14$ from $15$-term witness \\
+\code{M07} & $32 \to 31$ & \code{sh1_333_border_rank_le_32} & Claim $\Rbar_{\FF_2}(\Sh_1(3,3,3)) \le 31$ from $32$-term theorem \\
+\code{M08} & $n{=}2 \to 1$ & \code{sh1_cube_strict_separation_all_n} & Claim strict separation of $\Sh_1(n,n,n)$ at $n=1$ ($6 < 6$) \\
+\code{M09} & $33 \to 32$ & \code{sh0_universal_beat_all_abc} & Claim universal beat gives $32$ on $\Sh_0(2,3,4)$ (proved upper bound is $33$) \\
+\code{M10} & $168 \to 167$ & \code{sh0_4q_degree1_bound} & Claim $4q$ deg-$1$ bound gives $167$ at $q=2$ (proved upper bound is $168$) \\
+\midrule
+\code{K1}  & $5 \to 4$ & \code{sh0_11c_exact_border_rank} & Claim $\Sh_0(1,1,1) \le 4$ over $\FF_2$ (minimal is $5$) \\
+\code{K2}  & $11 \to 10$ & \code{sh1_11_odd_exact_border_rank} & Claim $\Sh_1(1,1,3) \le 10$ over $\Q$ (minimal is $11$) \\
+\code{K3}  & $12 \to 16$ & \code{sh0_222_bracket} & Claim every $\Sh_0(2,2,2)$ decomp.\ has $\ge 16$ terms \\
+\code{K4}  & $8 \to 7$ & \code{sh0_11c_exact_border_rank} & Claim $\Sh_0(1,1,2) \le 7$ over $\FF_2$ (minimal is $8$) \\
+\code{K5}  & $8 \to 9$ & \code{sh1_11_even_bracket} & Open-gap control: $\Sh_1(1,1,2) \ge 9$ over $\Q$ not derivable \\
+\code{K6}  & $32 \to 31$ & \code{sh1_333_border_rank_le_32} & Package-scope control: $\Sh_1(3,3,3) \le 31$ not derivable from this theorem \\
+\midrule
+\code{M11} & source & \code{Witnesses.lean} (\code{sh222_check_1}) & Zero entry in \code{sh222A1} of $15$-term $\Sh_0(2,2,2)$ witness \\
+\code{M12} & source & \code{Witnesses.lean} (\code{sh222_S0_check}) & Zero entry in \code{sh222_P0} of $67$-pivot $K_{5,2}$ certificate \\
+\code{S1}  & source & \code{ShellDef.lean} (\code{hasBorderRankGen_sh1_of_sh0}) & Ignore corner weight $\lambda$ in \code{shTensorMode} \\
+\code{S2}  & source & \code{FPS.lean} (\code{fpsMul_zero}) & Truncate final summand in Cauchy product \code{fpsMul} \\
+\code{S3}  & source & \code{Witnesses.lean} (\code{sh222_check_1}) & Add spurious $(7,7)$ entry to \code{sh222C1} \\
+\code{S4}  & source & \code{ExactThinFamily.lean} (\code{sh111_*}) & Flip one sign in degree-$4$ $\Sh_0(1,1,1)$ witness \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{Reproducibility Artifact Manifest (\texorpdfstring{\code{SHA256SUMS}}{SHA256SUMS})}\label{app:manifest}
+
+Table~\ref{tab:manifest} records the exact byte size and truncated SHA-256 digest (\code{first8..last8}) of all $24$ hashed files in the released reproducibility directory (\code{repro/SHA256SUMS}) for Version~1.0.0 (\doi{10.5281/zenodo.25769232}; Concept DOI \doi{10.5281/zenodo.25769231}), together with the key aggregate provenance digests:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item Pre-scrub Dual-ISA reference archive ($15$ files): \code{a0c42dc1..edc0b572};
+  \item Released \code{lean/} sources aggregate (\code{sources_sha256_of_sums}): \code{6cba9203..54eec662};
+  \item Byte-identical \code{leanexport} before and after the $11$ comment edits: \code{fcd6f8dc..783c5004} ($58{,}674{,}168$\,B);
+  \item Pre-scrub Dual-ISA digests: author \code{91697c66..c72ba401}; audit \code{79a5fc21..e9a7cf8e};
+  \item Post-scrub \code{x86_64} \code{verify.py --with-lean} replay digest: \code{ae40068f..ee4e0863}.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{File sizes and SHA-256 digests (\code{prefix..suffix}) of all $24$ files in \code{repro/SHA256SUMS}.}
+\label{tab:manifest}
+\scriptsize\renewcommand{\arraystretch}{0.88}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\textbf{File Path (\code{repro/})} & \textbf{Bytes} & \textbf{SHA-256 (\code{prefix..suffix})} \\
+\midrule
+\texttt{ATTRIBUTION.md} & 6,769 & \texttt{3520e83f..70b3843d} \\
+\texttt{LICENSE} & 11,393 & \texttt{440caf3e..30c77a22} \\
+\texttt{README.md} & 13,434 & \texttt{bdf7d9c9..56e7257f} \\
+\texttt{expected\_output.json} & 9,660 & \texttt{792889e9..59ff8dbb} \\
+\texttt{lean/Audit.lean} & 13,554 & \texttt{d57a255c..17a4d26c} \\
+\texttt{lean/BoundaryBorderRank.lean} & 613 & \texttt{233f4b5a..26b1e8fb} \\
+\texttt{lean/BoundaryBorderRank/BorderOps.lean} & 23,282 & \texttt{63fae987..4add1c05} \\
+\texttt{lean/BoundaryBorderRank/ExactThinFamily.lean} & 66,831 & \texttt{a83923d9..f109f6fc} \\
+\texttt{lean/BoundaryBorderRank/FPS.lean} & 20,219 & \texttt{08a8e5a8..e20372a4} \\
+\texttt{lean/BoundaryBorderRank/Field.lean} & 69,036 & \texttt{6446194b..9ca86cf3} \\
+\texttt{lean/BoundaryBorderRank/KoszulLB.lean} & 59,480 & \texttt{62f71397..f2308842} \\
+\texttt{lean/BoundaryBorderRank/SchonhagePacking.lean} & 52,877 & \texttt{e925698a..d2c85846} \\
+\texttt{lean/BoundaryBorderRank/SchonhageTile.lean} & 50,905 & \texttt{1622114d..bb417751} \\
+\texttt{lean/BoundaryBorderRank/ShellDef.lean} & 17,538 & \texttt{7a3af1cd..fde236a5} \\
+\texttt{lean/BoundaryBorderRank/UniversalBeats.lean} & 95,502 & \texttt{ddcc895f..a8b0fea0} \\
+\texttt{lean/BoundaryBorderRank/Witnesses.lean} & 49,717 & \texttt{ee73582a..3a04a33d} \\
+\texttt{lean/lake-manifest.json} & 93 & \texttt{bba5bf67..56e252d2} \\
+\texttt{lean/lakefile.toml} & 159 & \texttt{41042206..864ceef1} \\
+\texttt{lean/lean-toolchain} & 25 & \texttt{32041a81..5166341e} \\
+\texttt{lean\_mutants.json} & 12,305 & \texttt{dd8c0a04..284c4a7c} \\
+\texttt{lean\_verification\_receipt.json} & 30,783 & \texttt{553b9b3a..e7848e35} \\
+\texttt{source\_edits.json} & 10,200 & \texttt{28f666d2..e34b1db1} \\
+\texttt{verify.py} & 18,925 & \texttt{8159d704..4de3d8ec} \\
+\texttt{verify\_all.py} & 57,535 & \texttt{536bd9a0..554fbdcb} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begingroup
+\footnotesize
+\raggedright
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+
+\end{document}

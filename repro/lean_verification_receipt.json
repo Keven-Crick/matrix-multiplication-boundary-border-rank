@@ -1,0 +1,1109 @@
+{
+ "disposition": "VERIFIED",
+ "verdict": "PASS",
+ "exit_code": 0,
+ "complete": true,
+ "status": "complete",
+ "missing": [],
+ "about": "Complete Lean 4.37.0 verification receipt for BoundaryBorderRank (252/252 public theorems audited in Audit.lean, 85 public definitions, 333 total theorems including 81 private lemmas). Stage 1 (Dual-ISA pre-comment-scrub): both the author Dual-ISA suite (91697c66...) and the independent hostile Dual-ISA audit (79a5fc21..., including leanchecker --fresh and independent Rust kernel nanoda across 4,455 declarations) settled with byte-identical x86_64 and aarch64 digests on the reference archive (a0c42dc1...). Stage 2 (x86_64-only post-comment-scrub): ten Lean files received strictly 11 comment-only public-hygiene edits (edited_lean_code_lines = 0; see source_edits.json); on x86_64 only, leanexport confirmed 100% byte-identical compiled kernel declarations (58,674,168 bytes, 1,162,605 lines, SHA-256 fcd6f8dc...) before and after those comment edits, post-scrub nanoda re-verified all 4,455 declarations with 0 type errors (x86_64 only), and offline verify.py --with-lean replayed the exact released files of lean/ in 716.5 s (x86_64 only, digest ae40068f...).",
+ "lean": "4.37.0",
+ "lean_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+ "toolchain": "leanprover/lean4:v4.37.0",
+ "dependencies": [],
+ "total_theorems": 252,
+ "public_definitions": 85,
+ "total_theorems_incl_private": 333,
+ "private_theorems": 81,
+ "audited_count": 252,
+ "in_audit_lean": 252,
+ "not_in_audit_lean": [],
+ "theorems_by_file": {
+  "BoundaryBorderRank/Field.lean": 146,
+  "BoundaryBorderRank/FPS.lean": 24,
+  "BoundaryBorderRank/BorderOps.lean": 26,
+  "BoundaryBorderRank/KoszulLB.lean": 8,
+  "BoundaryBorderRank/ShellDef.lean": 8,
+  "BoundaryBorderRank/ExactThinFamily.lean": 12,
+  "BoundaryBorderRank/UniversalBeats.lean": 4,
+  "BoundaryBorderRank/Witnesses.lean": 7,
+  "BoundaryBorderRank/SchonhageTile.lean": 13,
+  "BoundaryBorderRank/SchonhagePacking.lean": 4
+ },
+ "standard_axioms_used": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "nonstandard_axioms": [],
+ "forbidden_tokens_in_code": [],
+ "leanchecker_mode": "fresh Audit and fresh BoundaryBorderRank plus all 12 modules",
+ "leanchecker_fresh_pass": true,
+ "author_dual_isa_runs": [
+  {
+   "isa": "x86_64",
+   "date": "2026-12-29",
+   "verdict": "PASS",
+   "complete": true,
+   "archive_sha256": "a0c42dc10a61168de4b2c51c775db439360b8f1660d4134db2afdd34edc0b572",
+   "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+   "init_olean_sha256": "1110212afb3beecea4027568b300edca037a39971f930c25ee8da1dfba2055de",
+   "build": {
+    "command": "lake --wfail build BoundaryBorderRank Audit",
+    "exit_code": 0,
+    "wall_s": 66.116
+   },
+   "theorems_audited": 252,
+   "leanchecker_package": {
+    "command": "lake env leanchecker -v BoundaryBorderRank",
+    "exit_code": 0,
+    "wall_s": 20.247
+   },
+   "leanchecker_fresh": {
+    "command": "lake env leanchecker -v --fresh Audit",
+    "exit_code": 0,
+    "wall_s": 56.773
+   },
+   "twins_accepted": "10/10",
+   "lean_mutants_refused": "12/12",
+   "python_positive_controls": "10/10",
+   "python_negative_controls_refused": "10/10",
+   "cross_isa_digest": "91697c66e16f1bfe05e6795bdb5ea59dcbdc2e37b28c31e2ca884d00c72ba401",
+   "total_wall_s": 213.009
+  },
+  {
+   "isa": "aarch64",
+   "date": "2026-12-29",
+   "verdict": "PASS",
+   "complete": true,
+   "archive_sha256": "a0c42dc10a61168de4b2c51c775db439360b8f1660d4134db2afdd34edc0b572",
+   "lean_version": "Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+   "init_olean_sha256": "1110212afb3beecea4027568b300edca037a39971f930c25ee8da1dfba2055de",
+   "build": {
+    "command": "lake --wfail build BoundaryBorderRank Audit",
+    "exit_code": 0,
+    "wall_s": 183.435
+   },
+   "theorems_audited": 252,
+   "leanchecker_package": {
+    "command": "lake env leanchecker -v BoundaryBorderRank",
+    "exit_code": 0,
+    "wall_s": 39.321
+   },
+   "leanchecker_fresh": {
+    "command": "lake env leanchecker -v --fresh Audit",
+    "exit_code": 0,
+    "wall_s": 122.411
+   },
+   "twins_accepted": "10/10",
+   "lean_mutants_refused": "12/12",
+   "python_positive_controls": "10/10",
+   "python_negative_controls_refused": "10/10",
+   "cross_isa_digest": "91697c66e16f1bfe05e6795bdb5ea59dcbdc2e37b28c31e2ca884d00c72ba401",
+   "total_wall_s": 490.034
+  }
+ ],
+ "independent_audit_dual_isa_runs": [
+  {
+   "isa": "x86_64",
+   "date": "2026-12-29",
+   "verdict": "PASS",
+   "complete": true,
+   "archive_sha256": "a0c42dc10a61168de4b2c51c775db439360b8f1660d4134db2afdd34edc0b572",
+   "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+   "init_files_sha256": "b169f478e14243e0acc14d96a55f381b4b7627a1ee1d30266666311c75602c5c",
+   "build": {
+    "command": "lake --wfail build BoundaryBorderRank Audit",
+    "exit_code": 0,
+    "wall_s": 86.5
+   },
+   "axioms_checked_names": 337,
+   "metaprogram": {
+    "constants_audited": 1942,
+    "flagged": 0,
+    "standard_compiler_auxiliaries": {
+     "_unsafe_rec": 13,
+     "ctorIdx": 3,
+     "ctorIdx._impl": 3
+    },
+    "constants_referring_to_auxiliaries": 0
+   },
+   "leanchecker_fresh": {
+    "command": "lake env leanchecker --fresh BoundaryBorderRank",
+    "exit_code": 0,
+    "wall_s": 119.01
+   },
+   "leanchecker_modules_checked": 12,
+   "nanoda": {
+    "declarations_checked": 4455,
+    "type_errors": 0,
+    "exported_roots": 252,
+    "export_bytes": 58691682,
+    "axioms_seen": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "wall_s": 36.45
+   },
+   "statement_pins": 39,
+   "pin_mutants_refused": "6/6",
+   "source_mutants_refused": "4/4",
+   "eval_support_sha256": "be6f5631a8f52a968bc082d86f4357c17028f7f7a87234e4ec54231910af66f7",
+   "cross_isa_digest": "79a5fc21d73e46e4b9dcc53531d309e8a7d286aace56a29304742fbde9a7cf8e",
+   "total_wall_s": 375.4
+  },
+  {
+   "isa": "aarch64",
+   "date": "2026-12-29",
+   "verdict": "PASS",
+   "complete": true,
+   "archive_sha256": "a0c42dc10a61168de4b2c51c775db439360b8f1660d4134db2afdd34edc0b572",
+   "lean_version": "Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+   "init_files_sha256": "b169f478e14243e0acc14d96a55f381b4b7627a1ee1d30266666311c75602c5c",
+   "build": {
+    "command": "lake --wfail build BoundaryBorderRank Audit",
+    "exit_code": 0,
+    "wall_s": 156.98
+   },
+   "axioms_checked_names": 337,
+   "metaprogram": {
+    "constants_audited": 1942,
+    "flagged": 0,
+    "standard_compiler_auxiliaries": {
+     "_unsafe_rec": 13,
+     "ctorIdx": 3,
+     "ctorIdx._impl": 3
+    },
+    "constants_referring_to_auxiliaries": 0
+   },
+   "leanchecker_fresh": {
+    "command": "lake env leanchecker --fresh BoundaryBorderRank",
+    "exit_code": 0,
+    "wall_s": 121.37
+   },
+   "leanchecker_modules_checked": 12,
+   "nanoda": {
+    "declarations_checked": 4455,
+    "type_errors": 0,
+    "exported_roots": 252,
+    "export_bytes": 58691682,
+    "axioms_seen": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "wall_s": 38.12
+   },
+   "statement_pins": 39,
+   "pin_mutants_refused": "6/6",
+   "source_mutants_refused": "x86_64 only (4/4 verified on x86_64)",
+   "eval_support_sha256": "be6f5631a8f52a968bc082d86f4357c17028f7f7a87234e4ec54231910af66f7",
+   "cross_isa_digest": "79a5fc21d73e46e4b9dcc53531d309e8a7d286aace56a29304742fbde9a7cf8e",
+   "total_wall_s": 415.3
+  }
+ ],
+ "comment_edits_checked_by_export": {
+  "isa": "x86_64",
+  "command": "leanexport BoundaryBorderRank -- <252 public theorems>",
+  "exported_roots": 252,
+  "bytes": 58674168,
+  "lines": 1162605,
+  "sources_sha256_of_sums_before": "b56ae3e8d1ded30b8a2f734df53ccecde6b7ddc234a45f7e8ae1a433c9700c19",
+  "sources_sha256_of_sums_after": "6cba920350f8f6fd47d401da44cff735b742b1459c3b6738925b741454eec662",
+  "export_sha256_before": "fcd6f8dc537845a68578f015bc736f2e6df6dfe38d2c900be0d1d93d783c5004",
+  "export_sha256_after": "fcd6f8dc537845a68578f015bc736f2e6df6dfe38d2c900be0d1d93d783c5004",
+  "axiom_audit_sha256_before_and_after": "b582b57910342d8a902437a47bd9cbe2d9bd4a6fba1206cc4b73c664c49856cd",
+  "second_kernel": {
+   "name": "nanoda",
+   "isa": "x86_64",
+   "type_errors": 0,
+   "declarations": 4455,
+   "axioms_permitted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ },
+ "replay_of_these_files": {
+  "program": "verify.py --with-lean (x86_64-only post-comment-scrub replay; offline elan shim, 0555/0444 read-only tree from /)",
+  "isa_scope": "x86_64-only (post-comment-scrub; pre-scrub Dual-ISA x86_64 == aarch64 settlement recorded above and linked by byte-identical x86_64 leanexport)",
+  "status": "complete",
+  "missing": [],
+  "runs": [
+   {
+    "isa": "x86_64",
+    "date": "2026-12-29",
+    "verdict": "PASS",
+    "exit_code": 0,
+    "files": "exact read-only files of lean/ (0555/0444)",
+    "sources_sha256_of_sums": "6cba920350f8f6fd47d401da44cff735b742b1459c3b6738925b741454eec662",
+    "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "theorems_audited": 252,
+    "axioms_sha256": "7649def9a1d5abdf6ce3041666be774be788cf016f2746fca3e872ccfe83e5a5",
+    "leanchecker_fresh_pass": true,
+    "planted_false_refused": true,
+    "corrupted_olean_refused": true,
+    "twins_accepted": "16/16",
+    "mutants_refused": "22/22",
+    "verify_all_controls_refused": "32/32",
+    "digest": "ae40068f5659bf3a99b30f15d87e9e95515bc60b5b60a9662fca9a6dee4e0863",
+    "seconds": {
+     "build": 236.762,
+     "axioms": 0.96,
+     "leanchecker_fresh": 188.037,
+     "planted_control": 0.979,
+     "corrupt_olean_control": 0.504,
+     "mutants": 283.315
+    },
+    "total_wall_s": 716.497
+   }
+  ]
+ },
+ "sources_sha256_of_sums_rule": "SHA-256 of sorted '<sha256>  ./<rel>\\n' lines over all 15 files in lean/",
+ "sources_sha256_of_sums": "6cba920350f8f6fd47d401da44cff735b742b1459c3b6738925b741454eec662",
+ "sources_sha256": {
+  "Audit.lean": "d57a255c4933a3c8219d29ae3b22aa418c21448ba0a7f0ad44b4d46617a4d26c",
+  "BoundaryBorderRank/BorderOps.lean": "63fae987a3c5d366bf9a865a392636b1769833b7b3dfaf5b9816c5644add1c05",
+  "BoundaryBorderRank/ExactThinFamily.lean": "a83923d9bfad21789f74130cbd69bf2d361d1d18fa2d0831e14f5453f109f6fc",
+  "BoundaryBorderRank/FPS.lean": "08a8e5a8550fd29423c3486b0256a92d6e71292995929dce1f229fd1e20372a4",
+  "BoundaryBorderRank/Field.lean": "6446194b112071c2c3da0b4ce82cec23bc919cf62897ba523ebc721e9ca86cf3",
+  "BoundaryBorderRank/KoszulLB.lean": "62f71397858c5cdea58ca366bcdeb665c6cd8556f043ee8738530941f2308842",
+  "BoundaryBorderRank/SchonhagePacking.lean": "e925698a3e1fc71212d037f16f81712bb685eb5ab9857317a3c2f762d2c85846",
+  "BoundaryBorderRank/SchonhageTile.lean": "1622114dea0378549d411e91ec1ccfa6224fd755efd6e242e3b535e3bb417751",
+  "BoundaryBorderRank/ShellDef.lean": "7a3af1cd2fceb0ce41916232f31e7245736f615a9740855b28a47c7bfde236a5",
+  "BoundaryBorderRank/UniversalBeats.lean": "ddcc895fc8ba094c43b4ba3c5f848aa1c70f7aa01dfe497195ed436aa8b0fea0",
+  "BoundaryBorderRank/Witnesses.lean": "ee73582abde4b39f826ad3dacb412e133e1d2116f2f9fd8b463529723a04a33d",
+  "BoundaryBorderRank.lean": "233f4b5abc8c50192a5e80d8fc060969bd4107493b271704e192244926b1e8fb",
+  "lake-manifest.json": "bba5bf67ce7cd51f8bf4450509066fff4c8f9815518eaf96e2ba2b0956e252d2",
+  "lakefile.toml": "41042206bbb1454040384989713559e595dc0111b8ae58d71782f7b4864ceef1",
+  "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+ },
+ "axioms": {
+  "BoundaryBorderRank.Field.add_left_cancel": [],
+  "BoundaryBorderRank.Field.add_neg_cancel": [],
+  "BoundaryBorderRank.Field.add_right_cancel": [],
+  "BoundaryBorderRank.Field.add_self_eq_zero_of_charEqTwo": [
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.add_sub_cancel": [],
+  "BoundaryBorderRank.Field.add_zero": [],
+  "BoundaryBorderRank.Field.charGt_mono": [],
+  "BoundaryBorderRank.Field.charGt_of_charZero": [],
+  "BoundaryBorderRank.Field.charNeTwo_of_charGt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.charNeTwo_of_charZero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.eq_of_sub_eq_zero": [],
+  "BoundaryBorderRank.Field.inv_mul_cancel": [],
+  "BoundaryBorderRank.Field.inv_ne_zero": [],
+  "BoundaryBorderRank.Field.inv_zero": [],
+  "BoundaryBorderRank.Field.mul_eq_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.mul_inv_cancel": [],
+  "BoundaryBorderRank.Field.mul_left_cancel": [],
+  "BoundaryBorderRank.Field.mul_ne_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.mul_neg": [],
+  "BoundaryBorderRank.Field.mul_one": [],
+  "BoundaryBorderRank.Field.mul_right_cancel": [],
+  "BoundaryBorderRank.Field.mul_sub": [],
+  "BoundaryBorderRank.Field.mul_zero": [],
+  "BoundaryBorderRank.Field.neg_add": [],
+  "BoundaryBorderRank.Field.neg_add_cancel": [],
+  "BoundaryBorderRank.Field.neg_eq_self_of_charEqTwo": [
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.neg_eq_zero_iff": [],
+  "BoundaryBorderRank.Field.neg_mul": [],
+  "BoundaryBorderRank.Field.neg_mul_neg": [],
+  "BoundaryBorderRank.Field.neg_neg": [],
+  "BoundaryBorderRank.Field.neg_sub": [],
+  "BoundaryBorderRank.Field.neg_unique": [],
+  "BoundaryBorderRank.Field.neg_zero": [],
+  "BoundaryBorderRank.Field.ofInt_add": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.ofInt_mul": [
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.ofInt_ne_zero_of_charGt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.ofInt_neg": [],
+  "BoundaryBorderRank.Field.ofInt_ofNat": [],
+  "BoundaryBorderRank.Field.ofInt_one": [],
+  "BoundaryBorderRank.Field.ofInt_sub": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.ofInt_two": [
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.ofInt_zero": [],
+  "BoundaryBorderRank.Field.ofNat_add": [],
+  "BoundaryBorderRank.Field.ofNat_mul": [],
+  "BoundaryBorderRank.Field.ofNat_one": [],
+  "BoundaryBorderRank.Field.ofNat_two": [
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.ofNat_zero": [],
+  "BoundaryBorderRank.Field.one_mul": [],
+  "BoundaryBorderRank.Field.one_ne_zero": [],
+  "BoundaryBorderRank.Field.pow_add": [],
+  "BoundaryBorderRank.Field.pow_mul_base": [],
+  "BoundaryBorderRank.Field.pow_ne_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.pow_one": [],
+  "BoundaryBorderRank.Field.pow_one_base": [],
+  "BoundaryBorderRank.Field.pow_succ": [],
+  "BoundaryBorderRank.Field.pow_zero": [],
+  "BoundaryBorderRank.Field.pow_zero_base": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.right_distrib": [],
+  "BoundaryBorderRank.Field.signPow_add": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.signPow_eq_of_mod2": [],
+  "BoundaryBorderRank.Field.signPow_mul_self": [
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.signPow_ne_zero": [
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.signPow_succ": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.signPow_zero": [],
+  "BoundaryBorderRank.Field.sub_add_cancel": [],
+  "BoundaryBorderRank.Field.sub_eq_add_of_charEqTwo": [
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.sub_eq_zero_of_eq": [],
+  "BoundaryBorderRank.Field.sub_mul": [],
+  "BoundaryBorderRank.Field.sub_self": [],
+  "BoundaryBorderRank.Field.sub_zero": [],
+  "BoundaryBorderRank.Field.two_mul_eq_add": [
+   "propext"
+  ],
+  "BoundaryBorderRank.Field.zero_add": [],
+  "BoundaryBorderRank.Field.zero_mul": [],
+  "BoundaryBorderRank.Field.zero_sub": [],
+  "BoundaryBorderRank.GF3.charGt_two": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.GF3.ofNat_three": [
+   "Classical.choice",
+   "propext"
+  ],
+  "BoundaryBorderRank.GF5.charGt_four": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.GF5.ofNat_five": [],
+  "BoundaryBorderRank.QRat.charNeTwo": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.QRat.charZero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.QRat.ofNat_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.QRat.rawAdd_resp": [
+   "Classical.choice",
+   "propext"
+  ],
+  "BoundaryBorderRank.QRat.rawInv_resp": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.QRat.rawInv_spec": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.QRat.rawMul_resp": [
+   "Classical.choice",
+   "propext"
+  ],
+  "BoundaryBorderRank.QRat.rawNeg_resp": [
+   "propext"
+  ],
+  "BoundaryBorderRank.border_rank_ge_of_modeA_inj": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.border_rank_ge_of_modeB_inj": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.border_rank_ge_of_modeC_inj": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.choose_eq_zero_of_lt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.choose_mul_fact": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.choose_one_right": [],
+  "BoundaryBorderRank.choose_self": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.choose_succ_succ": [],
+  "BoundaryBorderRank.choose_symm": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.choose_zero_right": [],
+  "BoundaryBorderRank.choose_zero_succ": [],
+  "BoundaryBorderRank.countTrue_add_neg": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.countTrue_congr": [],
+  "BoundaryBorderRank.countTrue_false": [],
+  "BoundaryBorderRank.countTrue_of_inj": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.diagSh111_border_rank_le_5": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.exists_nonzero_kernel_field": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fact_pos": [],
+  "BoundaryBorderRank.finSumNat_const": [
+   "propext"
+  ],
+  "BoundaryBorderRank.finSum_add": [],
+  "BoundaryBorderRank.finSum_add_split": [],
+  "BoundaryBorderRank.finSum_bij": [
+   "propext"
+  ],
+  "BoundaryBorderRank.finSum_congr": [],
+  "BoundaryBorderRank.finSum_const": [],
+  "BoundaryBorderRank.finSum_const_zero": [],
+  "BoundaryBorderRank.finSum_ite_eq": [
+   "propext"
+  ],
+  "BoundaryBorderRank.finSum_ite_eq_right": [
+   "propext"
+  ],
+  "BoundaryBorderRank.finSum_mul_left": [
+   "propext"
+  ],
+  "BoundaryBorderRank.finSum_mul_right": [
+   "propext"
+  ],
+  "BoundaryBorderRank.finSum_neg": [
+   "propext"
+  ],
+  "BoundaryBorderRank.finSum_ofInt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.finSum_prod": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.finSum_split_idx": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.finSum_sub": [
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.finSum_succ": [],
+  "BoundaryBorderRank.finSum_succ_first": [],
+  "BoundaryBorderRank.finSum_swap": [
+   "propext"
+  ],
+  "BoundaryBorderRank.finSum_swapIdx": [
+   "propext"
+  ],
+  "BoundaryBorderRank.finSum_zero": [],
+  "BoundaryBorderRank.finToMode_modeToFin": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.finToProd_prodToFin": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsAdd_mul": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul3_at_0": [
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul3_at_1": [
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul3_at_2": [
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul3_at_3": [
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_add": [],
+  "BoundaryBorderRank.fpsMul_assoc": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_assoc_fun": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_at_0": [
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_at_1": [
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_at_2": [
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_at_3": [
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_comm": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_comm_fun": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_const_left": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_const_right": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_finSum_left": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_finSum_right": [],
+  "BoundaryBorderRank.fpsMul_inv_cancel": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_neg": [
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_one": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_shiftUp_left": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_shiftUp_right": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_shift_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_sub": [
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsMul_zero": [],
+  "BoundaryBorderRank.fpsMul_zero_fun": [
+   "Quot.sound"
+  ],
+  "BoundaryBorderRank.fpsNeg_mul": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsOne_mul": [
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsShiftUp_ge": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsShiftUp_lt": [
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsSub_mul": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsSub_mul_fun": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsTensorEvalGen_shiftUp": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fpsZero_mul": [],
+  "BoundaryBorderRank.fpsZero_mul_fun": [
+   "Quot.sound"
+  ],
+  "BoundaryBorderRank.fps_border_rank_lb_general": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fps_eq_zero_of_mul_unit": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.fps_exists_nonzero_kernel": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.gf2_charEqTwo": [],
+  "BoundaryBorderRank.hasBorderRankGen_add": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.hasBorderRankGen_cycle_ABC": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.hasBorderRankGen_embed": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.hasBorderRankGen_filtered_singletons": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.hasBorderRankGen_finSum": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.hasBorderRankGen_linear_map": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.hasBorderRankGen_mono": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.hasBorderRankGen_of_intPoly": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.hasBorderRankGen_raise_deg": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.hasBorderRankGen_reindex": [],
+  "BoundaryBorderRank.hasBorderRankGen_sh1_of_sh0": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.hasBorderRankGen_sh_cycle": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.hasBorderRankGen_single": [
+   "propext"
+  ],
+  "BoundaryBorderRank.hasBorderRankGen_zero": [],
+  "BoundaryBorderRank.koszul31_border_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.koszul52_border_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.koszul52_lb_of_ut_cert": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.koszul_choose_ratio": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.listSum_add": [
+   "propext"
+  ],
+  "BoundaryBorderRank.listSum_append": [
+   "propext"
+  ],
+  "BoundaryBorderRank.listSum_congr": [],
+  "BoundaryBorderRank.listSum_cons": [],
+  "BoundaryBorderRank.listSum_eq_finSum": [
+   "propext"
+  ],
+  "BoundaryBorderRank.listSum_eq_of_bij": [
+   "propext"
+  ],
+  "BoundaryBorderRank.listSum_flatMap": [
+   "propext"
+  ],
+  "BoundaryBorderRank.listSum_ite_eq": [
+   "propext"
+  ],
+  "BoundaryBorderRank.listSum_ite_eq_symm": [
+   "propext"
+  ],
+  "BoundaryBorderRank.listSum_map": [
+   "propext"
+  ],
+  "BoundaryBorderRank.listSum_mul_left": [
+   "propext"
+  ],
+  "BoundaryBorderRank.listSum_mul_right": [
+   "propext"
+  ],
+  "BoundaryBorderRank.listSum_neg": [
+   "propext"
+  ],
+  "BoundaryBorderRank.listSum_nil": [],
+  "BoundaryBorderRank.listSum_sub": [
+   "propext"
+  ],
+  "BoundaryBorderRank.listSum_swap": [
+   "propext"
+  ],
+  "BoundaryBorderRank.listSum_zero": [
+   "propext"
+  ],
+  "BoundaryBorderRank.mm_succ_asymptotic_halving": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.mm_succ_border_rank_le": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.modeToFin_finToMode": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.modeToFin_inj": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.natSqrt_eq_one": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.natSqrt_ge_two": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.natSqrt_lt_succ_sq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.natSqrt_sq_le": [
+   "propext"
+  ],
+  "BoundaryBorderRank.nat_exists_min": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.ofInt_intFpsMul": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.ofNat_fact_ne_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.prodToFin_finToProd": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.rawRatRel_refl": [],
+  "BoundaryBorderRank.rawRatRel_symm": [],
+  "BoundaryBorderRank.rawRatRel_trans": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.removeIdx_ne": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.schonhage_abstract": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.schonhage_embed_sum": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh0_111_border_rank_le_5": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh0_112_border_rank_le_8": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh0_11c_add2_step": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh0_11c_border_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh0_11c_border_rank_le": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh0_11c_exact_border_rank": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh0_1c1_exact_border_rank": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh0_222_border_rank_ge_12": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh0_222_border_rank_le_15": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh0_222_bracket": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh0_333_border_rank_le_31": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh0_4q_degree1_bound": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh0_c11_exact_border_rank": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh0_cube_schonhage_packing": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh0_universal_beat_all_abc": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh1_11_even_bracket": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh1_11_odd_exact_border_rank": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh1_11c_border_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh1_222_border_rank_ge_12": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh1_222_border_rank_le_16": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh1_222_strict_separation": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh1_333_border_rank_le_32": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh1_cube_asymptotic_halving": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.sh1_cube_strict_separation_all_n": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.shTensor_modeToFin": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.square_mat_inj_of_surj": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.square_mat_surj_of_inj": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.succ_mul_choose_succ": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.succ_mul_succ_eq": [],
+  "BoundaryBorderRank.swapIdx_invol": [
+   "propext"
+  ],
+  "BoundaryBorderRank.tPair_border_rank_le_5": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "BoundaryBorderRank.tc2Block_border_rank_le": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ }
+}

@@ -1,0 +1,280 @@
+import BoundaryBorderRank
+
+/-!
+# Complete Axiom Audit (`Audit.lean`, 100% Public Theorem Coverage)
+
+Author: Keven Crick.
+Every public theorem across all 10 modules of `BoundaryBorderRank` is audited via `#print axioms`.
+-/
+
+-- Field (146 public theorems)
+#print axioms BoundaryBorderRank.Field.zero_add
+#print axioms BoundaryBorderRank.Field.add_neg_cancel
+#print axioms BoundaryBorderRank.Field.one_mul
+#print axioms BoundaryBorderRank.Field.one_ne_zero
+#print axioms BoundaryBorderRank.Field.inv_zero
+#print axioms BoundaryBorderRank.Field.mul_inv_cancel
+#print axioms BoundaryBorderRank.Field.add_zero
+#print axioms BoundaryBorderRank.Field.neg_add_cancel
+#print axioms BoundaryBorderRank.Field.mul_one
+#print axioms BoundaryBorderRank.Field.right_distrib
+#print axioms BoundaryBorderRank.Field.add_left_cancel
+#print axioms BoundaryBorderRank.Field.add_right_cancel
+#print axioms BoundaryBorderRank.Field.neg_unique
+#print axioms BoundaryBorderRank.Field.neg_zero
+#print axioms BoundaryBorderRank.Field.neg_neg
+#print axioms BoundaryBorderRank.Field.neg_add
+#print axioms BoundaryBorderRank.Field.zero_mul
+#print axioms BoundaryBorderRank.Field.mul_zero
+#print axioms BoundaryBorderRank.Field.neg_mul
+#print axioms BoundaryBorderRank.Field.mul_neg
+#print axioms BoundaryBorderRank.Field.neg_mul_neg
+#print axioms BoundaryBorderRank.Field.sub_self
+#print axioms BoundaryBorderRank.Field.sub_zero
+#print axioms BoundaryBorderRank.Field.zero_sub
+#print axioms BoundaryBorderRank.Field.add_sub_cancel
+#print axioms BoundaryBorderRank.Field.sub_add_cancel
+#print axioms BoundaryBorderRank.Field.eq_of_sub_eq_zero
+#print axioms BoundaryBorderRank.Field.sub_eq_zero_of_eq
+#print axioms BoundaryBorderRank.Field.mul_sub
+#print axioms BoundaryBorderRank.Field.sub_mul
+#print axioms BoundaryBorderRank.Field.neg_sub
+#print axioms BoundaryBorderRank.Field.inv_mul_cancel
+#print axioms BoundaryBorderRank.Field.mul_eq_zero
+#print axioms BoundaryBorderRank.Field.mul_ne_zero
+#print axioms BoundaryBorderRank.Field.mul_left_cancel
+#print axioms BoundaryBorderRank.Field.mul_right_cancel
+#print axioms BoundaryBorderRank.Field.inv_ne_zero
+#print axioms BoundaryBorderRank.Field.neg_eq_zero_iff
+#print axioms BoundaryBorderRank.Field.ofNat_zero
+#print axioms BoundaryBorderRank.Field.ofNat_one
+#print axioms BoundaryBorderRank.Field.ofNat_two
+#print axioms BoundaryBorderRank.Field.ofNat_add
+#print axioms BoundaryBorderRank.Field.ofNat_mul
+#print axioms BoundaryBorderRank.Field.ofInt_ofNat
+#print axioms BoundaryBorderRank.Field.ofInt_zero
+#print axioms BoundaryBorderRank.Field.ofInt_one
+#print axioms BoundaryBorderRank.Field.ofInt_two
+#print axioms BoundaryBorderRank.Field.ofInt_neg
+#print axioms BoundaryBorderRank.Field.ofInt_add
+#print axioms BoundaryBorderRank.Field.ofInt_sub
+#print axioms BoundaryBorderRank.Field.ofInt_mul
+#print axioms BoundaryBorderRank.Field.charGt_of_charZero
+#print axioms BoundaryBorderRank.Field.charNeTwo_of_charZero
+#print axioms BoundaryBorderRank.Field.charNeTwo_of_charGt
+#print axioms BoundaryBorderRank.Field.add_self_eq_zero_of_charEqTwo
+#print axioms BoundaryBorderRank.Field.neg_eq_self_of_charEqTwo
+#print axioms BoundaryBorderRank.Field.sub_eq_add_of_charEqTwo
+#print axioms BoundaryBorderRank.Field.two_mul_eq_add
+#print axioms BoundaryBorderRank.finSum_zero
+#print axioms BoundaryBorderRank.finSum_succ
+#print axioms BoundaryBorderRank.finSum_congr
+#print axioms BoundaryBorderRank.finSum_const_zero
+#print axioms BoundaryBorderRank.finSum_add
+#print axioms BoundaryBorderRank.finSum_neg
+#print axioms BoundaryBorderRank.finSum_sub
+#print axioms BoundaryBorderRank.finSum_mul_left
+#print axioms BoundaryBorderRank.finSum_mul_right
+#print axioms BoundaryBorderRank.finSum_swap
+#print axioms BoundaryBorderRank.finSum_ite_eq
+#print axioms BoundaryBorderRank.finSum_ite_eq_right
+#print axioms BoundaryBorderRank.finSum_succ_first
+#print axioms BoundaryBorderRank.finSum_ofInt
+#print axioms BoundaryBorderRank.finSum_add_split
+#print axioms BoundaryBorderRank.finSum_bij
+#print axioms BoundaryBorderRank.swapIdx_invol
+#print axioms BoundaryBorderRank.finSum_swapIdx
+#print axioms BoundaryBorderRank.removeIdx_ne
+#print axioms BoundaryBorderRank.finSum_split_idx
+#print axioms BoundaryBorderRank.Field.signPow_zero
+#print axioms BoundaryBorderRank.Field.signPow_succ
+#print axioms BoundaryBorderRank.Field.signPow_add
+#print axioms BoundaryBorderRank.Field.signPow_mul_self
+#print axioms BoundaryBorderRank.Field.signPow_ne_zero
+#print axioms BoundaryBorderRank.Field.signPow_eq_of_mod2
+#print axioms BoundaryBorderRank.Field.pow_zero
+#print axioms BoundaryBorderRank.Field.pow_one
+#print axioms BoundaryBorderRank.Field.pow_succ
+#print axioms BoundaryBorderRank.Field.pow_add
+#print axioms BoundaryBorderRank.Field.pow_mul_base
+#print axioms BoundaryBorderRank.Field.pow_one_base
+#print axioms BoundaryBorderRank.Field.pow_zero_base
+#print axioms BoundaryBorderRank.Field.pow_ne_zero
+#print axioms BoundaryBorderRank.Field.charGt_mono
+#print axioms BoundaryBorderRank.finSum_const
+#print axioms BoundaryBorderRank.fact_pos
+#print axioms BoundaryBorderRank.ofNat_fact_ne_zero
+#print axioms BoundaryBorderRank.choose_zero_right
+#print axioms BoundaryBorderRank.choose_zero_succ
+#print axioms BoundaryBorderRank.choose_succ_succ
+#print axioms BoundaryBorderRank.choose_eq_zero_of_lt
+#print axioms BoundaryBorderRank.choose_self
+#print axioms BoundaryBorderRank.choose_one_right
+#print axioms BoundaryBorderRank.choose_symm
+#print axioms BoundaryBorderRank.succ_mul_choose_succ
+#print axioms BoundaryBorderRank.choose_mul_fact
+#print axioms BoundaryBorderRank.koszul_choose_ratio
+#print axioms BoundaryBorderRank.finToProd_prodToFin
+#print axioms BoundaryBorderRank.prodToFin_finToProd
+#print axioms BoundaryBorderRank.finSum_prod
+#print axioms BoundaryBorderRank.gf2_charEqTwo
+#print axioms BoundaryBorderRank.rawRatRel_refl
+#print axioms BoundaryBorderRank.rawRatRel_symm
+#print axioms BoundaryBorderRank.rawRatRel_trans
+#print axioms BoundaryBorderRank.QRat.rawAdd_resp
+#print axioms BoundaryBorderRank.QRat.rawNeg_resp
+#print axioms BoundaryBorderRank.QRat.rawMul_resp
+#print axioms BoundaryBorderRank.QRat.rawInv_spec
+#print axioms BoundaryBorderRank.QRat.rawInv_resp
+#print axioms BoundaryBorderRank.QRat.ofNat_eq
+#print axioms BoundaryBorderRank.QRat.charZero
+#print axioms BoundaryBorderRank.QRat.charNeTwo
+#print axioms BoundaryBorderRank.GF3.charGt_two
+#print axioms BoundaryBorderRank.GF3.ofNat_three
+#print axioms BoundaryBorderRank.GF5.charGt_four
+#print axioms BoundaryBorderRank.GF5.ofNat_five
+#print axioms BoundaryBorderRank.Field.ofInt_ne_zero_of_charGt
+#print axioms BoundaryBorderRank.listSum_nil
+#print axioms BoundaryBorderRank.listSum_cons
+#print axioms BoundaryBorderRank.listSum_append
+#print axioms BoundaryBorderRank.listSum_congr
+#print axioms BoundaryBorderRank.listSum_zero
+#print axioms BoundaryBorderRank.listSum_add
+#print axioms BoundaryBorderRank.listSum_neg
+#print axioms BoundaryBorderRank.listSum_sub
+#print axioms BoundaryBorderRank.listSum_mul_left
+#print axioms BoundaryBorderRank.listSum_mul_right
+#print axioms BoundaryBorderRank.listSum_swap
+#print axioms BoundaryBorderRank.listSum_map
+#print axioms BoundaryBorderRank.listSum_flatMap
+#print axioms BoundaryBorderRank.listSum_ite_eq
+#print axioms BoundaryBorderRank.listSum_ite_eq_symm
+#print axioms BoundaryBorderRank.listSum_eq_of_bij
+#print axioms BoundaryBorderRank.listSum_eq_finSum
+#print axioms BoundaryBorderRank.exists_nonzero_kernel_field
+#print axioms BoundaryBorderRank.square_mat_inj_of_surj
+#print axioms BoundaryBorderRank.square_mat_surj_of_inj
+
+-- FPS (24 public theorems)
+#print axioms BoundaryBorderRank.fpsMul_zero
+#print axioms BoundaryBorderRank.fpsZero_mul
+#print axioms BoundaryBorderRank.nat_exists_min
+#print axioms BoundaryBorderRank.fpsMul_one
+#print axioms BoundaryBorderRank.fpsOne_mul
+#print axioms BoundaryBorderRank.fpsMul_comm
+#print axioms BoundaryBorderRank.fpsMul_add
+#print axioms BoundaryBorderRank.fpsAdd_mul
+#print axioms BoundaryBorderRank.fpsMul_neg
+#print axioms BoundaryBorderRank.fpsNeg_mul
+#print axioms BoundaryBorderRank.fpsMul_sub
+#print axioms BoundaryBorderRank.fpsSub_mul
+#print axioms BoundaryBorderRank.fpsMul_finSum_right
+#print axioms BoundaryBorderRank.fpsMul_finSum_left
+#print axioms BoundaryBorderRank.fpsMul_assoc
+#print axioms BoundaryBorderRank.fpsMul_assoc_fun
+#print axioms BoundaryBorderRank.fpsMul_comm_fun
+#print axioms BoundaryBorderRank.fpsZero_mul_fun
+#print axioms BoundaryBorderRank.fpsMul_zero_fun
+#print axioms BoundaryBorderRank.fpsSub_mul_fun
+#print axioms BoundaryBorderRank.fpsMul_inv_cancel
+#print axioms BoundaryBorderRank.fpsMul_shift_zero
+#print axioms BoundaryBorderRank.fps_exists_nonzero_kernel
+#print axioms BoundaryBorderRank.fps_border_rank_lb_general
+
+-- BorderOps (26 public theorems)
+#print axioms BoundaryBorderRank.finSumNat_const
+#print axioms BoundaryBorderRank.fpsShiftUp_lt
+#print axioms BoundaryBorderRank.fpsShiftUp_ge
+#print axioms BoundaryBorderRank.fpsMul_shiftUp_left
+#print axioms BoundaryBorderRank.fpsMul_shiftUp_right
+#print axioms BoundaryBorderRank.fpsTensorEvalGen_shiftUp
+#print axioms BoundaryBorderRank.hasBorderRankGen_raise_deg
+#print axioms BoundaryBorderRank.hasBorderRankGen_zero
+#print axioms BoundaryBorderRank.hasBorderRankGen_single
+#print axioms BoundaryBorderRank.hasBorderRankGen_mono
+#print axioms BoundaryBorderRank.hasBorderRankGen_add
+#print axioms BoundaryBorderRank.hasBorderRankGen_finSum
+#print axioms BoundaryBorderRank.hasBorderRankGen_linear_map
+#print axioms BoundaryBorderRank.hasBorderRankGen_cycle_ABC
+#print axioms BoundaryBorderRank.hasBorderRankGen_embed
+#print axioms BoundaryBorderRank.hasBorderRankGen_reindex
+#print axioms BoundaryBorderRank.ofInt_intFpsMul
+#print axioms BoundaryBorderRank.hasBorderRankGen_of_intPoly
+#print axioms BoundaryBorderRank.fpsMul_at_0
+#print axioms BoundaryBorderRank.fpsMul_at_1
+#print axioms BoundaryBorderRank.fpsMul_at_2
+#print axioms BoundaryBorderRank.fpsMul_at_3
+#print axioms BoundaryBorderRank.fpsMul3_at_0
+#print axioms BoundaryBorderRank.fpsMul3_at_1
+#print axioms BoundaryBorderRank.fpsMul3_at_2
+#print axioms BoundaryBorderRank.fpsMul3_at_3
+
+-- KoszulLB (8 public theorems)
+#print axioms BoundaryBorderRank.fps_eq_zero_of_mul_unit
+#print axioms BoundaryBorderRank.fpsMul_const_left
+#print axioms BoundaryBorderRank.fpsMul_const_right
+#print axioms BoundaryBorderRank.border_rank_ge_of_modeA_inj
+#print axioms BoundaryBorderRank.border_rank_ge_of_modeB_inj
+#print axioms BoundaryBorderRank.border_rank_ge_of_modeC_inj
+#print axioms BoundaryBorderRank.koszul31_border_rank_lb
+#print axioms BoundaryBorderRank.koszul52_border_rank_lb
+
+-- ShellDef (8 public theorems)
+#print axioms BoundaryBorderRank.succ_mul_succ_eq
+#print axioms BoundaryBorderRank.finToMode_modeToFin
+#print axioms BoundaryBorderRank.modeToFin_finToMode
+#print axioms BoundaryBorderRank.modeToFin_inj
+#print axioms BoundaryBorderRank.shTensor_modeToFin
+#print axioms BoundaryBorderRank.hasBorderRankGen_sh1_of_sh0
+#print axioms BoundaryBorderRank.hasBorderRankGen_sh_cycle
+#print axioms BoundaryBorderRank.mm_succ_border_rank_le
+
+-- ExactThinFamily (12 public theorems)
+#print axioms BoundaryBorderRank.sh0_11c_border_rank_lb
+#print axioms BoundaryBorderRank.sh1_11c_border_rank_lb
+#print axioms BoundaryBorderRank.sh0_111_border_rank_le_5
+#print axioms BoundaryBorderRank.tPair_border_rank_le_5
+#print axioms BoundaryBorderRank.sh0_112_border_rank_le_8
+#print axioms BoundaryBorderRank.sh0_11c_add2_step
+#print axioms BoundaryBorderRank.sh0_11c_border_rank_le
+#print axioms BoundaryBorderRank.sh0_11c_exact_border_rank
+#print axioms BoundaryBorderRank.sh1_11_odd_exact_border_rank
+#print axioms BoundaryBorderRank.sh1_11_even_bracket
+#print axioms BoundaryBorderRank.sh0_1c1_exact_border_rank
+#print axioms BoundaryBorderRank.sh0_c11_exact_border_rank
+
+-- UniversalBeats (4 public theorems)
+#print axioms BoundaryBorderRank.diagSh111_border_rank_le_5
+#print axioms BoundaryBorderRank.sh0_universal_beat_all_abc
+#print axioms BoundaryBorderRank.tc2Block_border_rank_le
+#print axioms BoundaryBorderRank.sh0_4q_degree1_bound
+
+-- Witnesses (7 public theorems)
+#print axioms BoundaryBorderRank.sh0_222_border_rank_le_15
+#print axioms BoundaryBorderRank.sh1_222_border_rank_le_16
+#print axioms BoundaryBorderRank.koszul52_lb_of_ut_cert
+#print axioms BoundaryBorderRank.sh0_222_border_rank_ge_12
+#print axioms BoundaryBorderRank.sh1_222_border_rank_ge_12
+#print axioms BoundaryBorderRank.sh0_222_bracket
+#print axioms BoundaryBorderRank.sh1_222_strict_separation
+
+-- SchonhageTile (13 public theorems)
+#print axioms BoundaryBorderRank.natSqrt_sq_le
+#print axioms BoundaryBorderRank.natSqrt_lt_succ_sq
+#print axioms BoundaryBorderRank.natSqrt_ge_two
+#print axioms BoundaryBorderRank.natSqrt_eq_one
+#print axioms BoundaryBorderRank.countTrue_congr
+#print axioms BoundaryBorderRank.countTrue_false
+#print axioms BoundaryBorderRank.countTrue_add_neg
+#print axioms BoundaryBorderRank.countTrue_of_inj
+#print axioms BoundaryBorderRank.hasBorderRankGen_filtered_singletons
+#print axioms BoundaryBorderRank.schonhage_abstract
+#print axioms BoundaryBorderRank.schonhage_embed_sum
+#print axioms BoundaryBorderRank.sh0_333_border_rank_le_31
+#print axioms BoundaryBorderRank.sh1_333_border_rank_le_32
+
+-- SchonhagePacking (4 public theorems)
+#print axioms BoundaryBorderRank.sh0_cube_schonhage_packing
+#print axioms BoundaryBorderRank.sh1_cube_strict_separation_all_n
+#print axioms BoundaryBorderRank.sh1_cube_asymptotic_halving
+#print axioms BoundaryBorderRank.mm_succ_asymptotic_halving

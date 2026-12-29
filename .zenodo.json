@@ -1,0 +1,25 @@
+{
+  "title": "Algebraic Border Rank of the One-Layer Boundary Shell of Matrix Multiplication: Exact Thin Families, Cornered Strict Separation, and Asymptotic Halving",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Version 1.0.0. Manuscript (27 pages, 39 references, 3 inline vector TikZ/PGFPlots figures) and zero-dependency pure-Init Lean 4.37.0 formalization (BoundaryBorderRank; packages = [], zero Mathlib, sorry, custom axiom, native_decide, bv_decide, decide tactic, unsafe, or partial; standard axioms propext, Classical.choice, Quot.sound only; Apache-2.0; zero GitHub Actions workflows) partially answering the open border-rank problem for the one-layer matrix-multiplication boundary shell Sh_lam(a,b,c) = H(a,b,c) + K_lam(a,b,c) posed in Section 7 of Fan and Wang (arXiv:2612.09548v1). Over every commutative field F (including GF(2) and GF(3), with no algebraic-closure assumption), all 252 public audited theorems (85 public definitions, 333 theorems including 81 private lemmas across 12 Lean files, 9,557 lines) establish: (1) exact thin-family algebraic border ranks R_bar_F(Sh_0(1,1,c)) = floor((5c+6)/2) for all c >= 1 (+ cyclic permutations, exact separation gap ceil(c/2) from Fan-Wang Theorem 1.1 exact rank R = 3c+3) and odd R_bar_F(Sh_1(1,1,2k+1)) = 5k+6 (k >= 0), plus the sharp 1-unit even bracket [5k+3, 5k+4] (k >= 1), via characteristic-free Koszul (3,1) lower bounds 5c+5+lam <= 2r and explicit {-1,0,1} Z[t] degenerations; (2) universal Sh_0(a,b,c) <= ab+bc+ca+a+b+c-min(a,b,c) improving Fan-Wang Section 7 bound h by 1 for min(a,b,c) >= 2 and extending separation to min = 1; (3) first cornered strict separation R_bar_F(Sh_1(n,n,n)) < 3n^2+2n+1 for every n >= 2, including small-cube brackets 12 <= R_bar_F(Sh_0(2,2,2)) <= 15 (vs. h=17, R=18), 12 <= R_bar_F(Sh_1(2,2,2)) <= 16 < 17 via 67/68-pivot Z-unimodular Koszul (5,2) certificates, and R_bar_F(Sh_0(3,3,3)) <= 31, R_bar_F(Sh_1(3,3,3)) <= 32 < 34 (with subsequent follow-up work by the author sharpening both 3x3x3 shells uniformly to <= 30 while exact 3x3x3 border ranks remain open); and (4) a denominator-free {-1,0,1} degree-2 Z[t] Schonhage partial-multiplication tile packed cyclically via second-coordinate face separation (< s vs. >= s) across 3*packB(n) disjoint tiles, establishing 2*R_bar_F(Sh_1(n,n,n)) <= 3n^2 + 18n*floor(sqrt(n)) + 18n + 2 for all n >= 1 (halving the 3n^2+O(n) unit-step leading constant without changing omega) plus a pure degree-1 4q partition achieving (9/4)n^2+3n. Exploratory random GF(10007) audit probes (12 probes for K_{3,1} at c <= 6; 16 probes for K_{5,2} at (2,2,2)) observe best ranks 5c+5+lam and 67/68, matching our certified lower bounds 5k+3 and 12 and pointing to beyond-weak border apolarity (Mandziuk, arXiv:2609.12121v1) for open gaps. Pre-comment-scrub verification settled with byte-identical x86_64 and aarch64 digests across author (91697c66...) and independent hostile Dual-ISA audits (79a5fc21..., leanchecker --fresh and independent Rust kernel nanoda over 4,455 declarations, 0 errors); strictly 11 comment-only public-hygiene edits (edited_lean_code_lines = 0) were confirmed byte-identical on x86_64 via leanexport (58,674,168 B, fcd6f8dc...), post-scrub nanoda (4,455 decls, 0 errors), and offline verify.py --with-lean (716.5 s, ae40068f..., 16/16 twins, 22/22 mutants, 32/32 controls). Exact-rank comparisons import R_F from Fan and Wang Theorem 1.1 at paper level. Concept DOI: 10.5281/zenodo.25769231.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "border rank",
+    "matrix multiplication",
+    "one-layer boundary shell",
+    "Koszul flattening",
+    "Schonhage tile",
+    "algebraic complexity theory",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "version": "1.0.0"
+}
